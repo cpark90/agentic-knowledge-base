@@ -58,9 +58,21 @@ filegroup(
     ]),
 )
 
+# 공유 묶음 — 의존 저장소가 게이트에 넘기는 질의다(`@agentic_knowledge_base//tools:verify_queries`). 이 저장소 전용 질의는 빠진다:
+# 의존 저장소가 입력을 내지 않는 질의가 공유 묶음에 있으면 이 저장소를 갱신할 때 그 게이트가 깨진다 (Q235-a)
 filegroup(
     name = "verify_queries",
-    srcs = glob(["verify-queries/*.rq"]),
+    srcs = glob(
+        ["verify-queries/*.rq"],
+        exclude = ["verify-queries/term-without-module.rq"],
+    ),
+)
+
+# 이 저장소 전용 묶음 — 이 저장소 게이트(`//kg:gate_test`)만 공유 묶음에 더해 넘긴다. term-without-module 은 생성 그래프
+# `//kb/ontology:module_terms`(모듈 정보)를 입력으로 요구하는데, 의존 저장소는 그 그래프를 내지 않는다 (Q231-a, Q235-a)
+filegroup(
+    name = "verify_queries_local",
+    srcs = ["verify-queries/term-without-module.rq"],
 )
 
 # 역량 질문 질의 — 하나가 CQ 하나다 (docs/competency-questions.md)
@@ -206,7 +218,11 @@ py_binary(
         ":cq_queries",
         "//kb/ontology:module_terms",  # 용어별 모듈 정보 — kb_lib.UNION_GRAPH_PATHS 의 코어 생성물 (Q231-a)
         "//kb/ontology:modules",  # 이 모듈의 온톨로지 코어 — 의존 저장소의 `bazel run` 에서도 runfiles 로 찾는다 (task 0327 손질 5)
+        "//kb/odd:odd",  # kb/odd/project-odd.ttl
+        "//kg:chunks_kg",  # kg/chunks-kg.ttl — 단위 지식을 고친 직후 별도 빌드 없이 새 그래프를 읽는다 (Q236-a-1)
         "//kg:gates_kg",  # 층별 집계(CQ-38)의 게이트 행 — kb_lib.UNION_GRAPH_PATHS 와 같은 union
+        "//kg:kg",  # kg/base-kg.ttl · catalog-kg.ttl · composite-kg.ttl (손으로 쓴 그래프 — runfiles 의 원본 링크)
+        "//kg:references_kg",  # kg/references-kg.ttl
     ],
     deps = [
         ":kb_lib",

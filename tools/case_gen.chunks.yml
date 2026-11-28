@@ -7,8 +7,8 @@ source: tools/case_gen.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-case-gen
 package: kb/dev/artifact/case_gen
 layer: process
-at: 2026-10-31T18:06:07Z
-source_hash: 86c937e4c2b46de6
+at: 2026-11-28T15:33:54Z
+source_hash: d784ffd795c8f877
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a
 serves: []

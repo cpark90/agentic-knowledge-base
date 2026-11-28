@@ -7,8 +7,8 @@ source: tools/kb_lib.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-kb-lib
 package: kb/dev/artifact/kb_lib
 layer: process
-at: 2026-11-28T13:21:06Z
-source_hash: 21ae6c1bf3c163b2
+at: 2026-11-28T15:33:54Z
+source_hash: 1bd4a3cc24220829
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/ff72735f-0f6b-4d18-b673-004825efe869
   - https://agentic-knowledge-base.dev/id/chunk/a53c0f16-b020-471b-8106-6ec0043ac0dd

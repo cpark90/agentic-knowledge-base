@@ -150,7 +150,7 @@ OASIS XML Catalog `catalog-v001.xml`이 `owl:imports`의 모듈 IRI를 그 옆�
 | 단계 | 정의 | 이 저장소 |
 |---|---|---|
 | 구문·스타일 (report) | 라벨·정의 누락, 참조 구문, 폐기 규약 | `validate.py`의 labels·boundary + `chunk_lint` |
-| **안티패턴** (verify) | "이런 트리플이 존재하면 실패"를 SPARQL로 명세 | `validate.py --verify-queries` — `tools/verify-queries/*.rq` 하나가 안티패턴 하나. 게이트 매크로는 질의 filegroup의 파일을 넘기고, 질의가 0개로 풀리면 PASS가 아니라 `EXIT_CONFIG`다(task 0327). 목록의 원본은 그 디렉토리이고 질의마다 `kb/dev/artifact/verify-queries/`의 단위 지식이다. `term-without-module`은 `rdfs:isDefinedBy`가 없는 agt: 용어를 잡아, 생성 그래프 `//kb/ontology:module_terms`가 게이트 입력에서 빠지는 것을 막는다(Q231-a) |
+| **안티패턴** (verify) | "이런 트리플이 존재하면 실패"를 SPARQL로 명세 | `validate.py --verify-queries` — `tools/verify-queries/*.rq` 하나가 안티패턴 하나. 게이트 매크로는 질의 filegroup의 파일을 넘기고, 질의가 0개로 풀리면 PASS가 아니라 `EXIT_CONFIG`다(task 0327). 목록의 원본은 그 디렉토리이고 질의마다 `kb/dev/artifact/verify-queries/`의 단위 지식이다. 질의 묶음은 둘이다. 공유 묶음 `//tools:verify_queries`는 의존 저장소가 게이트에 넘기는 질의이고, 전용 묶음 `//tools:verify_queries_local`은 이 저장소 게이트(`//kg:gate_test`)만 공유 묶음에 더해 넘기는 질의다(게이트 매크로의 `verify_queries`는 라벨 하나 또는 목록을 받는다). 의존 저장소가 입력을 내지 않는 질의는 전용 묶음에 둔다(Q235-a). `term-without-module`(전용 묶음)은 `rdfs:isDefinedBy`가 없는 agt: 용어를 잡아, 생성 그래프 `//kb/ontology:module_terms`가 게이트 입력에서 빠지는 것을 막는다(Q231-a) |
 | 논리 정합성 (reason) | OWL 추론기 (RL 프로파일 안) | `//kg:reason_test`(`validate.py --reason`). `//kg:gate_test`와 같은 온톨로지·ODD·A-Box에 OWL 2 RL 폐포(`owlrl`)를 한 번 만들고, 게이트 `logical-consistency`가 추론기의 오류 노드(서로소 클래스의 공통 개체 등)와 `owl:Nothing` 소속을 거부한다. FAIL 줄은 개체 IRI와 그 모순을 낳은 공리, 클래스, 단언 유형을 적는다. 같은 폐포에 기존 shape를 적용해(게이트 `shacl`) 추론으로만 드러나는 위반을 잡고, `gate_test`와 겹치는 검사는 돌리지 않는다. 분류 계층 검사 셋도 같은 실행에서 돈다(유저 결정 Q179-a). 게이트 `cyclic-hierarchy`는 단언된 `rdfs:subClassOf`의 순환을, `unsatisfiable-class`는 개체를 가질 수 없는 클래스를, `unintended-equivalence`는 선언 없이 서로 하위인 클래스 쌍을 거부한다. shape로 자연스러운 것(지식 종류별 허용 수준 표·카디널리티)은 shape에 남긴다 |
 
 **용어 제안 워크플로**(`term_propose`)는 일반화가 온톨로지에 닿을 때의 절차다. 이 워크플로는 에이전트를 신뢰할
@@ -255,7 +255,8 @@ shape의 면제도 `waivers.md` 하나에 선언한다(2026-10-01). `//kg:gate_t
 
 도구가 읽는 파일의 뿌리는 둘이다(task 0327). 이 모듈이 원본인 코어, 곧 온톨로지 모듈과 판정 프로파일, shape, 질의
 디렉토리는 `kb_lib.core_root`(runfiles의 이 모듈 디렉토리) 기준이다. 호출 저장소의 지식, 곧 `kg/`의 그래프와 ODD, 온톨로지
-확장은 작업 트리(`BUILD_WORKSPACE_DIRECTORY`) 기준이다. 단위 지식 IRI 이름공간 `id:`는 빌드 설정 `//defs:id_base`가 정하고,
+확장은 작업 트리(`BUILD_WORKSPACE_DIRECTORY`) 기준이다. 작업 트리가 코어가 아니면 프로젝트 소유 그래프
+(`kb_lib.PROJECT_GRAPH_TARGETS`)는 코어에서 찾지 않고, 없으면 경로와 만드는 타깃을 적고 `EXIT_CONFIG`로 끝난다(Q237-a). 단위 지식 IRI 이름공간 `id:`는 빌드 설정 `//defs:id_base`가 정하고,
 값이 비면 `tools/chunk2kg.py`의 `ID_BASE_DEFAULT`다.
 
 #### 생성기 = 검사기

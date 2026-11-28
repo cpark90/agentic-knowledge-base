@@ -24,7 +24,7 @@
 값을 손으로 적은 항목(`cases` 키 · 관측 재현 밖의 `values`)과 `rule` 없는 항목은 표본 근거가 없으므로 FAIL 이다.
 나머지 변수는 기준값(범위 변수는 lo, 열거 변수는 values 의 첫째)에 둔다. 값이 하나라도 keep 밖이면 테스트 케이스는 `reject` 부류다.
 
-사용: case_gen.py --out <디렉토리> [--root .] [--scenario <자극 단위 지식>…] [--residency defs/kb.bzl] [--odd <ODD yml>]
+사용: case_gen.py --out <디렉토리> [--root <뿌리, 기본 BUILD_WORKSPACE_DIRECTORY 또는 .>] [--scenario <자극 단위 지식>…] [--residency defs/kb.bzl] [--odd <ODD yml>]
       case_gen.py --check [--root .] [--scenario <자극 단위 지식>…] [--cases kb/vv/case] [--all-generated]
 --scenario 가 없으면 생성 모드는 `kb/vv/scenario/` 의 logical 자극 단위 지식 중 입력 펜스가 있는 것 전부를 읽는다. --check 는 준 시나리오만 본다 —
 //:case_drift_test 가 대상 목록을 명시로 준다(빈 목록이면 대상 0 이고 PASS 다. 생성기이므로 SKIP 이 아니다). `--all-generated` 는
@@ -37,6 +37,7 @@ import argparse
 import difflib
 import itertools
 import json
+import os
 import random
 import re
 import sys
@@ -559,7 +560,7 @@ def drift(root: Path, cases_dir: Path, scenarios: list[dict], outputs: dict[str,
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default=os.environ.get("BUILD_WORKSPACE_DIRECTORY", "."))
     ap.add_argument("--scenario", action="append", default=[], help="입력 자극 단위 지식(여러 번). 생성 모드에서 없으면 kb/vv/scenario 를 훑는다")
     ap.add_argument("--out", default="", help="생성 테스트 케이스를 쓸 디렉토리 — 생성 모드에서 필수")
     ap.add_argument("--check", action="store_true", help="쓰지 않고 --cases 의 트리와 비교. 어긋나면 1")

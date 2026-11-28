@@ -155,7 +155,8 @@ def kb_gate_test(
       shapes: SHACL shape 라벨들 (*-shapes).
       odd: ODD 라벨들 (*-odd). 주면 agt:refersTo → ODD 참조 게이트가 켜진다.
       data: A-Box 라벨들 (*-kg, *-space). 통제 어휘 검사 대상.
-      verify_queries: verify 질의(`*.rq`) filegroup 라벨 (`//tools:verify_queries`, 의존 저장소는 `@agentic_knowledge_base//tools:verify_queries`).
+      verify_queries: verify 질의(`*.rq`) filegroup 라벨 하나 또는 라벨 목록 (`//tools:verify_queries`, 의존 저장소는 `@agentic_knowledge_base//tools:verify_queries`).
+        이 저장소 게이트는 공유 묶음에 전용 묶음 `//tools:verify_queries_local` 을 더해 목록으로 준다 (Q235-a).
         주면 안티패턴 질의가 켜진다. 질의가 0개로 풀리면 PASS 가 아니라 CONFIG 다 (task 0327 손질 2).
       chunk_files: 단위 지식 본문 라벨들 (패키지 이름의 filegroup — `//kb/dev` 등). 주면 게이트 `element-drop` 의 frontmatter 키 전수 대조가 켜진다 —
         소비되지 않는 키는 조용히 버려지는 소스 요소다 (현상 P19, 8.21절 G1).
@@ -186,6 +187,8 @@ def kb_gate_test(
         if overlap or not ontology:
             fail("kb_gate_test(%s): reason = True 는 ontology 가 있어야 하고 %s 를 받지 않는다 — 그 검사는 추론 없는 게이트 테스트가 돌린다" %
                  (name, ", ".join(overlap) or "겹치는 검사의 입력"))
+    if type(verify_queries) == "string":
+        verify_queries = [verify_queries]
     vocab = Label("@tiktoken_o200k_base//file")  # 게이트 token-budget 의 계수기 해시값 (p1-chunk-unit-is-tokens)
     vocabs = [] if reason else [vocab]  # 추론 모드는 token-budget 을 돌리지 않는다
     graphs = ontology + shapes + odd + data + standard_vocab + chunk_files + vocabs
@@ -199,7 +202,7 @@ def kb_gate_test(
         _flag_args("--standard-vocab", standard_vocab) +
         # 질의 filegroup 의 파일 경로를 그대로 넘긴다 — 고정 경로 `tools/verify-queries` 는 의존 저장소의 runfiles 에서 빗나가
         # 질의 0개로 PASS 했다. 0개면 validate 가 CONFIG(종료 2)로 멈춘다 (task 0327 손질 2)
-        (["--verify-queries", "$(rootpaths %s)" % verify_queries] if verify_queries else []) +
+        (["--verify-queries"] + ["$(rootpaths %s)" % q for q in verify_queries] if verify_queries else []) +
         (["--residency", "$(rootpath %s)" % residency] if residency else []) +
         (["--waivers", "$(rootpath %s)" % waivers] if waivers else []) +
         (["--gates", "$(rootpath %s)" % gates] if gates else []) +
@@ -207,7 +210,7 @@ def kb_gate_test(
         (["--reason"] if reason else [])
     )
     if verify_queries:
-        graphs = graphs + [verify_queries]
+        graphs = graphs + verify_queries
     if waivers:
         graphs = graphs + [waivers]
     if gates:

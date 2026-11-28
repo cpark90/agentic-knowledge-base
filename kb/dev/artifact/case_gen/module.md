@@ -7,11 +7,11 @@ title: file tools/case_gen.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-case-gen}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-10-31T18:06:07Z}
+generated: {by: process:extract, at: 2026-11-28T15:33:54Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a]
 ---
-**파일** — `tools/case_gen.py` 다. 621줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/case_gen.py` 다. 622줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -43,7 +43,7 @@ refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d
 값을 손으로 적은 항목(`cases` 키 · 관측 재현 밖의 `values`)과 `rule` 없는 항목은 표본 근거가 없으므로 FAIL 이다.
 나머지 변수는 기준값(범위 변수는 lo, 열거 변수는 values 의 첫째)에 둔다. 값이 하나라도 keep 밖이면 테스트 케이스는 `reject` 부류다.
 
-사용: case_gen.py --out <디렉토리> [--root .] [--scenario <자극 단위 지식>…] [--residency defs/kb.bzl] [--odd <ODD yml>]
+사용: case_gen.py --out <디렉토리> [--root <뿌리, 기본 BUILD_WORKSPACE_DIRECTORY 또는 .>] [--scenario <자극 단위 지식>…] [--residency defs/kb.bzl] [--odd <ODD yml>]
       case_gen.py --check [--root .] [--scenario <자극 단위 지식>…] [--cases kb/vv/case] [--all-generated]
 --scenario 가 없으면 생성 모드는 `kb/vv/scenario/` 의 logical 자극 단위 지식 중 입력 펜스가 있는 것 전부를 읽는다. --check 는 준 시나리오만 본다 —
 //:case_drift_test 가 대상 목록을 명시로 준다(빈 목록이면 대상 0 이고 PASS 다. 생성기이므로 SKIP 이 아니다). `--all-generated` 는
@@ -56,6 +56,7 @@ import argparse
 import difflib
 import itertools
 import json
+import os
 import random
 import re
 import sys

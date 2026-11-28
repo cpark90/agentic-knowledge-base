@@ -96,7 +96,7 @@ kb_gate_test(
     # size = "small" 의 기본 제한 60초에 측정 59~64초가 부딪혀 오늘 TIMEOUT 플레이크가 두 번 났다 — 판정 내용이 아니라
     # 예산이 문제이므로 검사를 줄이지 않고 제한만 300초로 올린다 (timeout 은 kb_gate_test 의 **kwargs 로 py_test 에 간다)
     timeout = "moderate",
-    verify_queries = "//tools:verify_queries",
+    verify_queries = ["//tools:verify_queries", "//tools:verify_queries_local"],  # 공유 묶음 + 이 저장소 전용 묶음 (Q235-a)
     # shape 는 약화하지 않고 면제만 선언한다 — 게이트 id `shacl`(축 `파일`). append-only 판정 로그의 토큰 상한
     # 초과처럼 소급 분할이 기록을 다시 쓰는 일인 자리가 그것이다 (docs/waivers.md, 2026-10-01)
     waivers = "//docs:waivers",

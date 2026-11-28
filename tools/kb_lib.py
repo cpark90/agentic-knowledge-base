@@ -810,6 +810,20 @@ def check_lists(text: str) -> list[tuple[int, str]]:
 # `resolve_path` 의 마지막 자리(코어 뿌리)에서 찾는다 (Q231-a)
 UNION_GRAPH_PATHS = ("kg/chunks-kg.ttl", "kg/references-kg.ttl", "kg/base-kg.ttl", "kg/catalog-kg.ttl", "kg/composite-kg.ttl",
                      "kg/gates-kg.ttl", "kb/odd/project-odd.ttl", "kb/ontology/module-terms-kg.ttl")
+# 프로젝트 소유 그래프 — 호출 저장소가 자기 것을 만들어야 하는 경로와 그것을 만드는 타깃이다 (Q237-a). 호출 저장소가 코어가 아니면
+# `resolve_path` 는 이 경로를 코어 뿌리에서 찾지 않는다 — 2026-11-01 개정 이후 다른 프로젝트는 이 저장소의 지식을 쓰지 않으므로,
+# 없으면 이 저장소의 지식으로 조용히 답하지 않고 실패한다. 나머지 union 원소(`kg/gates-kg.ttl` · `kb/odd` 밖의 코어 생성물
+# `kb/ontology/module-terms-kg.ttl`)는 코어 공유이고 지금처럼 코어 뿌리 폴백을 한다. 값은 만드는 bazel 타깃이고, 손 시드는 그 파일을
+# 내보내는 타깃이다
+PROJECT_GRAPH_TARGETS = {
+    "kg/chunks-kg.ttl": "//kg:chunks_kg",
+    "kg/references-kg.ttl": "//kg:references_kg",
+    "kg/base-kg.ttl": "//kg:kg",
+    "kg/catalog-kg.ttl": "//kg:kg",
+    "kg/composite-kg.ttl": "//kg:kg",
+    "kb/odd/project-odd.ttl": "//kb/odd:odd",
+    "space/design-space.ttl": "//space:design_space",
+}
 UNION_GRAPH_GLOBS = ("kb/ontology/**/*-ontology.ttl",)
 # IRI 축약 — 표 출력용. rdflib 의 qname 은 로컬부에 `/` 가 있는 단위 지식 IRI(id:chunk/<uuid>)를 만들지 못한다
 COMPACT_PREFIXES = ((str(AGT), "agt:"), (str(ID), "id:"), ("http://www.w3.org/ns/prov#", "prov:"),
@@ -857,16 +871,40 @@ def default_residency() -> str:
 
 # ── 그래프 union 의 적재 ────────────────────────────────────────────────
 
+def is_core_workspace(root: Path) -> bool:
+    """호출 저장소의 뿌리가 이 모듈의 코어인가 (Q237-a). `root` 의 실경로를 코어 뿌리의 두 표기와 비교한다.
+
+    하나는 `core_root()` 의 실경로다 — `bazel test` 처럼 뿌리가 runfiles 의 이 모듈 디렉토리(현재 디렉토리)인 경우다. 다른 하나는 이
+    파일의 실경로(runfiles 의 링크를 푼 소스)의 두 단계 위다 — 이 저장소에서 `bazel run`(뿌리가 `BUILD_WORKSPACE_DIRECTORY`)이나
+    `python3 tools/…` 로 돌린 경우다. 의존 저장소에서는 둘 다 그 저장소의 뿌리와 다르다 — 이 모듈은 외부 저장소 디렉토리에 있다.
+    """
+    ws = os.path.realpath(root)
+    return ws in (os.path.realpath(core_root()), os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+
 def resolve_path(path: str, root: Path) -> Path | None:
     """워크스페이스 상대 경로를 runfiles(현재 디렉토리) → bazel-bin → 소스 → 이 모듈의 코어 순으로 찾는다. 없으면 None (호출자가 EXIT_CONFIG).
 
     마지막 자리는 의존 저장소가 자기 그래프를 두지 않은 코어 생성물(`kg/gates-kg.ttl`)의 것이다 — 타깃의 `data` 로 선언돼
-    runfiles 에 놓인 것만 거기 있다.
+    runfiles 에 놓인 것만 거기 있다. 프로젝트 소유 경로(`PROJECT_GRAPH_TARGETS`)는 뿌리가 코어가 아니면(`is_core_workspace`) 코어에서
+    찾지 않는다 — 마지막 자리를 빼고, 현재 디렉토리가 코어 뿌리(runfiles 의 이 모듈 디렉토리)이면 첫 자리도 뺀다 (Q237-a).
     """
-    for cand in (Path(path), root / "bazel-bin" / path, root / path, core_root() / path):
+    cands = [Path(path), root / "bazel-bin" / path, root / path, core_root() / path]
+    if path in PROJECT_GRAPH_TARGETS and not is_core_workspace(root):
+        cands = cands[1:3] if os.path.realpath(".") == os.path.realpath(core_root()) else cands[:3]
+    for cand in cands:
         if cand.is_file():
             return cand
     return None
+
+
+def missing_graph_message(path: str, root: Path) -> str:
+    """그래프 파일이 없을 때의 메시지 — 무엇이(경로) 어느 뿌리에 없고 어느 타깃이 만드는지 적는다 (Q237-a)."""
+    target = PROJECT_GRAPH_TARGETS.get(path)
+    if target is not None and not is_core_workspace(root):
+        return (f"{path}: 이 저장소의 단위 지식 그래프가 없다 — 찾은 뿌리 {os.path.realpath(root)} (runfiles · bazel-bin · 소스). "
+                f"`bazel build {target}` 으로 만든다. 코어(agentic_knowledge_base)의 지식으로 대신하지 않는다 (Q237-a)")
+    return f"{path}: 그래프 파일이 없다 — bazel build //kg:chunks_kg //kg:references_kg //kg:gates_kg //kb/odd:odd //kb/ontology:module_terms"
 
 
 def resolve_glob(pattern: str, root: Path) -> list[Path]:
@@ -914,13 +952,13 @@ def load_union(ttls: list[str], root: Path) -> Graph:
         for t in ttls:
             f = resolve_path(t, root)
             if f is None:
-                raise ValueError(f"{t}: 그래프 파일이 없다 — bazel build //kg:chunks_kg //kg:references_kg //kb/odd:odd")
+                raise ValueError(missing_graph_message(t, root))
             files.append(f)
     else:
         for p in UNION_GRAPH_PATHS:
             f = resolve_path(p, root)
             if f is None:
-                raise ValueError(f"{p}: 그래프 파일이 없다 — bazel build //kg:chunks_kg //kg:references_kg //kg:gates_kg //kb/odd:odd //kb/ontology:module_terms")
+                raise ValueError(missing_graph_message(p, root))
             files.append(f)
         for pat in UNION_GRAPH_GLOBS:
             found = resolve_core_glob(pat, root)

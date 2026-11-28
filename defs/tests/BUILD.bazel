@@ -630,10 +630,11 @@ genrule(
     srcs = [
         "//kb/ontology:modules",
         "//tools:verify_queries",
+        "//tools:verify_queries_local",
     ],
     outs = ["term_without_module_rejected.out"],
     cmd = "! $(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
-          "--verify-queries $(execpaths //tools:verify_queries) > $@ && " +
+          "--verify-queries $(execpaths //tools:verify_queries) $(execpaths //tools:verify_queries_local) > $@ && " +
           "grep -qF 'term-without-module.rq: https://agentic-knowledge-base.dev/agt/AlgorithmFactor ' $@ && " +
           "grep -qF 'term-without-module.rq: … 외 ' $@",
     tags = ["manual"],
@@ -647,13 +648,14 @@ genrule(
         "//kb/ontology:module_terms",
         "//kb/ontology:modules",
         "//tools:verify_queries",
+        "//tools:verify_queries_local",
         "@prov_o//file",
         "@skos//file",
     ],
     outs = ["term_without_module_accepted.out"],
     cmd = "$(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
           "--data $(execpath //kb/ontology:module_terms) --standard-vocab $(execpaths @prov_o//file) $(execpaths @skos//file) " +
-          "--verify-queries $(execpaths //tools:verify_queries) > $@ && " +
+          "--verify-queries $(execpaths //tools:verify_queries) $(execpaths //tools:verify_queries_local) > $@ && " +
           "grep -qF 'PASS [validate]' $@ && ! grep -qF 'FAIL [' $@",
     tags = ["manual"],
     tools = ["//tools:validate"],
@@ -666,6 +668,31 @@ build_test(
         ":term_without_module_accepted",
         ":term_without_module_rejected",
     ],
+)
+
+# 프로젝트 소유 그래프의 코어 폴백 금지 (유저 결정 Q237-a, kb_lib.PROJECT_GRAPH_TARGETS). 작업 공간 뿌리를 코어가 아닌 빈 디렉토리로
+# 둔다 — 의존 저장소가 자기 단위 지식 그래프 없이 `bazel run @agentic_knowledge_base//tools:query` 를 돌린 꼴이다. 고정물은 이 genrule 이
+# 낸다(새 소스 파일 없음). (1) 음성: runfiles 에 코어의 kg/chunks-kg.ttl 이 있어도(Q236-a) 그리로 떨어지지 않고 CONFIG(종료 2)로 끝나며,
+# 메시지가 없는 경로와 만드는 타깃을 적는다. (2) 양성: 같은 뿌리에 프로젝트 소유 경로만 빈 그래프로 두면 코어 공유 그래프
+# (kg/gates-kg.ttl · kb/ontology/module-terms-kg.ttl)는 뿌리에 없어도 코어 뿌리에서 읽혀 질의가 종료 0으로 돈다
+genrule(
+    name = "foreign_workspace_no_core_fallback",
+    outs = ["foreign_workspace_no_core_fallback.out"],
+    cmd = "Q=$$PWD/$(execpath //tools:query); O=$$PWD/$@; W=$$(mktemp -d); " +
+          "( cd $$W && BUILD_WORKSPACE_DIRECTORY=$$W $$Q CQ-12 --labels > $$O 2>&1 ) || echo \"exit=$$?\" >> $$O; " +
+          "grep -qxF 'exit=2' $$O && grep -qF 'CONFIG kg/chunks-kg.ttl: 이 저장소의 단위 지식 그래프가 없다' $$O && " +
+          "grep -qF 'bazel build //kg:chunks_kg' $$O && grep -qF '지식으로 대신하지 않는다' $$O && " +
+          "mkdir -p $$W/kg $$W/kb/odd && touch $$W/kg/chunks-kg.ttl $$W/kg/references-kg.ttl $$W/kg/base-kg.ttl " +
+          "$$W/kg/catalog-kg.ttl $$W/kg/composite-kg.ttl $$W/kb/odd/project-odd.ttl && " +
+          "( cd $$W && BUILD_WORKSPACE_DIRECTORY=$$W $$Q CQ-12 --labels >> $$O 2>&1 ) && " +
+          "test ! -e $$W/kg/gates-kg.ttl && ! grep -qF 'CONFIG kg/gates-kg.ttl' $$O && rm -rf $$W",
+    tags = ["manual"],
+    tools = ["//tools:query"],
+)
+
+build_test(
+    name = "foreign_workspace_test",
+    targets = [":foreign_workspace_no_core_fallback"],
 )
 
 # 시나리오의 ODD 관계 태그(shape tag-shapes.ttl 의 ScenarioOddRelationShape, 결정 p3-out-of-odd-case-tagging) — 게이트 `shacl`.
