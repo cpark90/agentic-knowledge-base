@@ -13,3 +13,6 @@
 5. 메시지: 무엇을(역할별) · 왜 · 남은 것. 끝에 하네스 지침의 trailer(모델명 하드코딩 금지).
 6. `git push origin main` → `git log --oneline -1` · `git status --short | wc -l` = 0 확인.
 7. **커밋 뒤 같은 검사 셋을 다시 본다**(다른 세션이 그 사이 썼을 수 있다) — 바뀌었으면 보고만.
+
+## 진행 중 task 위의 커밋 요청 (2026-11-28, 67d0dcc·2e134cb)
+유저가 orchestrator task 진행 중에 커밋·push를 요청하면: `bazel test //...` 종료 코드 0이면 트리를 통째로 **중간 체크포인트**로 커밋하고 메시지 첫 줄과 본문에 "in progress·checkpoint"를 적는다(완료로 적지 않는다). 곧바로 `knowledge`로 orchestrator에 체크포인트 id를 알리고 result의 커밋 지점 "전"을 그 id로 읽게 한다. 이 호스트(straw-field-1)에는 git 사용자 설정이 없어 `git -c user.name=cpark90 -c user.email=<유저 메일>`로 커밋한다.
