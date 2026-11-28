@@ -32,7 +32,8 @@ noul·choice·score 셋이고 선택 집합은 255 이하다. 넘으면 독립 �
       bazel run //tools:judge -- --pairs <key.json> --responses <json> --responses <json> [--record] [--into <디렉토리>]
       python3 tools/judge.py --question labelRepresentsBody --responses r1.json --responses r2.json --decoys key.json
 출력·종료: 보고는 stdout(`--out`으로 파일)이고 `--record`는 판정 로그(`kb/vv/run/judge-<UTC>.md`)와 결과
-주석(`kb/vv/verdict/<슬러그>.md`)을 append-only로 쓴다. 질문 없음·형 밖·선택 집합 255 초과·응답 없음·읽을 수 없는
+주석(`kb/vv/verdict/<슬러그>.md`)을 append-only로 쓴다. 재판정이 새 결과 주석을 쓰면 질문·대상 집합·판정자 집합이
+같은 살아 있는 앞 결과 주석을 `status: deprecated` 로 닫고 값·본문은 그대로 둔다(Q209-a). 질문 없음·형 밖·선택 집합 255 초과·응답 없음·읽을 수 없는
 입력은 `FAIL [judge] …` + EXIT_CONFIG. 판정 대상(단위 지식·미끼)이 0건이면 EXIT_SKIP이다.
 """
 from __future__ import annotations
@@ -528,10 +529,26 @@ def write_records(root: Path, rows: list[dict], q: dict, name: str, decoy: str, 
     결과 주석의 파일명은 `<파트 디렉토리>-<파일 stem>`(`verdict_stem`)을 쓴다(2026-09-30 vnv 결함 보고 ②) —
     결정 기록은 파일 stem이 전부 `conclusion`·`rationale`·`alternatives`뿐이라 파일명이 그대로 부딪힌다
     (측정: 실표본 60 중 50건이 그 충돌로 로그에 못 들어갔다). 부모 디렉토리 이름(결정 슬러그)을 더하면 유일하다.
+    결과 주석의 이름이 이미 있으면 로그도 쓰기 전에 멈춘다. 다 쓴 뒤에는 같은 질문·대상·판정자의 살아 있는 앞 판정 결과 주석을
+    deprecated 로 닫는다(`close_superseded`, Q209-a).
     """
     stamp = kb_lib.utc_stamp(now)
     log_dir, verdict_dir = root / kb_lib.JUDGE_LOG_DIR, root / kb_lib.JUDGE_VERDICT_DIR
     chunks, texts = log_texts(rows, q, name, decoy, source, stamp, enc, shapes)  # 위반이 하나라도 있으면 아무 것도 쓰지 않는다
+    if rows and rows[0].get("pair"):   # 쌍 모드 — 결과 주석은 쌍마다 하나다
+        groups: dict = defaultdict(list)
+        for r in rows:
+            groups[r["iri"]].append(r)
+        planned = [(verdict_dir / f"{kb_lib.JUDGE_LOG_PREFIX}{name.lower()}-pair-{grp[0]['pair_fp'][:8]}.md",
+                    verdict_pair_chunk(grp, q, name, stamp), "같은 질문·쌍") for grp in groups.values()]
+    else:
+        planned = [(verdict_dir / f"{kb_lib.JUDGE_LOG_PREFIX}{name.lower()}-{r['verdict_stem']}-{slug(r['judge'])}.md",
+                    verdict_chunk(r, q, name, stamp), "같은 질문·판정자") for r in rows]
+    seen: set = set()
+    for target, _, what in planned:   # 덮어쓰기는 없다 — 같은 이름의 앞 주석이 있으면 아무 것도 쓰지 않고 멈춘다(닫지도 않는다)
+        if target.exists() or target in seen:
+            raise JudgeError(f"{target}: 이미 있다 — {what}의 앞 판정이 있다. 그 주석의 `해소:` 를 먼저 닫는다")
+        seen.add(target)
     log_dir.mkdir(parents=True, exist_ok=True)
     verdict_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -542,24 +559,60 @@ def write_records(root: Path, rows: list[dict], q: dict, name: str, decoy: str, 
             raise JudgeError(f"{target}: 이미 있다 — 판정 로그는 append-only 다 (r-026)")
         target.write_text(texts[i - first], encoding="utf-8")
         written.append(target)
-    if rows and rows[0].get("pair"):   # 쌍 모드 — 결과 주석은 쌍마다 하나다
-        groups: dict = defaultdict(list)
-        for r in rows:
-            groups[r["iri"]].append(r)
-        for grp in groups.values():
-            target = verdict_dir / f"{kb_lib.JUDGE_LOG_PREFIX}{name.lower()}-pair-{grp[0]['pair_fp'][:8]}.md"
-            if target.exists():
-                raise JudgeError(f"{target}: 이미 있다 — 같은 질문·쌍의 앞 판정이 있다. 그 주석의 `해소:` 를 먼저 닫는다")
-            target.write_text(verdict_pair_chunk(grp, q, name, stamp), encoding="utf-8")
-            written.append(target)
-        return written
-    for r in rows:
-        target = verdict_dir / f"{kb_lib.JUDGE_LOG_PREFIX}{name.lower()}-{r['verdict_stem']}-{slug(r['judge'])}.md"
-        if target.exists():
-            raise JudgeError(f"{target}: 이미 있다 — 같은 질문·판정자의 앞 판정이 있다. 그 주석의 `해소:` 를 먼저 닫는다")
-        target.write_text(verdict_chunk(r, q, name, stamp), encoding="utf-8")
+    for target, text, _ in planned:
+        target.write_text(text, encoding="utf-8")
         written.append(target)
+    for old in close_superseded(verdict_dir, [(t, x) for t, x, _ in planned], stamp):
+        print(f"닫음: {old.as_posix()} — 같은 질문·대상·판정자의 재판정이 대신한다 (status: deprecated, Q209-a)")
     return written
+
+
+def verdict_key(text: str) -> tuple[tuple, str] | None:
+    """판정 결과 주석의 재판정 키와 status — ((질문, 링크 종류, 대상 IRI 집합, 판정자 집합), status). 판정 결과 주석
+    (generated.by `process:judge`, type annotation)이 아니면 None 이다. 질문·판정자·링크 종류는 이 도구가 쓴 `thought` 줄에서
+    읽고(`verdict_chunk`·`verdict_pair_chunk`), 대상은 `targets:` 의 집합이라 순서를 보지 않는다. 링크 종류는 쌍 모드에만 있다."""
+    lines = text.splitlines()
+    if not lines or lines[0] != "---":
+        return None
+    end = kb_lib.frontmatter_end(lines)
+    head = dict(ln.split(": ", 1) for ln in lines[1:end] if ": " in ln)
+    if head.get("type") != "annotation" or not head.get("generated", "").startswith(f"{{by: {GENERATOR},"):
+        return None
+    thought = next((ln for ln in lines[end:] if ln.startswith("thought")), "")
+    q = re.search(r"질문 `agt:(\w+)`", thought)
+    judges = re.findall(r"`([^`]+)` 는 `[^`]+`\(확신도", thought) or re.findall(r"판정자는 `([^`]+)`", thought)
+    if not q or not judges:
+        return None
+    kind = re.search(r"링크 종류는 `([^`]+)`", thought)
+    targets = frozenset(t.strip() for t in head.get("targets", "").strip("[]").split(",") if t.strip())
+    return (q.group(1), kind.group(1) if kind else "", targets, frozenset(judges)), head.get("status", "")
+
+
+def close_superseded(verdict_dir: Path, planned: list[tuple[Path, str]], stamp: str) -> list[Path]:
+    """재판정이 앞 판정을 닫는다 (유저 결정 Q209-a). 새로 쓴 결과 주석과 키(`verdict_key` — 질문·링크 종류·대상 집합·판정자
+    집합)가 같고 살아 있는(deprecated 아닌) 앞 판정 결과 주석의 `status` 를 `deprecated` 로, `generated` 를 `{by: process:judge,
+    at: <닫은 시각>}` 으로 바꾼다. 값·라벨·본문은 그대로이고 파일은 지우지 않는다. 판정자가 다르면 별개의 기록이라 닫지 않는다.
+    이번 실행이 쓴 파일(`planned`)은 대상이 아니다 — 같은 이름이면 쓰기 전에 멈추므로 덮어쓴 앞 판정을 닫는 일은 없다."""
+    keys = {k[0] for _, text in planned if (k := verdict_key(text))}
+    mine = {t.resolve() for t, _ in planned}
+    closed = []
+    for f in sorted(verdict_dir.glob("*.md")):
+        if f.resolve() in mine:
+            continue
+        text = f.read_text(encoding="utf-8")
+        got = verdict_key(text)
+        if not got or got[0] not in keys or got[1] == "deprecated":
+            continue
+        lines = text.split("\n")
+        end = kb_lib.frontmatter_end(lines)
+        for i in range(1, end):
+            if lines[i].startswith("status: "):
+                lines[i] = "status: deprecated"
+            elif lines[i].startswith("generated: "):
+                lines[i] = f"generated: {{by: {GENERATOR}, at: {stamp}}}"
+        f.write_text("\n".join(lines), encoding="utf-8")
+        closed.append(f)
+    return closed
 
 
 # ── 보고 ────────────────────────────────────────────────────────────────────────────────────────────────

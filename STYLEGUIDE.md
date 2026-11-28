@@ -151,7 +151,7 @@
 
 - **[지킴]** 게이트 도구는 실패하면 비영 코드로 종료하면서 `FAIL [검사명]` 접두사와 근거 인용을 내므로, 메시지가 곧 수정 안내다 ([`p6-gate-catalogue`](kb/dev/decision/p6-gate-catalogue/conclusion.md)).
 - **[지킴]** shape나 게이트 코드를 삭제하거나 완화해 검사를 약화하는 변경은 유저 승인 사항이다 ([`p6-weakening-a-check-needs-user-approval`](kb/dev/decision/p6-weakening-a-check-needs-user-approval/conclusion.md)). 반면 면제는 약화가 아니어서 orchestrator가 판정하고 `docs/waivers.md`에 선언해 공개한다(Q7-b).
-- **[지킴]** 규약 상수의 단일 정의 위치는 `tools/kb_lib.py`이고 다른 파일에 복제하지 않는다 ([`p6-gate-tool-code-structure`](kb/dev/decision/p6-gate-tool-code-structure/conclusion.md)). 다만 값이 `kb_lib` 밖에 적히는 자리가 둘 있다. 분석 시점에 쓰이는 표인 `GATES`, `RESIDENCY`, `EXTRACTED_SOURCES`, `USES_TARGETS`는 `defs/kb.bzl`의 리터럴이고 `kb_lib`이 그 리터럴을 읽어 파생한다. 본문 떼기와 토큰 계수기, `PLANES`와 `LEVELS`, `STATES` 리터럴 읽기는 `tools/chunk2kg.py`에 있고 `kb_lib`이 그 이름을 다시 내보낸다.
+- **[지킴]** 규약 상수의 단일 정의 위치는 `tools/kb_lib.py`이고 다른 파일에 복제하지 않는다 ([`p6-gate-tool-code-structure`](kb/dev/decision/p6-gate-tool-code-structure/conclusion.md)). 다만 값이 `kb_lib` 밖에 적히는 자리가 둘 있다. 분석 시점에 쓰이는 표인 `GATES`, `RESIDENCY`, `EXTRACTED_SOURCES`는 `defs/kb.bzl`의 리터럴이고 `kb_lib`이 그 리터럴을 읽어 파생한다. 본문 떼기와 토큰 계수기, `PLANES`와 `LEVELS`, `STATES` 리터럴 읽기는 `tools/chunk2kg.py`에 있고 `kb_lib`이 그 이름을 다시 내보낸다.
 - **[권장]** 새 검사는 독립 함수 `check_*() -> list[str]`로 추가하고 `main`에서 합류한다 ([`p6-gate-tool-code-structure`](kb/dev/decision/p6-gate-tool-code-structure/conclusion.md)).
 
 ## §8. 소통 채널 (`harness/channel/` · `harness/user/`)

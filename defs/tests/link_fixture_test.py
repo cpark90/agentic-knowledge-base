@@ -26,6 +26,8 @@
         a = ln(3/2) / ln 3 · b = 0 이고, LOO 값은 남은 무리의 빈도(1/2 · 3/4 · 1/4 · 1/2)다. 두 배 표본(20건)의 LOO Brier 는 8/27 이다
   자름  p = 0 · 1 은 [ε, 1 − ε]로 잘려 a·L + b = ln 2 · b = ln 2 / 2 (L = ln((1 − ε)/ε))로 맞는다
   불가  분리 표본 · 라벨 한 값 · 반복 상한 안의 미수렴은 사유 문자열이고, 10건이면 '표본 부족'(short)이다
+재판정 닫기 (Q209-a) — `judge.close_superseded` 는 질문·대상 집합·판정자 집합이 새 결과 주석과 같은 살아 있는 앞 판정만 deprecated 로
+  닫는다. 판정자가 다르거나 이미 deprecated 이거나 새 주석과 같은 파일이면 바이트가 그대로다.
 머리 전환 (Q161-a) — 판정 로그(`입력 해시값` 열)와 실행 기록(`테스트 케이스` 열)의 머리를 읽는 곳 넷이 기록 시각으로 머리를 가린다.
   전환 시각(kb_lib.RECORD_HEADER_SINCE) 이전 기록 + 새 머리와 이후 기록 + 옛 머리는 FAIL, 맞는 짝은 PASS 다. judge 기록은 새 머리를 쓴다.
 사용: link_fixture_test.py [--vocab <o200k_base>]
@@ -372,6 +374,50 @@ def judgement_pairs_level(tmp: Path, vocab: str) -> list[str]:
     return [] if got == want else [f"주석 수준: 앵커 → 주석 수준이 {want} 가 아니다 — 실제 {got}"]
 
 
+def judgement_supersede(tmp: Path) -> list[str]:
+    """재판정의 닫기 (Q209-a) — `judge.close_superseded` 는 새 결과 주석과 질문·대상 집합·판정자 집합이 같은 살아 있는 앞 판정만
+    deprecated 로 닫고 `generated` 를 `process:judge`·닫은 시각으로 바꾼다. 사례: (가) 같은 판정자의 재판정은 닫는다(쌍 · 단일, 쌍은 대상
+    순서가 달라도 같다) · (나) 판정자가 다르면 닫지 않는다 · (다) 이미 deprecated 인 앞 판정은 바이트가 그대로다 · (라) 새 주석과 같은
+    파일은 대상이 아니다(덮어쓰기는 쓰기 전에 멈춘다)."""
+    vd = tmp / "sup" / kb_lib.JUDGE_VERDICT_DIR
+    vd.mkdir(parents=True, exist_ok=True)
+    q = {"label": "고정물 질문", "label_en": "fixture question"}
+    old_at, stamp = "2026-11-01T00:00:00Z", "2026-11-28T00:00:00Z"
+    base = {"value": "no", "confidence": 0.3, "level": "concrete", "route": "사람 확인 큐", "agree": kb_lib.JUDGE_AGREEMENT[0]}
+
+    def pair(a: str, b: str, fp: str, judges: tuple, at: str = old_at) -> str:
+        grp = [dict(base, iri=kb_lib.pair_target(f"{ID}{a}", f"{ID}{b}", "overlapsWith"), pair_fp=fp, fingerprint=fp * 2, judge=j)
+               for j in judges]
+        return judge.verdict_pair_chunk(grp, q, "overlapsHolds", at)
+
+    def single(judge_id: str, at: str = old_at) -> str:
+        return judge.verdict_chunk(dict(base, verdict_stem="fx-s-conclusion", judge=judge_id, iri=f"{ID}fx-s", fingerprint="e" * 16),
+                                   q, "labelRepresentsBody", at)
+    deprecated = pair("fx-a", "fx-b", "cccccccc", ("fx/one", "fx/two")).replace("status: draft", "status: deprecated", 1)
+    olds = {"pair-same": pair("fx-a", "fx-b", "aaaaaaaa", ("fx/one", "fx/two")),        # (가) 같은 키 — 닫힌다
+            "pair-other-judge": pair("fx-a", "fx-b", "bbbbbbbb", ("fx/one", "fx/three")),  # (나) 판정자 집합이 다르다
+            "pair-deprecated": deprecated,                                                   # (다) 이미 닫혔다
+            "single-judge-a": single("fx/judge-a"),                                          # (가) 단일 — 같은 판정자
+            "single-judge-b": single("fx/judge-b"),                                          # (나) 단일 — 다른 판정자
+            "new-pair": pair("fx-a", "fx-b", "dddddddd", ("fx/two", "fx/one"))}              # (라) 새 주석과 같은 파일
+    for k, text in olds.items():
+        (vd / f"{k}.md").write_text(text, encoding="utf-8")
+    planned = [(vd / "new-pair.md", pair("fx-b", "fx-a", "dddddddd", ("fx/two", "fx/one"), stamp)),
+               (vd / "new-single.md", single("fx/judge-a", stamp))]
+    closed = {f.stem for f in judge.close_superseded(vd, planned, stamp)}
+    fails = [] if closed == {"pair-same", "single-judge-a"} else [f"재판정 닫기: 닫힌 주석이 (가) 둘이 아니다 — {sorted(closed)}"]
+    for k in ("pair-same", "single-judge-a"):
+        got = (vd / f"{k}.md").read_text(encoding="utf-8")
+        want = olds[k].replace("status: draft", "status: deprecated", 1).replace(
+            f"generated: {{by: {kb_lib.JUDGE_GENERATOR}, at: {old_at}}}", f"generated: {{by: {kb_lib.JUDGE_GENERATOR}, at: {stamp}}}", 1)
+        if got != want:
+            fails.append(f"재판정 닫기: {k} 가 status·generated 두 줄만 바뀐 꼴이 아니다 (가)")
+    for k in ("pair-other-judge", "single-judge-b", "pair-deprecated", "new-pair"):
+        if (vd / f"{k}.md").read_text(encoding="utf-8") != olds[k]:
+            fails.append(f"재판정 닫기: {k} 가 바뀌었다 — (나)·(다)·(라)는 건드리지 않는다")
+    return fails
+
+
 def record_header_switch() -> list[str]:
     """기록 표 머리의 전환 (Q161-a) — 머리를 읽는 곳마다 두 방향. 전환 시각 이전 기록 + 새 머리 → FAIL(읽지 않음),
     이후 기록 + 옛 머리 → FAIL, 맞는 짝 → PASS. 판정 로그는 chunk_lint `judge-log` 게이트와 kb_lib.judge_log_rows(run_evidence 판정
@@ -470,7 +516,7 @@ def main() -> int:
     for reason in (link.R_CROSS_LINK, link.R_CASE_DERIVES):
         if f"{reason} 1" not in summary:
             fails.append(f"음성: 탈락 분포에 `{reason} 1` 이 없다 — {summary}")
-    fails += judgement_view(tmp) + judged_sample() + cap_label_free(tmp) + judgement_evidence(tmp) + record_header_switch() + belief_platt()
+    fails += judgement_view(tmp) + judged_sample() + cap_label_free(tmp) + judgement_evidence(tmp) + judgement_supersede(tmp) + record_header_switch() + belief_platt()
     if args.vocab:
         fails += judgement_pairs(tmp, str(Path(args.vocab).resolve())) + judgement_pairs_level(tmp, str(Path(args.vocab).resolve()))
     else:
@@ -479,7 +525,7 @@ def main() -> int:
         print(f"FAIL [link-fixture] {f}")
     if not fails:
         print("PASS [link-fixture] — 양성 1 (목표 → 요구 derivesFrom) · 음성 2 (KB 가로지름 · 케이스의 derivesFrom) · "
-              "판정 넷 · 일치(−,−) 표본(크기·재현·큐 구성) · 상한 구성(라벨 무관) · 판정 증거(반박만은 후보, 낡음·확정은 없음) · 쌍 판정 기록 · 주석 수준(묘비 앵커) · 기록 머리 전환(두 방향 × 읽는 곳 넷) · Platt 보정(대칭 · LOO · 자름 · 보정 불가 · 표본 부족)")
+              "판정 넷 · 일치(−,−) 표본(크기·재현·큐 구성) · 상한 구성(라벨 무관) · 판정 증거(반박만은 후보, 낡음·확정은 없음) · 쌍 판정 기록 · 주석 수준(묘비 앵커) · 재판정 닫기(같은 키 · 다른 판정자 · 이미 닫힘 · 같은 파일) · 기록 머리 전환(두 방향 × 읽는 곳 넷) · Platt 보정(대칭 · LOO · 자름 · 보정 불가 · 표본 부족)")
     return 1 if fails else 0
 
 

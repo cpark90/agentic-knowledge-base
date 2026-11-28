@@ -7,11 +7,11 @@ title: file tools/judge.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-judge}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-11-27T02:39:25Z}
+generated: {by: process:extract, at: 2026-11-27T18:25:23Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/d3023605-893e-42fb-a22a-3cd1241e45b0]
 ---
-**파일** — `tools/judge.py` 다. 756줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/judge.py` 다. 809줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -51,7 +51,8 @@ noul·choice·score 셋이고 선택 집합은 255 이하다. 넘으면 독립 �
       bazel run //tools:judge -- --pairs <key.json> --responses <json> --responses <json> [--record] [--into <디렉토리>]
       python3 tools/judge.py --question labelRepresentsBody --responses r1.json --responses r2.json --decoys key.json
 출력·종료: 보고는 stdout(`--out`으로 파일)이고 `--record`는 판정 로그(`kb/vv/run/judge-<UTC>.md`)와 결과
-주석(`kb/vv/verdict/<슬러그>.md`)을 append-only로 쓴다. 질문 없음·형 밖·선택 집합 255 초과·응답 없음·읽을 수 없는
+주석(`kb/vv/verdict/<슬러그>.md`)을 append-only로 쓴다. 재판정이 새 결과 주석을 쓰면 질문·대상 집합·판정자 집합이
+같은 살아 있는 앞 결과 주석을 `status: deprecated` 로 닫고 값·본문은 그대로 둔다(Q209-a). 질문 없음·형 밖·선택 집합 255 초과·응답 없음·읽을 수 없는
 입력은 `FAIL [judge] …` + EXIT_CONFIG. 판정 대상(단위 지식·미끼)이 0건이면 EXIT_SKIP이다.
 """
 from __future__ import annotations

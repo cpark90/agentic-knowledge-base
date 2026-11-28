@@ -9,8 +9,8 @@ status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f987e08c-fba7-43d8-9e0a-903edbd9375a, https://agentic-knowledge-base.dev/id/chunk/90fc2df7-0a74-43fe-9c8f-546c7afdf1d3]
-generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}
-verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T19:33:43+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}]
+generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:21:56+09:00}
+verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T19:33:43+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:21:56+09:00}]
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/d36b748b-cc0d-46c5-9df7-7d05708e3cd1
 composite: {id: https://agentic-knowledge-base.dev/id/composite/d36b748b-cc0d-46c5-9df7-7d05708e3cd1, title_ko: 게이트 도구의 코드 구조, title: Gate tool code structure}
@@ -24,7 +24,7 @@ composite: {id: https://agentic-knowledge-base.dev/id/composite/d36b748b-cc0d-46
 
 | 값 | 적힌 자리 | `kb_lib`의 몫 |
 |---|---|---|
-| 게이트 id 등록부 `GATES`(2026-10-02) · 수준 허용표 `RESIDENCY` · 방출 경계 `EXTRACTED_SOURCES` · 치역 경계 `USES_TARGETS` | `defs/kb.bzl`의 리터럴 | 리터럴을 읽어 파생한다. `load_gates`가 적재 시점에 `<이름>_GATE` 상수를 만든다 |
+| 게이트 id 등록부 `GATES`(2026-10-02) · 수준 허용표 `RESIDENCY` · 방출 경계 `EXTRACTED_SOURCES` | `defs/kb.bzl`의 리터럴 | 리터럴을 읽어 파생한다. `load_gates`가 적재 시점에 `<이름>_GATE` 상수를 만든다 |
 | 본문 떼기·토큰 계수기·`PLANES`·`LEVELS`·`STATES` 리터럴 읽기 | `tools/chunk2kg.py` | 이름을 다시 내보낸다 |
 
 손으로 둔 `*_GATE` 상수는 없다. 게이트 `gate-registry`(`validate`)가 코드의 게이트 태그 집합과 `GATES`의 일치를 판정하고, `defs/kb.bzl`의 `check_gates`가 리터럴의 자기 정합성을 로드 시점에 판정한다.

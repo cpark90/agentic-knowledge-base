@@ -240,7 +240,7 @@ v1에서 온 옛 결정 트리는 결정 기록으로 옮긴 뒤 지웠고, 그 
 
 | 족 | 뜻 | 잎 | 전파 |
 |---|---|---|---|
-| `agt:references` | 본문이 식별자로 가리킨다 | `cites` · `targets` · `usesDefinition`(정의에서 같은 모듈의 정의로 가는 링크이며 추출기가 AST의 최상위 이름 참조에서 낸다, 2026-09-30) | 대상이 바뀌면 출발점이 `suspect`가 된다 |
+| `agt:references` | 본문이 식별자로 가리킨다 | `cites` · `targets` · `usesDefinition`(정의에서 같은 모듈의 정의로 가는 링크이고 2026-09-30부터 2026-11-28까지 추출기가 냈으며 지금은 내지 않는다, Q191-a) | 대상이 바뀌면 출발점이 `suspect`가 된다 |
 | `agt:semanticallyDependsOn` | 빼면 의미상 불완전하다 | `refines` · `satisfies` · `constrains` · `verifies` · `derivesFrom` · `usesConcept` · `assumes` · `generates` · `allocates` | 위와 같다. 다만 지식 종류의 단방향 안에서만 전파한다 |
 | `agt:relatedTo` | 참조·의미 의존 어느 족에도 들지 않는 관련성 | `coUpdatesWith` · `conflictsWith` · `overlapsWith`(가장 약한 잎이며 이름 없는 관련성의 자리다, 2026-09-26) | 대칭이므로 양쪽이 `suspect`가 된다 |
 | (구성 관계) | 함께 읽힘·순서 | `hasDirectPart` | 부분이 무효면 전체가 `suspect`가 된다 |
