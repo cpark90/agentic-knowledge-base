@@ -7,8 +7,8 @@ source: tools/cq-queries
 resource: https://agentic-knowledge-base.dev/id/src-tools-cq-queries
 package: kb/dev/artifact/cq-queries
 layer: process
-at: 2026-10-31T18:06:07Z
-source_hash: 725975b6062f13f5
+at: 2026-11-27T02:39:25Z
+source_hash: eb00f3b30648bfa1
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/0c829785-f155-4ab8-bf9a-1f69b0d3e85d
 serves: []
@@ -42,6 +42,7 @@ ids:
   query:CQ-25: https://agentic-knowledge-base.dev/id/chunk/861c0bc4-ee8c-4a09-8953-6fbf9a4ff879
   query:CQ-28: https://agentic-knowledge-base.dev/id/chunk/8edad4ea-82cb-4ee4-b073-fa788f2be865
   query:CQ-29: https://agentic-knowledge-base.dev/id/chunk/892dbfac-ac99-4f3c-b07a-54d1b95ded2a
+  query:CQ-30: https://agentic-knowledge-base.dev/id/chunk/e24f3418-1c4a-4115-bac3-a70fb21e612f
   query:CQ-31: https://agentic-knowledge-base.dev/id/chunk/506dc4a2-ce43-43bc-8a8e-96008f044bb4
   query:CQ-32: https://agentic-knowledge-base.dev/id/chunk/8a818b02-6608-4437-9825-971ed263eb78
   query:CQ-33: https://agentic-knowledge-base.dev/id/chunk/c2a4db1a-c5e4-4dd4-9d58-c638558ca646

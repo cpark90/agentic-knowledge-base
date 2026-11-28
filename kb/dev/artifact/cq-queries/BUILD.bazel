@@ -280,6 +280,18 @@ kb_chunk(
 )
 
 kb_chunk(
+    name = "CQ-30",
+    src = "CQ-30.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/e24f3418-1c4a-4115-bac3-a70fb21e612f",
+    plane = "artifact",
+    level = "executable",
+    status = "stable",
+    refines = [
+        "//kb/dev/decision:p2-competency-questions",
+    ],
+)
+
+kb_chunk(
     name = "CQ-31",
     src = "CQ-31.md",
     iri = "https://agentic-knowledge-base.dev/id/chunk/506dc4a2-ce43-43bc-8a8e-96008f044bb4",
@@ -402,6 +414,7 @@ kb_bundle(
         ":CQ-25",
         ":CQ-28",
         ":CQ-29",
+        ":CQ-30",
         ":CQ-31",
         ":CQ-32",
         ":CQ-33",
