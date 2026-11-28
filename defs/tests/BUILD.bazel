@@ -521,6 +521,38 @@ build_test(
     ],
 )
 
+# 게이트 `element-drop` — 손으로 쓴 `uses:` 키는 미지 키로 거부된다(유저 답 Q208-a, 2026-11-28). 코드 추출이 정의 단위
+# 항목을 내지 않게 되면서(Q191-a) `uses`(agt:usesDefinition 방출)를 chunk2kg 가 소비하는 키에서 뺐다. 고정물은 genrule 이
+# 출력 디렉토리에 쓰는 artifact 단위 지식 둘이다 — 자극은 `uses:` 를 더하고 통제는 그 키만 뺀다
+genrule(
+    name = "uses_key_rejected",
+    srcs = ["//kb/ontology:modules"],
+    outs = [
+        "uses_key_rejected.out",
+        "fx-uses.md",
+        "fx-uses-control.md",
+    ],
+    cmd = "H='---\\nid: urn:fx:uses\\ntype: artifact\\nlevel: executable\\ntitle_ko: 호출 키 자극\\ntitle: Uses key stimulus\\n" +
+          "status: draft\\ngenerated: {by: process:extract, at: 2026-11-28T00:00:00Z}\\n' && " +
+          "printf -- \"$${H}uses: [urn:fx:other]\\n---\\n본문이다.\\n\" > $(location fx-uses.md) && " +
+          "printf -- \"$${H}---\\n본문이다.\\n\" > $(location fx-uses-control.md) && " +
+          "! $(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
+          "--chunk-files $(location fx-uses.md) > $(location uses_key_rejected.out) && " +
+          "grep -qF 'FAIL [element-drop]' $(location uses_key_rejected.out) && " +
+          "grep -qF \"frontmatter 키 'uses' 를 chunk2kg 가 소비하지 않는다\" $(location uses_key_rejected.out) && " +
+          "grep -qF 'FAIL [validate] — 1건' $(location uses_key_rejected.out) && " +
+          "$(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
+          "--chunk-files $(location fx-uses-control.md) >> $(location uses_key_rejected.out) && " +
+          "grep -qF 'PASS [validate]' $(location uses_key_rejected.out)",
+    tags = ["manual"],
+    tools = ["//tools:validate"],
+)
+
+build_test(
+    name = "uses_key_rejected_test",
+    targets = [":uses_key_rejected"],
+)
+
 # 게이트 `verify` 의 입력 — `--verify-queries` 를 줬는데 질의가 0개로 풀리면 PASS 가 아니라 CONFIG(종료 2)다 (task 0327 손질 2).
 # 의존 저장소에서 고정 경로 `tools/verify-queries` 가 빗나가 질의 0개로 PASS 하던 거짓 통과의 꼴을 재현한다 — 질의가 아닌 파일 하나를 준다
 genrule(

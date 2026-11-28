@@ -3,16 +3,11 @@
 
 본문(frontmatter 제외)의 contentHash 가 base 리비전과 다르면 그 IRI 에 붙은 링크는 suspect 후보이고 재검증 시점에서
 재검증한다 — 링크 부패 규칙(p10 link decay)의 첫 형태. 해시는 tools/chunk2kg.py 의 parse_chunk 를 그대로 써서
-head 그래프의 agt:contentHash 와 같다. 재검증 대상은 다섯 갈래를 합친다:
+head 그래프의 agt:contentHash 와 같다. 재검증 대상은 세 갈래를 합친다:
   (a) frontmatter 링크의 상대 — refines·serves·supersedes·verifies·assumes·part_of (+ satisfies·constrains·derivesFrom·allocates·
       coUpdatesWith·overlapsWith), 양방향
   (b) Bazel 하류 의존자 — bazel query rdeps(<universe>, <타깃>) 의 kb_chunk·kb_decision (직접 / 전이)
-  (c) **호출부** — 본문 해시가 바뀐 정의 단위 지식을 `uses`(agt:usesDefinition)로 가리키는 출발점. 그 수가 **코드 호출부
-      파손의 상한**이다: 같은 모듈의 최상위 이름 참조와 치역 경계(defs/kb.bzl 의 USES_TARGETS — 2026-10-01 표본 쌍은
-      `kb_lib` 하나다) 안의 모듈 간 참조를 세므로, 경계 밖의 모듈을 치역으로 하는 호출은 여기 들어오지 않고 실제
-      파손은 이 수보다 크다 (유저 답 2026-09-30·2026-10-01, 채널 uses-definition·uses-definition-range).
-      링크 개체가 아니라 직접 트리플이므로 (d) 의 표에는 오르지 않는다
-  (d) **링크 개체** — 본문 해시가 바뀐 단위 지식을 양 끝 중 하나로 갖는 agt:Link 의 IRI. 그 링크가 suspect 로 유도되는 자리다.
+  (c) **링크 개체** — 본문 해시가 바뀐 단위 지식을 양 끝 중 하나로 갖는 agt:Link 의 IRI. 그 링크가 suspect 로 유도되는 자리다.
       IRI 는 chunk2kg 와 같은 함수(link_hash × work_id)로 계산하므로 head 그래프의 링크 개체와 같은 것이다 — 그래서 이 보고의
       한 줄이 그래프의 한 개체를 가리킨다. 상태는 저장하지 않는다 (노트 9.11절): suspect 는 여기서 물질화된다.
 **정체성은 uuid(frontmatter `id`)이고 경로는 주소다** (p10-split-keeps-work-identity · p10-function-identity-registry).
@@ -22,7 +17,7 @@ head 그래프의 agt:contentHash 와 같다. 재검증 대상은 다섯 갈래�
 
 git 과 bazel query 를 부르므로 odd_check 처럼 테스트 타깃이 아니다. 판정은 사람/승인된 판정자의 몫이다.
 **스냅숏 비교** (유저 답 Q38-c): `--base-dir <d1> --head-dir <d2>` 는 git 리비전 대신 디렉토리 둘(아래의 `*.md` 전부)을, `--base-files`·
-`--head-files` 는 파일 목록 둘을 uuid 로 맞춰 같은 재검증 대상을 낸다. git 도 `bazel query` 도 부르지 않으므로 (c)의 하류 의존자는
+`--head-files` 는 파일 목록 둘을 uuid 로 맞춰 같은 재검증 대상을 낸다. git 도 `bazel query` 도 부르지 않으므로 (b)의 하류 의존자는
 비고 읽기 전용이다 — V&V 테스트 케이스 실행기(`vv_run`)의 허용 목록이 받는 꼴이 이것이다. 파일 목록은 주소가 아니라서 경로 변경을 보고하지 않는다.
 
 사용: bazel run //tools:revalidate -- [--base HEAD] [--universe '//...'] [--out report.md]
@@ -49,7 +44,6 @@ from chunk2kg import (ID_BASE, SPECIALIZATION_KEY, SpecializationError, apply_pl
 from chunk2kg import LINK_KEYS as OBJECT_LINK_KEYS  # noqa: E402 — 링크 개체(agt:Link)를 내는 키. assumes·part_of 는 개체가 없다
 
 CHUNK_DIRS = ("kb",)  # 단위 지식 트리의 뿌리 — 옛 `chunks/` 는 지시 0192 로 지웠다
-USES_KEY = kb_lib.USES_KEY  # 정의 → 정의 (agt:usesDefinition, 치역은 같은 모듈 + USES_TARGETS). `호출부` 열의 입력이다
 # frontmatter 의 링크 키 — 목록 값. part_of 는 스칼라
 LINK_KEYS = ("refines", "serves", "supersedes", "verifies", "assumes", "satisfies", "constrains", "derivesFrom", "allocates",
              "coUpdatesWith", "overlapsWith")
@@ -107,7 +101,7 @@ def link_objects(index: dict, iris: set) -> list:
 
 
 def index_worktree(root: Path) -> tuple:
-    """워킹트리의 단위 지식 색인 → (index, incoming, composite_parts, callers, unparsable).
+    """워킹트리의 단위 지식 색인 → (index, incoming, composite_parts, unparsable).
 
     색인의 열쇠는 IRI 다 — 정체성이 uuid 이고 경로는 주소이기 때문이다 (p10-split-keeps-work-identity).
     """
@@ -116,7 +110,7 @@ def index_worktree(root: Path) -> tuple:
 
 
 def index_files(files: list) -> tuple:
-    """(주소, 파일) 목록의 단위 지식 색인 → (index, incoming, composite_parts, callers, unparsable). 워킹트리와 스냅숏이 같은 규칙을 쓴다."""
+    """(주소, 파일) 목록의 단위 지식 색인 → (index, incoming, composite_parts, unparsable). 워킹트리와 스냅숏이 같은 규칙을 쓴다."""
     index, incoming, unparsable = {}, defaultdict(list), []
     for rel, p in files:
         try:
@@ -132,14 +126,7 @@ def index_files(files: list) -> tuple:
     for iri, (rel, meta) in index.items():
         if meta.get("part_of"):
             composite_parts[meta["part_of"]].append(iri)
-    # 호출부 — 대상 정의 IRI → 그것을 `uses` 로 가리키는 출발점들. 링크 키가 아니므로 links_of 와 섞지 않는다:
-    # 그래야 `링크(양방향)` 열이 링크 개체의 수를 계속 뜻하고 `호출부` 열이 코드 파손의 상한을 따로 뜻한다
-    callers = defaultdict(list)
-    for iri, (rel, meta) in index.items():
-        for t in meta.get(USES_KEY) or []:
-            if t != iri:
-                callers[t].append(iri)
-    return index, incoming, composite_parts, callers, unparsable
+    return index, incoming, composite_parts, unparsable
 
 
 def base_diff(base: str, cwd: str, index: dict) -> tuple:
@@ -310,10 +297,10 @@ def snapshot_mode(a) -> str | None:
 
 
 def revalidation_rows(root: Path, cwd: str, universe: str, changed: list, index: dict, incoming: dict,
-                      composite_parts: dict, callers: dict, downstream: bool = True) -> tuple:
+                      composite_parts: dict, downstream: bool = True) -> tuple:
     """재검증 대상 → (rows, per_chunk, label, iri_to_label).
 
-    대상은 다섯이다 — frontmatter 링크 양방향 · 복합체 형제 · `uses` 호출부 · `bazel rdeps` 의 하류 · 도장.
+    대상은 넷이다 — frontmatter 링크 양방향 · 복합체 형제 · `bazel rdeps` 의 하류 · 도장.
     `downstream` 이 거짓(스냅숏 비교)이면 타깃 라벨 사상과 `bazel query` 를 부르지 않는다 — 하류 의존자 열이 빈다.
     """
     # 3. 재검증 대상 — (a) frontmatter 링크 양방향 (b) bazel rdeps
@@ -332,9 +319,6 @@ def revalidation_rows(root: Path, cwd: str, universe: str, changed: list, index:
             rows.append((path, k, "→", label(t), "frontmatter"))
         for k, s in in_links:
             rows.append((path, k, "←", label(s), "frontmatter"))
-        called_by = sorted(callers.get(iri, ())) if kind in ("본문 변경", "삭제") else []
-        for caller in called_by:  # 본문이 바뀐 정의를 이름으로 쓰는 출발점 — 코드 호출부 파손의 상한이다
-            rows.append((path, USES_KEY, "←", label(caller), "frontmatter uses"))
         direct, trans = rd.get(iri_to_label.get(iri, ""), (None, None)) if kind != "삭제" else ([], [])
         for t in direct or []:
             rows.append((path, "deps", "←", f"`{t}`", "bazel rdeps 직접"))
@@ -344,17 +328,17 @@ def revalidation_rows(root: Path, cwd: str, universe: str, changed: list, index:
         if verified:
             rows.append((path, "verified", "·", "이 단위 지식 자신 — 검증 뒤 본문이 바뀌었다 (writer 검사 대상)", "frontmatter"))
         per_chunk.append((path, kind, m.get("title_ko", ""), len(out_links) + len(in_links), (len(direct or []), len(trans or [])),
-                          len(called_by), verified, note))
+                          verified, note))
     return rows, per_chunk, label, iri_to_label
 
 
 def report_rows(per_chunk: list, rows: list, objs: list, head_only: list, unparsable: list,
                 unread: list, label) -> list[str]:
     """표 셋과 꼬리말 — 변경 단위 지식 · 재검증 대상 · 재검증 링크 개체."""
-    body = ["| 변경 단위 지식 | 변경 | 라벨 | 링크(양방향) | 하류(직접/전이) | 호출부 | verified | 비고 |",
-            "|---|---|---|---|---|---|---|---|"]
-    for path, kind, ko, nl, (nd, nt), nc, v, note in per_chunk:
-        body.append(f"| `{path}` | {kind} | {ko or kb_lib.NONE_MARK} | {nl} | {nd}/{nt} | {nc} | "
+    body = ["| 변경 단위 지식 | 변경 | 라벨 | 링크(양방향) | 하류(직접/전이) | verified | 비고 |",
+            "|---|---|---|---|---|---|---|"]
+    for path, kind, ko, nl, (nd, nt), v, note in per_chunk:
+        body.append(f"| `{path}` | {kind} | {ko or kb_lib.NONE_MARK} | {nl} | {nd}/{nt} | "
                     f"{'있음' if v else kb_lib.NONE_MARK} | {note or kb_lib.NONE_MARK} |")  # G14 — 빈 셀을 두지 않는다
     body += ["", "## 재검증 대상", "", "| 변경 단위 지식 | 종류 | 방향 | 상대 | 출처 |", "|---|---|---|---|---|"]
     body += [f"| `{p}` | {k} | {d} | {t} | {src} |" for p, k, d, t, src in rows] or ["| " + " | ".join([kb_lib.NONE_MARK] * 3 + [f"재검증 대상 {kb_lib.NONE_MARK}", kb_lib.NONE_MARK]) + " |"]
@@ -388,14 +372,14 @@ def main() -> int:
         return 2
     snapshot = bool(a.head_dir or a.head_files)
     if snapshot:  # 스냅숏 비교 — git 도 bazel query 도 부르지 않는다 (유저 답 Q38-c)
-        index, incoming, composite_parts, callers, unparsable = index_files(snapshot_files(a.head_dir, a.head_files))
-        base_index, _i, _c, _u, base_unparsable = index_files(snapshot_files(a.base_dir, a.base_files))
+        index, incoming, composite_parts, unparsable = index_files(snapshot_files(a.head_dir, a.head_files))
+        base_index, _i, _c, base_unparsable = index_files(snapshot_files(a.base_dir, a.base_files))
         changed, head_only, base_by_iri, unread = snapshot_diff(base_index, base_unparsable, index, not (a.base_files or a.head_files))
     else:
-        index, incoming, composite_parts, callers, unparsable = index_worktree(root)
+        index, incoming, composite_parts, unparsable = index_worktree(root)
         changed, head_only, base_by_iri, unread = base_diff(a.base, cwd, index)
     rows, per_chunk, label, iri_to_label = revalidation_rows(
-        root, cwd, a.universe, changed, index, incoming, composite_parts, callers, downstream=not snapshot)
+        root, cwd, a.universe, changed, index, incoming, composite_parts, downstream=not snapshot)
 
     # 4. 본문 해시 변경 → 링크 재검증. 본문이 바뀐 단위 지식을 양 끝 중 하나로 갖는 링크 개체가 suspect 로 유도된다 (노트 9.11절)
     body_changed = {iri for _path, kind, iri, _m, _b, _n in changed if kind in ("본문 변경", "변경", "신규", "삭제")}
@@ -423,17 +407,14 @@ def main() -> int:
     rep = kb_lib.gendoc_header(
         "revalidate", title, "tools/revalidate.py",
         f"{between} 사이에서 본문 해시가 바뀐 단위 지식마다 — (a) frontmatter 링크의 상대(양방향) · "
-        f"(b) 복합체 형제 · {downstream} · (d) 그 정의를 `uses` 로 가리키는 **호출부** · "
-        "(e) 그 단위 지식을 양 끝 중 하나로 갖는 **링크 개체**(`agt:Link`)를 재검증 대상으로 (dependency-graph-design §5). 링크 개체의 상태는 저장하지 않고 여기서 물질화한다",
+        f"(b) 복합체 형제 · {downstream} · "
+        "(d) 그 단위 지식을 양 끝 중 하나로 갖는 **링크 개체**(`agt:Link`)를 재검증 대상으로 (dependency-graph-design §5). 링크 개체의 상태는 저장하지 않고 여기서 물질화한다",
         command, [],
-        f"변경 단위 지식 {len(changed)} · 재검증 대상 {len(rows)} · 호출부 {sum(r[4] == 'frontmatter uses' for r in rows)} · "
+        f"변경 단위 지식 {len(changed)} · 재검증 대상 {len(rows)} · "
         f"재검증 링크 개체 {len(objs)} (바뀐 끝이 결정 결론인 것 {n_conclusion})",
         kb_lib.gendoc_view_notice("각 단위 지식의 본문과 frontmatter 링크"),
         input_note=input_note,
-        extra=[f"- 호출부 {sum(r[4] == 'frontmatter uses' for r in rows)} — 본문이 바뀐 정의를 `uses`(agt:usesDefinition)로 "
-               "가리키는 출발점이고 **코드 호출부 파손의 상한**이다. 모듈 안 호출과 치역 경계"
-               f"(`{kb_lib.USES_TARGETS_NAME}`) 안의 모듈 간 호출을 세므로 경계 밖을 치역으로 하는 호출은 빠진다",
-               f"- head 만 바뀐 단위 지식 {len(head_only)} (본문 해시 동일 — 재검증 대상이 아니다)",
+        extra=[f"- head 만 바뀐 단위 지식 {len(head_only)} (본문 해시 동일 — 재검증 대상이 아니다)",
                f"- 본문이 바뀐 단위 지식에 붙은 링크 개체 {len(objs)} — 유도 상태는 `{kb_lib.LINK_STATE_SUSPECT}` 다",
                f"- 그중 **바뀐 끝이 결정 결론**(`{conclusion_file}`)인 것 {n_conclusion} — 결정의 본문과 구현이 어긋나는 현상"
                f"(`agt:reasoningActionMismatch`)의 판정 대상 행이고 0 이면 공허 합격이다"])

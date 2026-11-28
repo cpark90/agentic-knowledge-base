@@ -7,8 +7,8 @@ source: tools/link.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-link
 package: kb/dev/artifact/link
 layer: process
-at: 2026-11-27T02:39:25Z
-source_hash: e04c32a56ded4278
+at: 2026-11-28T08:28:04Z
+source_hash: 45cd67e7ec85caae
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/8d09b0e4-44b4-47b2-9ff6-5da9f3b22e12
   - https://agentic-knowledge-base.dev/id/chunk/5287133e-f7a3-4913-8aaf-062647cf5491

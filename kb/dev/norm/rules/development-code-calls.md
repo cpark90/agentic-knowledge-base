@@ -8,7 +8,7 @@ title: docs/rules.md development section continued — extraction range, calls b
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T17:24:31+09:00}
+generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:15:12+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/9740d5da-ea8e-4ebd-8e50-1e287cdba400
 continues: true
@@ -27,5 +27,6 @@ items: [p7-dev-plane-substance#3, p7-alternatives-mandatory#2, p7-decision-spans
 
 **정의 사이의 호출은 지식으로 올라오지 않는다** (유저 답 Q191-a, 2026-11-28). 2026-09-30부터 2026-11-28까지는 정의 항목의
 선택 키 `uses`가 같은 모듈과 `USES_TARGETS`가 선언한 모듈의 최상위 정의를 가리켜 `agt:usesDefinition`으로 올라왔다. 코드
-추출이 정의 단위 항목을 내지 않게 되면서 추출기는 이 속성을 방출하지 않는다. 속성은 온톨로지에 남고, `USES_TARGETS`와
-`revalidate`의 호출부 열은 입력 없이 남는다. 호출 관계는 소스에서 읽는다.
+추출이 정의 단위 항목을 내지 않게 되면서 추출기는 이 속성을 방출하지 않는다. 속성은 온톨로지에 남는다. 입력이 없어진
+`USES_TARGETS`와 그 검사, `revalidate`의 호출부 열, 허용 키 `uses`는 지웠고, 손으로 쓴 `uses:`는 미지 키로 거부된다
+(유저 답 Q208-a). 호출 관계는 소스에서 읽는다.

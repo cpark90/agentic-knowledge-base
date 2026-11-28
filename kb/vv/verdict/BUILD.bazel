@@ -308,7 +308,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/7f2e1e9e-5091-4e47-b62f-007bf9ae21e6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -335,7 +335,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/3237329f-fefb-48ca-9281-0336819af55f",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -371,7 +371,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/e1caa0ef-6482-4ad7-b5a3-7eff2b688c83",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -398,7 +398,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/c2fcd186-01f6-4e8c-9ed7-2ec2b5a4ac84",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -407,7 +407,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/68e538ce-fbea-4a54-a2c1-c946d5c54021",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -425,7 +425,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/994fecb7-7169-44cc-85a4-685e837e1ed6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -461,7 +461,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/1f0999be-f868-412e-961a-0e9992f24ad3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -533,7 +533,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/760c4830-bb41-478f-a86d-cd2be1f3c7b5",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -551,7 +551,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f0a64101-e1bf-453d-bcf5-b8b7b32f7290",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -560,7 +560,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/331d1efa-6d5c-48d6-a877-b3cbebf55cfd",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -578,7 +578,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/130da555-a82b-4160-9093-3d8c03983c66",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -587,7 +587,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/8c89d766-aee1-4e94-a012-3cc43ae2f0b5",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -596,7 +596,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/8ccdd3e5-107d-434c-b9cc-109e71ed002c",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -605,7 +605,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/90c479f2-6d2d-470e-aa91-f6c75a796067",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -650,7 +650,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/6526e05b-6843-4dcf-8be1-b76ecb8a71bf",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -686,7 +686,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9bc3bc74-2165-4838-b634-d06ee274f564",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -695,7 +695,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f7079514-2215-4e7e-93df-dd26b3387ccb",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -704,7 +704,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9c499d2e-e181-43f0-8e61-64c3c051efed",
     plane = "annotation",
     level = "executable",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -713,7 +713,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/1ff1ee90-db7b-4f86-b81a-6d0d7fa02787",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -731,7 +731,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/6c7bc474-e775-495a-a33e-1d1b67d2ecf3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -767,7 +767,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9947d4ee-6b29-4a8c-b16f-97a323f6627e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -794,7 +794,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/c28e7df9-bce8-49a0-ac03-4d5c0d60fc6e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -803,7 +803,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/cd5aba66-652c-4a8d-8000-3fa9a3be6f4b",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -866,7 +866,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/a462dcac-8f89-4479-989c-67f993e6234a",
     plane = "annotation",
     level = "executable",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -893,7 +893,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/6fd5e6b4-8b50-47eb-94f7-359cc4598ff5",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -929,7 +929,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/bddecb32-e887-410b-a5ae-af46bc5d8ed3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -956,7 +956,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f7c62ef6-ee05-4039-9a8a-01a8b1c02955",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -992,7 +992,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/cec40f05-af9b-4670-80bc-ad8d9deefdd6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1001,7 +1001,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/481bf8ac-b4d0-41a1-97d2-c5f95150d92b",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1010,7 +1010,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/7aa8255c-a516-401a-8f74-745a121a0280",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1019,7 +1019,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/ab432093-1cd3-4fb9-955b-37adef10bc2e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1055,7 +1055,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/25ff5db9-d2d9-48e9-a423-1feca60da74e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1100,7 +1100,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/bab3d133-f80b-4f90-a257-1c4289c3d89f",
     plane = "annotation",
     level = "abstract",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1109,7 +1109,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/1ad9dc66-2ef9-405b-b073-3b7987d6731f",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1118,7 +1118,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f3dbf3f8-5b27-428c-a9a0-5a07cc6946d1",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1127,7 +1127,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/eddbaabc-c88b-47a8-8b73-24939dd1f33b",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1136,7 +1136,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/b477b81d-bb85-4022-9352-350e55bdf0a9",
     plane = "annotation",
     level = "executable",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1145,7 +1145,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/78fed620-1053-4bb1-a414-52ff1e79d823",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1199,7 +1199,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f739be72-36fc-452e-9e93-80a664c40364",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1217,7 +1217,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/b399e35c-4341-4666-a974-c2b4a688973e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1235,7 +1235,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/0c032c8c-5b29-4675-bbe3-41a0e1bada2c",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1280,7 +1280,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/16e291ae-ede2-4b0a-80a7-270e77547d62",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1289,7 +1289,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/80d0d50c-1c50-4079-84e5-118f4fdb54dd",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1307,7 +1307,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/5847d0da-342d-4e51-82f5-99c4a4d5cce3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1316,7 +1316,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/39646b5c-5c20-4c3f-b781-415a140a7511",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1361,7 +1361,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/71b5be94-9e6f-4e75-8be3-b2c7cbcde7f4",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1388,7 +1388,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/4f585038-d71b-44f7-9c57-eac59af94ad6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1397,7 +1397,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/64e4d60a-b6f2-4c89-a196-356c69ed7cd2",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1406,7 +1406,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/aa0e742b-cbbb-4209-b5b5-5a0803a37b32",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1424,7 +1424,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/d09968df-b949-4969-8be7-d0eb8bd3d5b7",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1433,7 +1433,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/096fd1be-95ce-44f5-b0fc-03c2ba2cd66e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1451,7 +1451,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/849a3fd7-e408-4521-95a4-6917b2c6fb5f",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1478,7 +1478,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/27218b3e-9b9d-4ea9-8830-9a929ead3178",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1496,7 +1496,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/c49805b1-f7c9-48db-8f31-950783a37aca",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1505,7 +1505,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/83fb5bec-2e74-4bae-a726-aa079b73c373",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1523,7 +1523,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/37db210d-8239-4f19-a40e-de62b5e54fce",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1532,7 +1532,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/a5b14a0c-12fc-438e-874d-b2cc80d5fbc3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1541,7 +1541,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/23a6c34c-65d0-4288-ac55-2af51652b607",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1559,7 +1559,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/6a20b14e-1ac2-4f59-a739-79daabbaf0be",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1568,7 +1568,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9d41cae3-cb1e-4257-a839-f745c3f5cae6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1577,7 +1577,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/40b6fe80-d227-4f21-b923-8dfca8171ef9",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1586,7 +1586,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/3b491336-411a-4c62-915b-ce78cdf6bc30",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1613,7 +1613,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/94cfc3e4-c48e-4153-a316-cdd1114532b7",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1631,7 +1631,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/0d01eed2-1b43-409e-b8c2-0265ff6438d8",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1649,7 +1649,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/eeb34445-f554-4102-b1dd-e87b40e45de3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1676,7 +1676,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/e0b0a880-2384-4a68-8b18-3f4af1ac2c48",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1685,7 +1685,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/7599392f-2867-4ca1-b8c9-588ae96954c9",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1694,7 +1694,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/3affdac5-710a-45c7-b8e2-d928c3cf3fcb",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1712,7 +1712,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/8c85b73f-79b6-49a5-adb8-45bd09105487",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1757,7 +1757,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/18ad8381-c1fb-4e5b-a4cd-9e234e42dce6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1775,7 +1775,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/e054081b-761c-472b-966e-b86f2e8d578a",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1784,7 +1784,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9dc38a30-9a2c-471f-8889-b7a124b9e73a",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1802,7 +1802,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/6fe9c802-2f50-4e2e-8f1e-d17efb9e1d30",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1811,7 +1811,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/d641c1b4-009c-4acb-bd29-2ba0d600d3d6",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1838,7 +1838,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/e0292287-93c1-4d0a-94f7-c94cd9516ba3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1874,7 +1874,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/cdb78d72-e449-4ebc-a402-0198ab79f9dd",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1892,7 +1892,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/3ad9e2e9-b186-4bd4-b967-b648ae6cac5b",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1901,7 +1901,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/913fbf93-2116-4d14-a82a-a7073162f797",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1919,7 +1919,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/750c06a5-dfc3-45c2-98fe-ad0558293430",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1955,7 +1955,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/5ac4c02a-596c-48ef-b341-8cf8b3d8fb4a",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -1982,7 +1982,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/9b2b29e2-b90a-4b1a-a151-1146708d6e69",
     plane = "annotation",
     level = "abstract",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2009,7 +2009,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/26b99af4-5cc6-473e-a26f-709e7fc68224",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2018,7 +2018,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/d64e6e34-96e4-4159-a8f6-43d37eeeee3a",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2054,7 +2054,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/33717e4c-3ad5-47c0-9e99-b4ba77b66d90",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2063,7 +2063,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/19fa4cce-9a50-43c7-93cc-92e8880493ee",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2108,7 +2108,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/dd2a779c-9c45-4a68-863b-2b6fd95582d8",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2153,7 +2153,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/11057290-7e32-4db1-b4b3-16cd8dbcc946",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2162,7 +2162,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/c5899a74-ac72-4459-8e44-ca4b7e514870",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2234,7 +2234,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/329b56c8-49d7-4430-9292-282b89272eb8",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2261,7 +2261,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/35d81017-d9ad-433e-a2fa-f71e51944447",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2288,7 +2288,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/5c7a2302-7c84-4793-b81a-d3f10f557d7e",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2306,7 +2306,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/ab2649a7-fa52-4ea9-8cd7-dc7d60c335de",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2396,7 +2396,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/be8107e4-17a4-4b30-9d7a-5ca5e7f9cfcf",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2405,7 +2405,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/20b83906-0da5-4d0c-841a-4c7dd40e4523",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2459,7 +2459,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/3a8db63d-e067-4f86-b9c2-9592bd7d7b18",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2486,7 +2486,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/7126972c-9bed-4c0b-9113-a9890712e41c",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2504,7 +2504,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/8affb0b5-33c7-427b-8dfe-65556b24b77d",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2522,7 +2522,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/b3c1f48a-afc6-4368-8099-cbca4e19dbd3",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2540,7 +2540,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/8a621819-c40c-45bc-a32a-b720a20da7ab",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2603,7 +2603,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/56c029d0-46ca-42e9-926e-1ac3b7c40a2a",
     plane = "annotation",
     level = "executable",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2648,7 +2648,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/a06204ab-af87-46a1-b907-8d84711c3d7b",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2657,7 +2657,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/4c29dfdd-9c4a-4110-a20f-07b0345967af",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2666,7 +2666,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/5ee37b2d-e222-482c-ae64-1496cd3d9752",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2675,7 +2675,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/f874978d-7c40-40ac-9fc9-89291a895042",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2684,7 +2684,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/631e2ea0-b5e4-4f18-8f64-9b94694a25f2",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2702,7 +2702,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/cad6c43b-1c43-4031-889c-00d03ecbfcb5",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2711,7 +2711,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/40650be7-11fa-432e-b0ab-b5b67e11e058",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2738,7 +2738,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/1656439a-4c90-4106-a105-c091dbd28ad2",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2765,7 +2765,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/55ba9791-f354-4366-a3bd-68e22ba93557",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2774,7 +2774,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/71e2b26c-477e-4ab2-9bba-fd143c8fc214",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2783,7 +2783,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/d141baef-a871-4c57-ae0d-35ae98197546",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2801,7 +2801,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/dd60ee87-77c6-48b0-9762-4f7efe2ab123",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2846,7 +2846,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/436fd549-5d0f-4eec-ad26-c2492e9be093",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2855,7 +2855,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/7f3a6ca1-e6a8-466f-aa8d-c5c5870e1f4a",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2882,7 +2882,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/86cbe838-ebb9-4e65-ab61-9d12dc893a93",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2891,7 +2891,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/b4f8a46c-1fca-4d5b-872a-4e6e8036c343",
     plane = "annotation",
     level = "abstract",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2900,7 +2900,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/4268144a-111c-4a17-887c-8fd9228202a9",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2936,7 +2936,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/339bb6a0-04b8-4655-8e12-26e3c9273b8d",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -2963,7 +2963,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/dd343376-6780-411b-beaf-436b9aae4cc9",
     plane = "annotation",
     level = "concrete",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -3008,7 +3008,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/e6a86818-ff16-47f2-8d8c-6cd47855530a",
     plane = "annotation",
     level = "abstract",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -3215,7 +3215,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/eea7ecca-b31e-4446-8a15-8b4f30334739",
     plane = "annotation",
     level = "logical",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(
@@ -3323,7 +3323,7 @@ kb_chunk(
     iri = "https://agentic-knowledge-base.dev/id/chunk/a879c1a0-8a3b-43e8-b692-eb4920207cf1",
     plane = "annotation",
     level = "logical",
-    status = "draft",
+    status = "deprecated",
 )
 
 kb_chunk(

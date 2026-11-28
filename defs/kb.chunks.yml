@@ -7,27 +7,14 @@ source: defs/kb.bzl
 resource: https://agentic-knowledge-base.dev/id/src-defs-kb
 package: kb/dev/artifact/kb-bzl
 layer: process
-at: 2026-11-27T18:25:23Z
-source_hash: b1698b7865660001
+at: 2026-11-28T08:28:04Z
+source_hash: 194afdc4db533b9d
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/c5bb1922-eb82-4b96-a49c-a46e41c239e4
   - https://agentic-knowledge-base.dev/id/chunk/ee51de32-a48b-4ade-a147-4953bce27364
   - https://agentic-knowledge-base.dev/id/chunk/af618b63-841a-4c19-a935-62ec246c2218
   - https://agentic-knowledge-base.dev/id/chunk/525c2b08-d69e-41f1-bbcd-fbffa082a5eb
 serves: []
-wiring:
-  - norm_doc_labels
-  - _lint_action
-  - _head_action
-  - _composite_outputs
-  - _kb_ontology_module_impl
-  - kb_ontology_module
-  - _kb_bundle_impl
-  - kb_bundle
-  - _kb_kg_merge_impl
-  - kb_kg_merge
-  - _kb_workset_view_impl
-  - kb_workset_view
 tested: {}
 ids:
   module: https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc

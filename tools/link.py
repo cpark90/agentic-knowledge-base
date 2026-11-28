@@ -25,16 +25,13 @@ frontmatter 에 링크 키와 `restored:` 를 적는다 (p10-restored-link-marki
         승계 후보는 원 링크의 종류가 제약을 통과하면 그것을 쓴다
   제약  defs/kb.bzl _check_links 와 같은 규칙 — refines·serves 는 더 높은 수준으로·지식 종류 순서 역행 금지, serves 대상은 요구,
         verifies 는 주어 kb/vv·대상 개발 KB·같은 수준. 자기 자신·deprecated·복합체 형제·이미 링크된 쌍·KB 를 가로지르는 overlapsWith 는 탈락.
-        구조상 채택될 수 없는 후보 셋을 더 거른다 — `_check_links` 는 Bazel deps(refines·serves·supersedes·verifies)만 보므로
+        구조상 채택될 수 없는 후보 둘을 더 거른다 — `_check_links` 는 Bazel deps(refines·serves·supersedes·verifies)만 보므로
         나머지 키는 여기서 걸러야 후보가 준다:
         (가) KB 가로지름 — verifies 밖의 모든 종류(satisfies·derivesFrom 포함). KB 사이 링크는 verifies 하나다
              (p6-executable-splits-by-kb). 예외는 정제 계층의 functional 행 하나 — V&V 검증 목표(kb/vv requirement, functional)
              → 개발 요구 derivesFrom (p8-scenario-ladder-rungs). 판정은 kb_lib.cross_kb_link 이고 저작된 링크는 같은 함수로
              게이트 `cross-kb-link`(validate)가 거부한다
-        (나) 코드 부분 끝점 — 추출 트리(kb_lib.EXTRACT_ROOT) 안에서 복합체의 부분인 단위 지식(정의·절·장·모듈 머리)은 끝점이 아니다.
-             링크는 파일 항목(모듈 항목 module.md 와 질의 항목)이 갖는다 (p7-code-links-on-file-composite). 2026-11-28 부터
-             추출기가 부분을 내지 않아(Q191-a) 이 거르기에 걸리는 쌍은 없고, 거르기는 손으로 둔 부분을 막는 자리로 남는다
-        (다) 테스트 케이스의 derivesFrom — 테스트 케이스(generated.by = kb_lib.CASE_GEN_ACTOR)의 derivesFrom 은 생성기가 자기 시나리오로 쓴다
+        (나) 테스트 케이스의 derivesFrom — 테스트 케이스(generated.by = kb_lib.CASE_GEN_ACTOR)의 derivesFrom 은 생성기가 자기 시나리오로 쓴다
              (tools/case_gen.py). 그 밖의 대상은 후보가 아니다
   상한  앵커(주어)당 k ≤ --k (기본 7, 로드맵 입력표) — 근거 강도 → 공유 개념 수 → 대상 IRI 순으로 자르고 넘치는 것은 탈락으로 센다.
         라벨은 자르는 데 쓰지 않고 자른 뒤 표시 순서에만 쓴다 — 라벨을 바꿔도 상한 안의 후보는 같다 (p9-candidate-generation-limits, Q169-a)
@@ -75,9 +72,8 @@ KIND_PREFERENCE = ("refines", "derivesFrom", "satisfies", "constrains", "serves"
 # 탈락 사유 — 요약의 분포 열쇠
 R_SELF, R_DEPRECATED, R_SIBLING, R_LINKED = "자기 자신(같은 단위)", "deprecated", "복합체 형제", "이미 링크됨"
 R_DIRECTION, R_CROSS_KB, R_CAP = "TIM 칸은 있으나 단방향·수준 규칙 위반", "KB 가로지름 (overlapsWith 불가 — verifies 뿐)", "상한 k 초과"
-# 구조상 채택될 수 없는 후보 — 위반 사유가 곧 탈락 사유다 (docstring 제약 (가)~(다))
+# 구조상 채택될 수 없는 후보 — 위반 사유가 곧 탈락 사유다 (docstring 제약 (가)·(나))
 R_CROSS_LINK = "KB 가로지름 링크 (KB 사이 링크는 verifies 뿐 — 목표 → 요구 derivesFrom 만 예외)"
-R_CODE_PART = "코드 부분 단위 지식이 끝점 (링크는 파일 항목에)"
 R_CASE_DERIVES = "테스트 케이스의 derivesFrom (생성기가 자기 시나리오로 쓴다)"
 STRUCTURAL = (R_CROSS_LINK, R_CASE_DERIVES)
 
@@ -130,10 +126,6 @@ class Units:
 
     def stem(self, c) -> str:
         return Path(self.loc.get(c, str(c))).stem
-
-    def code_part(self, c) -> bool:
-        """추출 트리 안에서 복합체의 부분인 단위 지식 — 링크 끝점이 아니다. 판정은 `kb_lib.code_part` 다."""
-        return kb_lib.code_part(self.loc.get(c, ""), c in self.comp_of)
 
     def case(self, c) -> bool:
         return self.by.get(c) == kb_lib.CASE_GEN_ACTOR
@@ -388,9 +380,6 @@ def main() -> int:
         if key in linked:
             dropped[R_LINKED] += 1
             continue
-        if any(u.code_part(x) for x in key):
-            dropped[R_CODE_PART] += 1
-            continue
         r = resolve(u, key, prefer, hint)
         if isinstance(r, str):
             dropped[r] += 1
@@ -423,7 +412,7 @@ def main() -> int:
         f"(a) `agt:cites` → constructionRecord · (b) 같은 합격 기준의 테스트 케이스·검증기와 `agt:refines` 로 W→A `verifies` → testCoverage (`kb_lib.co_cover`) · (c) `agt:usesConcept` 교집합 ≥ {a.min_shared} → proposal · "
         f"(d) 조각 F 가 `prov:specializationOf` O 이면 O 를 가리키던 확정 링크 X→O 마다 X→F → constructionRecord(값 \"승계: O\") · (e) 동시 편집 관측의 쌍 → coEditHistory (`kb_lib.coedit_pairs`). "
         f"종류는 `kb_lib.TIM_CELLS` 허용 칸(인용 방향 → 역방향 → 칸이 없으면 `agt:overlapsWith`), 제약은 `defs/kb.bzl` `_check_links` 에 더해 "
-        f"KB 가로지름(verifies 와 목표 → 요구 derivesFrom 밖)·코드 부분 끝점·테스트 케이스의 derivesFrom 을 거른다. 앵커당 k ≤ {a.k} — 근거 순위 → 공유 개념 수 → 대상 IRI 순으로 자르고 라벨은 표시 순서에만 쓴다",
+        f"KB 가로지름(verifies 와 목표 → 요구 derivesFrom 밖)·테스트 케이스의 derivesFrom 을 거른다. 앵커당 k ≤ {a.k} — 근거 순위 → 공유 개념 수 → 대상 IRI 순으로 자르고 라벨은 표시 순서에만 쓴다",
         "bazel build //kg:link_candidates", ttl, f"트리플 {len(g)} ({kb_lib.gendoc_union(ttl)}) — 체계 밖 정보 0",
         kb_lib.gendoc_view_notice("앵커 단위 지식의 frontmatter (`p10-candidate-and-confirmed-link` · `p10-restored-link-marking`)"),
         input_kind="그래프 파일",

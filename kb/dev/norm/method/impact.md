@@ -7,19 +7,14 @@ title: docs/method.md section — impact analysis is computed before the change
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
+generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:15:12+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/ec6a4bb0-67a3-435c-bdab-850ae50240c4
 heading: 영향 분석
 depth: 2
 ---
-`revalidate`의 `호출부` 열은 본문 해시가 바뀐 정의를 `agt:usesDefinition`인 `uses`로 가리키는 출발점의 수이고,
-**코드 호출부 파손의 상한**이다(2026-09-30). 상한의 범위는 같은 모듈과 치역 경계인 `defs/kb.bzl`의 `USES_TARGETS` 안의
-모듈이다. 경계 밖 모듈과 간접 호출, 상수 참조는 세지 않으므로 이 값은 저장소 전체의 호출부와 같지 않다. 또 **단위는
-정의를 담은 단위 지식**이고 호출 표현식 수가 아니다. 2026-10-02의 측정에서 `pct`의 호출부는 13이었고 호출 모듈 8개
-전부에 걸쳐 있었으며, 호출 표현식은 38이었고 그 가운데 직접 호출이 16, 인자로 받는 쪽이 22였다. 승인 문구의 "36 안팎"은
-표현식 단위이므로 같은 자로 잰 값이 아니다. 그 측정에서 vnv 판정은 부분 성공이었고, 해소 자체는 20/20, 오탐 0이었다.
-따라서 이 수치를 churn의 크기로 인용할 때는 이 경계를 함께 적는다.
+`revalidate`의 `호출부` 열은 정의 항목의 `uses`를 세던 코드 호출부 파손의 상한이었다(2026-09-30). 코드 추출이 모듈 항목만
+내게 되어 입력이 없어졌으므로 그 열을 지웠다(유저 답 Q191-a·Q208-a). 코드 변경의 영향은 모듈 항목 단위로 본다.
 
 "X를 바꾸면 무엇이 영향받는가"를 **변경 전에** 계산한다 (`p12-change-impact-analysis`).
 

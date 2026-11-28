@@ -4,9 +4,8 @@
 `bazel test //...` 가 곧 게이트 전체 실행이다.
 """
 
-# USES_TARGETS 는 `uses` 치역 경계의 단일 정의 위치다 — 대상 모듈의 등록부를 추출 드리프트 테스트의 입력으로 준다.
 # OntologyModuleInfo 는 모듈 IRI·원본 파일의 원본이다 — kb_owl_catalog 가 읽는다
-load("//defs:kb.bzl", "OntologyModuleInfo", "USES_TARGETS")
+load("//defs:kb.bzl", "OntologyModuleInfo")
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@kb_pip//:requirements.bzl", "requirement")
@@ -807,10 +806,8 @@ def kb_extract_drift_test(name, source, chunks, registry, tools = Label("//tools
 
     코드가 원본이고 단위 지식은 생성물이다 (p7-code-extraction-direction). 소스를 고치고 추출을 안 돌린 경우와 생성 단위 지식을
     손으로 고친 경우를 FAIL [extract-drift] 로 잡는다. //:build_drift_test·//:skills_drift_test 와 같은 형이다.
-    `uses`(agt:usesDefinition) 의 두 경계 — 방출 경계 EXTRACTED_SOURCES 와 치역 경계 USES_TARGETS — 의 단일 정의 위치
-    //defs:kb.bzl 을 --residency 로 준다 (M1, load_residency 와 같은 해법, 2026-10-01) — 샌드박스에 그 파일이
-    있어야 extract.py 가 읽는다. 치역 경계 안의 모듈은 그 등록부 사이드카도 입력이다: 모듈 간 `uses` 의 대상
-    uuid 가 거기 있고, 없으면 extract.py 가 EXIT_CONFIG 로 죽는다(조용히 비지 않는다).
+    추출 대상 목록(EXTRACTED_QUERY_DIRS·EXTRACTED_STARLARK)의 단일 정의 위치 //defs:kb.bzl 을 --residency 로 준다
+    (M1, load_residency 와 같은 해법, 2026-10-01) — 샌드박스에 그 파일이 있어야 extract.py 가 읽는다.
 
     Args:
       name: 테스트 이름.
@@ -830,9 +827,7 @@ def kb_extract_drift_test(name, source, chunks, registry, tools = Label("//tools
         ],
         main = Label("//tools:extract.py"),
         args = [source, "--check", "--root", ".", "--residency", "$(rootpath %s)" % residency],
-        # 치역 경계 안의 모듈의 등록부 — 모듈 간 `uses` 의 대상 uuid. 자기 등록부는 이미 `registry` 다(중복 금지)
-        data = _with_gates([chunks, registry, tools, residency]) +
-               ["//tools:%s.chunks.yml" % m for m in USES_TARGETS if "tools/%s.py" % m != source],
+        data = _with_gates([chunks, registry, tools, residency]),
         deps = [requirement("rdflib")],  # kb_lib(추출 규약의 단일 정의 위치)가 요구
         size = kwargs.pop("size", "small"),
         **_with_id(kwargs)

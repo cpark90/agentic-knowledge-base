@@ -7,11 +7,11 @@ title: file tools/validate.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-validate}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-11-27T05:32:11Z}
+generated: {by: process:extract, at: 2026-11-28T08:28:04Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79e62b8071cc, https://agentic-knowledge-base.dev/id/chunk/f7ac5761-e5da-4a34-8beb-f661f8164328, https://agentic-knowledge-base.dev/id/chunk/54aefb11-98b0-4629-9f11-c112ed9948f5, https://agentic-knowledge-base.dev/id/chunk/cdf76c66-5003-405d-8fc1-4fbcafb8c586, https://agentic-knowledge-base.dev/id/chunk/14782c7c-bf50-47a8-ab11-62715aeeb63e]
 ---
-**파일** — `tools/validate.py` 다. 1659줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/validate.py` 다. 1653줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -30,8 +30,7 @@ refines: [https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79
               실제로 거기 정의돼 있는지까지 본다 — 접두사만 맞는 오타를 잡는다
   odd-ref     agt:refersTo 의 대상은 ODD 그래프에 존재한다 — "ODD에 없는 속성을 참조하는
               적용 범위나 가정은 존재할 수 없다" (0.4절)
-  dangling    저장소 안을 가리키는 링크의 대상이 실재한다. 주석의 대상(agt:targets)과 정의의 호출 대상
-              (agt:usesDefinition — 추출기가 낸 frontmatter `uses`)도 본다 — 링크 개체가
+  dangling    저장소 안을 가리키는 링크의 대상이 실재한다. 주석의 대상(agt:targets)도 본다 — 링크 개체가
               아니라 직접 트리플뿐이므로 여기가 유일한 실재 검사다. agt:usesConcept 의 대상은
               온톨로지가 정의한 용어여야 한다 (dependency-graph-design §5 참조 무결성).
               prov:specializationOf(분할 조각 → 원본)의 대상도 포함한다

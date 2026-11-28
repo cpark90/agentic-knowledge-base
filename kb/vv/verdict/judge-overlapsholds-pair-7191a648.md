@@ -4,11 +4,11 @@ type: annotation
 level: concrete
 title_ko: 판정 결과 — 두 항목이 겹치는가: 쌍 7191a648 · overlapsWith · judge/claude-opus-5-5 no 0.050 · judge/claude-sonnet-5-5 no 0.050 · 일치
 title: Judgement result — do the two items overlap: pair 7191a648, overlapsWith, judge-claude-opus-5-5 no 0.050, judge-claude-sonnet-5-5 no 0.050, agreed
-status: draft
+status: deprecated
 sources: [{resource: https://agentic-knowledge-base.dev/id/odd-agentic-knowledge-base}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 targets: [https://agentic-knowledge-base.dev/id/chunk/19340826-1e0d-48ab-afa9-16402d5325e1, https://agentic-knowledge-base.dev/id/chunk/a4fbabb3-5a44-4221-bf3c-10e32145d51c]
-generated: {by: process:judge, at: 2026-10-25T03:43:58Z}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-28T22:11:50+09:00}
 ---
 thought (non-blocking): 질문 `agt:overlapsHolds` 에 `judge/claude-opus-5-5` 는 `no`(확신도 0.050), `judge/claude-sonnet-5-5` 는 `no`(확신도 0.050)를 냈고 일치는 `일치` 다. 링크 종류는 `overlapsWith` 다.
 

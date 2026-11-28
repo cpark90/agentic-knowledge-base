@@ -4,11 +4,11 @@ type: annotation
 level: concrete
 title_ko: 판정 결과 — 두 항목이 겹치는가: 쌍 6b33e90a · overlapsWith · judge/claude-opus-5-5 yes 0.600 · judge/claude-sonnet-5-5 yes 0.850 · 일치
 title: Judgement result — do the two items overlap: pair 6b33e90a, overlapsWith, judge-claude-opus-5-5 yes 0.600, judge-claude-sonnet-5-5 yes 0.850, agreed
-status: draft
+status: deprecated
 sources: [{resource: https://agentic-knowledge-base.dev/id/odd-agentic-knowledge-base}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 targets: [https://agentic-knowledge-base.dev/id/chunk/7210823c-184f-47ef-b964-d512ac1a3a53, https://agentic-knowledge-base.dev/id/chunk/c87af959-a788-459b-8c49-b43202d41686]
-generated: {by: process:judge, at: 2026-10-25T03:43:58Z}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-28T22:11:50+09:00}
 ---
 thought (non-blocking): 질문 `agt:overlapsHolds` 에 `judge/claude-opus-5-5` 는 `yes`(확신도 0.600), `judge/claude-sonnet-5-5` 는 `yes`(확신도 0.850)를 냈고 일치는 `일치` 다. 링크 종류는 `overlapsWith` 다.
 

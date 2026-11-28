@@ -24,7 +24,7 @@ ID = kb_lib.ID
 PROV = kb_lib.PROV
 DEFAULT_ASSUMPTION = ID["asm-chunk-conventions"]  # 기본 가정 (dependency-graph-design §6 "기본 가정 후 좁힘", docs/rules.md 가정 절)
 LINKS = list(kb_lib.TRACE_LINKS)  # 추적 링크 잎의 단일 정의 위치는 kb_lib (STYLEGUIDE §7) — 링크 밀도·TIM 이 보는 집합이다.
-# `usesDefinition` 은 references 족의 잎 — 링크 개체는 없고 직접 트리플만 센다. 연결 성분은 여기에 구성 관계와
+# 연결 성분은 여기에 구성 관계와
 # `prov:specializationOf` 를 더한 `kb_lib.LINKAGE_PREDICATES` 를, CQ20 후방 추적은 `kb_lib.ASCRIPTION_PREDICATES` 를 본다
 # 후보·구축·복원의 구분은 kb_lib.link_origins 하나다 — 후보 = linkState candidate 인 링크 개체(본문 추출 cites, extract_refs),
 # 구축 = 구축 기록 증거뿐인 확정 링크 개체, 복원 = 증거 종류가 구축 기록이 아닌 확정 링크 개체(restored: 표시 → proposal).

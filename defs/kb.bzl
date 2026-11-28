@@ -51,12 +51,11 @@ RESIDENCY = {
 }
 STATES = ["draft", "stable", "suspect", "invalidated", "deprecated"]
 
-# ── 추출 경계와 생성 표 — 코드 단위 지식의 방출·치역 경계, 생성 뷰와 규범 문서의 목록 ────────────────────────
+# ── 추출 경계와 생성 표 — 코드 단위 지식의 추출 대상, 생성 뷰와 규범 문서의 목록 ────────────────────────
 # 추출 대상 소스 모듈 — tools/<이름>.py 에 등록부 사이드카(<이름>.chunks.yml)가 있는 소스 전부(코드를 단위 지식으로,
 # p7-code-extraction-direction). **단일 정의 위치**(M1, 2026-10-01 — RESIDENCY 와 같은 해법): 여기 말고 어디에도
 # 이 목록을 손으로 적지 않는다. `BUILD.bazel` 은 이 리터럴을 load 해 추출 드리프트 테스트를 세우고,
-# `tools/kb_lib.py` 의 `load_extracted_sources`(ast.literal_eval)가 `uses`(agt:usesDefinition) 방출 경계
-# USES_SOURCES 를 이 값에서 파생한다 — 상수 둘을 두지 않는다. 이름에 `.py` 접미사를 붙이지 않는다(각 소비자가
+# `tools/kb_lib.py` 의 `load_extracted_sources`(ast.literal_eval)가 이 값을 읽는다 — 상수 둘을 두지 않는다. 이름에 `.py` 접미사를 붙이지 않는다(각 소비자가
 # 필요한 모양으로 붙인다). 더하거나 빼려면 등록부 사이드카의 존재와 이 목록을 같은 커밋에서 맞춘다 — 갈리면
 # `BUILD.bazel` 의 소스 존재 확인(`glob` 대조, 로드 시점)이 바로 죽는다.
 EXTRACTED_SOURCES = [
@@ -122,7 +121,7 @@ EXTRACTED_QUERY_DIRS = [
 # 방향과 단위 지식 모양은 EXTRACTED_SOURCES 와 같다(p7-code-extraction-direction — 소스가 원본, 단위 지식은 파일 항목 하나).
 # 등록부 사이드카는 소스 옆의 `defs/<이름>.chunks.yml` 이고 생성 패키지는 `kb/dev/artifact/<이름>-bzl` 이다.
 # **규칙을 강제하는 코드가 든 파일만** 넣는다 — 입력 집합과 인자의 배선만 하는 파일(`defs/knowledge.bzl`)은 항목이
-# 아니다(유저 답 Q10-a). 한 파일 안의 배선 정의는 등록부의 `wiring` 목록이 추출에서 뺀다. **단일 정의 위치**다(M1):
+# 아니다(유저 답 Q10-a). **단일 정의 위치**다(M1):
 # `BUILD.bazel` 이 이 리터럴로 추출 드리프트 테스트(게이트 id `extract-drift`)를 세우고, `tools/extract.py` 가
 # `kb_lib.load_extracted_sources(…, EXTRACTED_STARLARK)` 로 읽어 `.bzl` 소스를 허용한다. 등록부 사이드카의 존재와 이
 # 목록이 같은 집합인지는 `check_extracted_starlark`(`defs/BUILD.bazel`)가 로드 시점에 본다.
@@ -172,19 +171,6 @@ def norm_doc_labels():
         out.append("//%s:%s" % (pkg, name))
     return out
 
-# `uses`(agt:usesDefinition) 의 **치역 경계** — 모듈 밖에서 가리킬 수 있는 대상 모듈 (유저 답 1, 2026-10-01,
-# 채널 uses-definition-range). 모듈 안 호출은 사각지대의 63%만 덮으므로(측정 739 중 모듈 간 274) 치역을
-# 표본 쌍 하나에서 먼저 넓힌다 — `kb_lib` 을 치역으로 두는 모듈 간 호출이 그 대부분이다. 넓히는 일은 여기
-# 이름을 더하는 것이고, 그 밖의 모듈을 치역으로 하는 호출은 방출하지 않는다. **단일 정의 위치**다(M1,
-# EXTRACTED_SOURCES 와 같은 해법): `tools/kb_lib.py` 의 `load_extracted_sources` 가 이 리터럴을 읽어
-# 추출기의 치역 경계로 쓰고, `//defs:knowledge.bzl` 이 같은 리터럴로 드리프트 테스트의 입력(대상 모듈의
-# 등록부 사이드카)을 세운다. EXTRACTED_SOURCES 의 부분집합이어야 한다 — 아래 검사가 로드 시점에 강제한다.
-# 2026-11-28 부터 추출기가 정의 단위 지식을 내지 않아(Q191-a) 이 경계로 방출되는 `uses` 는 없다 — 추출기의 빈 등록부
-# 검사와 드리프트 테스트의 입력으로만 읽힌다.
-USES_TARGETS = [
-    "kb_lib",
-]
-
 # ══ 게이트 등록부 — 게이트 id·실행 계층·도구 태그의 단일 정의 위치와 그 자기 정합성 ══════════════════════════════════
 # ── 게이트 등록부 (`GATES`) — 게이트 id 의 **단일 정의 위치** (M1, 2026-10-02, RESIDENCY·EXTRACTED_SOURCES 와 같은 해법) ─
 # 결정 p0-service-is-a-three-layer-wiki: 게이트는 프로세스 층의 **항목**이다. 2026-10-01 측정에서 같은 목록이 넷으로
@@ -220,7 +206,7 @@ GATES = {
     "chunk2kg-merge": {"tier": "analysis", "tool": "chunk2kg", "ko": "head 병합", "desc": "타깃별 head 조각의 병합 실패", "decision": "p6-validate-the-union"},
     "cross-kb-link": {"tier": "verify", "tool": "validate", "ko": "KB 가로지름 링크", "desc": "verifies 밖의 저작 링크가 두 KB 를 가로지름 (검증 목표 → 요구 derivesFrom 만 예외)", "decision": "p8-vv-independence-scope"},
     "cyclic-hierarchy": {"tier": "verify", "tool": "validate", "ko": "순환 분류 계층", "desc": "단언된 rdfs:subClassOf 의 순환", "decision": "p2-ontology-compiler-three-tiers"},
-    "dangling": {"tier": "verify", "tool": "validate", "ko": "참조 무결성", "desc": "인용·부분·가정·요구·정의 호출의 대상이 실재하지 않음", "decision": "p10-extracted-references-are-candidates"},
+    "dangling": {"tier": "verify", "tool": "validate", "ko": "참조 무결성", "desc": "인용·부분·가정·요구의 대상이 실재하지 않음", "decision": "p10-extracted-references-are-candidates"},
     "decision-role": {"tier": "test", "tool": "chunk_lint", "ko": "결정 역할 표지", "desc": "결론·근거·대안·규약의 첫 산문 줄에 역할 표지가 없음", "decision": "p4-convention-slot"},
     "doccheck": {"tier": "test", "tool": "doccheck", "ko": "문서 현행성", "desc": "문서의 죽은 링크·앵커·백틱 경로와 산문 문체 위반", "decision": "p12-generated-documents-are-gated"},
     "draft-end": {"tier": "verify", "tool": "validate", "ko": "draft 끝 링크", "desc": "살아 있는 단위 지식의 frontmatter 링크가 draft 단위 지식을 끝으로 둠", "decision": "p4-chunk-state-machine"},
@@ -280,8 +266,8 @@ GATES.update(GATES_TAIL)
 
 # ── 도구 태그와 등록부의 자기 정합성 검사 ─────────────────────────────────────────────────────────────
 # 게이트가 아닌 **도구 태그** — 입력·설정 문제와 보고에만 쓰여 판정 효과가 없다(뷰·생성기의 CONFIG·WARN 자리).
-# 같은 대괄호 표기를 쓰므로 게이트 `gate-registry` 가 태그 전수를 볼 때 이 목록이 둘째 경계다 (USES_TARGETS 와
-# 같은 자리). `GATES` 와 서로소여야 한다 — `check_gates` 가 로드 시점에 강제한다.
+# 같은 대괄호 표기를 쓰므로 게이트 `gate-registry` 가 태그 전수를 볼 때 이 목록이 둘째 경계다.
+# `GATES` 와 서로소여야 한다 — `check_gates` 가 로드 시점에 강제한다.
 TOOL_TAGS = [
     "belief-calibration",  # 보정 측정 뷰의 입력 거부(라벨 기록 없음·라벨 표 불량·같은 링크 IRI 의 두 행·그래프 파싱 실패) — 판정 효과가 없다
     "consistency",
@@ -324,9 +310,7 @@ def check_extracted_sources(registry_globs):
     넘어가지 못하므로(최상위 `BUILD.bazel` 에서 `tools/*.chunks.yml` 을 globbing 할 수 없다) 호출은 `tools`
     패키지 안에서 하고, 그 결과는 접두 없는 `<이름>.chunks.yml` 이다. BUILD 파일은 `if` 문을 쓸 수 없어 이
     판정을 함수로 옮겼다(`_check_residency` 와 같은 자리). 갈리면 이 패키지를 보는 어떤 bazel 명령이든 바로
-    `fail` 한다 — 조용히 비는 사고(음성 시험, 유저 지시 2026-10-01)를 막는다. `USES_TARGETS` 가
-    `EXTRACTED_SOURCES` 의 부분집합인지도 같은 자리에서 본다 — 치역 경계와 방출 경계의 두 목록이 갈리면
-    `uses` 의 대상이 실재하지 않는다.
+    `fail` 한다 — 조용히 비는 사고(음성 시험, 유저 지시 2026-10-01)를 막는다.
     """
     found = sorted([f[:-len(".chunks.yml")] for f in registry_globs])
     both = [m for m in EXTRACTED_QUERY_DIRS if m in EXTRACTED_SOURCES]
@@ -339,10 +323,6 @@ def check_extracted_sources(registry_globs):
     if missing_from_list or missing_from_tree:
         fail("EXTRACTED_SOURCES·EXTRACTED_QUERY_DIRS(//defs:kb.bzl) 와 tools/*.chunks.yml 의 실재가 갈린다 — " +
              "등록부는 있는데 목록에 없음: %s · 목록에는 있는데 등록부가 없음: %s" % (missing_from_list, missing_from_tree))
-    outside = [m for m in USES_TARGETS if m not in EXTRACTED_SOURCES]
-    if outside:
-        fail("USES_TARGETS(//defs:kb.bzl) 가 EXTRACTED_SOURCES 밖을 치역으로 둔다 — %s. " % outside +
-             "추출되지 않은 모듈에는 정의 단위 지식이 없어 `uses` 의 대상이 실재하지 않는다 (dangling)")
 
 def check_extracted_starlark(registry_globs):
     """`defs` 패키지의 등록부 사이드카 glob 결과와 `EXTRACTED_STARLARK` 가 같은 집합인지 로드 시점에 강제한다 (유저 답 Q32-a).
@@ -617,7 +597,7 @@ kb_decision = rule(
     }, **_LINK_ATTRS),
 )
 
-# ── 묶음·병합·뷰 규칙 — 입력 집합과 인자의 배선이다(등록부 `wiring`, 유저 답 Q10-a) ──────────────────────────
+# ── 묶음·병합·뷰 규칙 — 입력 집합과 인자의 배선이다(유저 답 Q10-a) ──────────────────────────
 def _kb_ontology_module_impl(ctx):
     return [
         DefaultInfo(files = depset(ctx.files.srcs)),

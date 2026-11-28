@@ -1,7 +1,7 @@
 # method.md — 각 단계를 어떻게 하는가 (생성 파일)
 
 - 생성기: `tools/gen_norms.py` · gendoc/1
-- 입력: 원본 파일 102개 · 절 34 · 규약 줄 96 · 전체 목록은 [입력 파일](#입력-파일)
+- 입력: 원본 파일 102개 · 절 34 · 규약 줄 97 · 전체 목록은 [입력 파일](#입력-파일)
 - 질의: `kb/dev/norm/method/` 의 절 항목을 선언 순서로 펼치고 항목마다 결정의 `규약:` 줄을 싣는다
 - 재현: `python3 tools/gen_norms.py --root .`
 - 생성 파일 — 손으로 고치지 않는다. 원본은 `kb/dev/norm/method/` 의 절 항목과 결정의 `conventions.md`이다. 검사: `//:norms_drift_test`. 생성 시각·입력 해시값은 없다 — 재생성 바이트 비교가 그 자리의 건전성 장치다
@@ -160,6 +160,7 @@ ODD 작성의 게이트는 `bazel test //kb/odd:gate_test`다. 산출은 OpenODD
 링크로 환원한다 ([`p9-uncertainty-as-link-uncertainty`](../kb/dev/decision/p9-uncertainty-as-link-uncertainty/conclusion.md)).
 
 - `-space` 파일에는 **변수**와 **후보**, **제약**을 쓴다 ([`p9-design-space-file`](../kb/dev/decision/p9-design-space-file/conclusion.md)). 변수는 링크가 필요한 항목이고, 후보는 도착점 집합이며, 제약은 양립 조건이다. 추상 수준에서는 변수까지, 논리 수준에서는 후보와 제약까지 채운 상태다.
+- 실질 변경(`generated.at`) 없이 30일이 지난 열린 공간은 orchestrator가 묶어 question으로 올리고, 유저는 공간마다 후보 하나로 닫을지 열어 둘지 고른다 ([`p9-design-space-file`](../kb/dev/decision/p9-design-space-file/conclusion.md)). 상태 어휘는 넓히지 않는다(Q210-a). 대상은 `grep -l '^status: open$' space/*-space.md`가 내는 파일을 `generated.at` 순으로 늘어놓아 고른다.
 - **실물 형식**은 2026-09-22의 첫 형태를 따른다 ([`p9-candidate-storage`](../kb/dev/decision/p9-candidate-storage/conclusion.md)). 파일은 `space/<슬러그>-space.md`이고 **변수 하나가 파일 하나**다. frontmatter는 `type: agt:Space`·`level: logical`이며 지식 종류 이름을 쓰지 않는다. 본문은 산문 한두 줄과 `yaml` 펜스 하나이고, 펜스는 `variable`과 `status`, `candidates`, `constraints`, `preferences`를 담는다. `variable`은 `from`과 `kind`를, `status`는 `open` 또는 `resolved`를, `candidates`는 `to`, `state`, `when`, `evidence`, `eliminated_by`를 갖는다. 후보를 아직 열거하지 않은 공간은 `candidates`를 쓰지 않는다.
 - **후보는 `deps`가 되지 않는다** ([`p9-candidate-storage`](../kb/dev/decision/p9-candidate-storage/conclusion.md), [`pe-bazel-rules`](../kb/dev/decision/pe-bazel-rules/conclusion.md)). `space/`에는 `kb_chunk` 타깃이 없고, 나가는 것은 A-Box 그래프 `//space:design_space`와 체크박스 뷰 `//space:choices` 둘이다. 게이트 `space`가 근거 없는 배제와 확정 후보 수를 판정하며, 이 게이트가 `r-011`의 실물이고, `r-011`은 "근거 없는 할당은 자료구조 수준에서 불가능하여야 한다"이다.
 - 확정의 표현에서 가능성은 **가능 / 불가능의 집합**이다 ([`p9-feasible-set-for-settlement`](../kb/dev/decision/p9-feasible-set-for-settlement/conclusion.md), [`p9-preference-partial-order`](../kb/dev/decision/p9-preference-partial-order/conclusion.md)). 선호는 후보를 기각하지 않고 순서만 정한다. 믿음 정도는 가능 집합 곁에 병기하고 판정에 들지 않는다 (`p9-possibility-as-feasible-set`, `p9-preference-partial-order`, Q90-a).
@@ -334,13 +335,8 @@ contract와 schema가 decision 뒤에 오는 지식 종류의 순서를 거스�
 
 ## §12. 영향 분석
 
-`revalidate`의 `호출부` 열은 본문 해시가 바뀐 정의를 `agt:usesDefinition`인 `uses`로 가리키는 출발점의 수이고,
-**코드 호출부 파손의 상한**이다(2026-09-30). 상한의 범위는 같은 모듈과 치역 경계인 `defs/kb.bzl`의 `USES_TARGETS` 안의
-모듈이다. 경계 밖 모듈과 간접 호출, 상수 참조는 세지 않으므로 이 값은 저장소 전체의 호출부와 같지 않다. 또 **단위는
-정의를 담은 단위 지식**이고 호출 표현식 수가 아니다. 2026-10-02의 측정에서 `pct`의 호출부는 13이었고 호출 모듈 8개
-전부에 걸쳐 있었으며, 호출 표현식은 38이었고 그 가운데 직접 호출이 16, 인자로 받는 쪽이 22였다. 승인 문구의 "36 안팎"은
-표현식 단위이므로 같은 자로 잰 값이 아니다. 그 측정에서 vnv 판정은 부분 성공이었고, 해소 자체는 20/20, 오탐 0이었다.
-따라서 이 수치를 churn의 크기로 인용할 때는 이 경계를 함께 적는다.
+`revalidate`의 `호출부` 열은 정의 항목의 `uses`를 세던 코드 호출부 파손의 상한이었다(2026-09-30). 코드 추출이 모듈 항목만
+내게 되어 입력이 없어졌으므로 그 열을 지웠다(유저 답 Q191-a·Q208-a). 코드 변경의 영향은 모듈 항목 단위로 본다.
 
 "X를 바꾸면 무엇이 영향받는가"를 **변경 전에** 계산한다 (`p12-change-impact-analysis`).
 

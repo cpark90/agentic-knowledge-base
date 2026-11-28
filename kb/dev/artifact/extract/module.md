@@ -7,11 +7,11 @@ title: file tools/extract.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-extract}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-11-27T02:39:25Z}
+generated: {by: process:extract, at: 2026-11-28T08:28:04Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/a53c0f16-b020-471b-8106-6ec0043ac0dd, https://agentic-knowledge-base.dev/id/chunk/120eba0b-c9d8-433e-9f52-d35502589c23, https://agentic-knowledge-base.dev/id/chunk/ab6eb286-d87b-43a5-88f0-e32ffdd54acc]
 ---
-**파일** — `tools/extract.py` 다. 548줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/extract.py` 다. 510줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -27,8 +27,7 @@ tangle(단위 지식 → 코드)은 없다. 정체성의 원본은 소스 옆의
 추출 범위는 파일 항목뿐이다(유저 답 Q191-a, 2026-11-28). 코드 파일 하나에서 **모듈 항목** 하나(`module.md` — 모듈
 docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목** 하나를 낸다. 함수와 클래스, 절, 장, 모듈 머리는 항목으로
 올리지 않고 그 원문은 소스에만 있다. 모듈 항목은 부분 없는 단위 지식이라 복합체를 선언하지 않는다. 링크(`refines`·`serves`)와
-검증기의 `verifies` 도착점이 파일 항목이다 (p7-code-links-on-file-composite). 정의 사이의 `uses`(agt:usesDefinition)는
-정의 단위 지식이 없으므로 내지 않는다.
+검증기의 `verifies` 도착점이 파일 항목이다 (p7-code-links-on-file-composite).
 
 단위 지식의 `generated.at` 은 **그 단위 지식의 본문이 바뀐 추출에서만** 갱신된다(`previous_bodies`) — 소스 시각을 모든 단위 지식에
 다시 찍으면 실제 변경 한 건이 diff 여러 건이 되어 무엇이 바뀌었는지 보이지 않는다. 값의 원본은 트리이므로 `--check` 는
@@ -49,9 +48,7 @@ docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목*
 
 Starlark 소스(`EXTRACTED_STARLARK`, 유저 답 Q32-a, 2026-10-04)는 파이썬 소스와 같은 모양이다 — `.bzl` 은 파이썬 문법의
 부분집합이므로 같은 AST 로 모듈 머리를 읽는다. 다른 것은 셋이다. 모듈 머리의 `load(...)` 가 import 자리이고, 인용 펜스의
-언어가 `starlark` 이며, 생성 패키지는 `kb/dev/artifact/<이름>-bzl` 이다. 등록부의 선택 키 `wiring:` 은 **배선**(입력 집합과
-인자를 잇기만 하는 최상위 정의·대입, 유저 답 Q10-a "빌드 배선은 항목이 아니다")의 이름 목록이다 — 추출기는 이름이 소스의
-최상위에 실재하는지만 보고, 없는 이름이 목록에 있으면 FAIL 이다.
+언어가 `starlark` 이며, 생성 패키지는 `kb/dev/artifact/<이름>-bzl` 이다.
 
 사용: bazel run //tools:extract -- tools/kb_lib.py [--root <저장소 루트>] [--check] [--residency <defs/kb.bzl>]
       bazel run //tools:extract -- tools/cq-queries   (질의 디렉토리 — EXTRACTED_QUERY_DIRS 안이어야 한다)

@@ -8,8 +8,7 @@ tangle(단위 지식 → 코드)은 없다. 정체성의 원본은 소스 옆의
 추출 범위는 파일 항목뿐이다(유저 답 Q191-a, 2026-11-28). 코드 파일 하나에서 **모듈 항목** 하나(`module.md` — 모듈
 docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목** 하나를 낸다. 함수와 클래스, 절, 장, 모듈 머리는 항목으로
 올리지 않고 그 원문은 소스에만 있다. 모듈 항목은 부분 없는 단위 지식이라 복합체를 선언하지 않는다. 링크(`refines`·`serves`)와
-검증기의 `verifies` 도착점이 파일 항목이다 (p7-code-links-on-file-composite). 정의 사이의 `uses`(agt:usesDefinition)는
-정의 단위 지식이 없으므로 내지 않는다.
+검증기의 `verifies` 도착점이 파일 항목이다 (p7-code-links-on-file-composite).
 
 단위 지식의 `generated.at` 은 **그 단위 지식의 본문이 바뀐 추출에서만** 갱신된다(`previous_bodies`) — 소스 시각을 모든 단위 지식에
 다시 찍으면 실제 변경 한 건이 diff 여러 건이 되어 무엇이 바뀌었는지 보이지 않는다. 값의 원본은 트리이므로 `--check` 는
@@ -30,9 +29,7 @@ docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목*
 
 Starlark 소스(`EXTRACTED_STARLARK`, 유저 답 Q32-a, 2026-10-04)는 파이썬 소스와 같은 모양이다 — `.bzl` 은 파이썬 문법의
 부분집합이므로 같은 AST 로 모듈 머리를 읽는다. 다른 것은 셋이다. 모듈 머리의 `load(...)` 가 import 자리이고, 인용 펜스의
-언어가 `starlark` 이며, 생성 패키지는 `kb/dev/artifact/<이름>-bzl` 이다. 등록부의 선택 키 `wiring:` 은 **배선**(입력 집합과
-인자를 잇기만 하는 최상위 정의·대입, 유저 답 Q10-a "빌드 배선은 항목이 아니다")의 이름 목록이다 — 추출기는 이름이 소스의
-최상위에 실재하는지만 보고, 없는 이름이 목록에 있으면 FAIL 이다.
+언어가 `starlark` 이며, 생성 패키지는 `kb/dev/artifact/<이름>-bzl` 이다.
 
 사용: bazel run //tools:extract -- tools/kb_lib.py [--root <저장소 루트>] [--check] [--residency <defs/kb.bzl>]
       bazel run //tools:extract -- tools/cq-queries   (질의 디렉토리 — EXTRACTED_QUERY_DIRS 안이어야 한다)
@@ -90,10 +87,6 @@ REGISTRY_HEAD = """\
 """
 
 
-# 배선 목록 — 등록부의 선택 키. 입력 집합과 인자를 잇기만 하는 최상위 정의·대입의 이름이고 추출기는 그것을 단위 지식으로 내지
-# 않는다(유저 답 Q10-a "빌드 배선은 항목이 아니다" · Q32-a "규칙을 강제하는 코드는 항목이다"). 손이 원본이다 — 어느 정의가
-# 배선인지는 저작자의 판단이고, 추출기는 이름이 소스의 최상위에 실재하는지만 본다.
-WIRING_KEY = "wiring"
 # 질의별 정제 — 질의 디렉토리 등록부의 선택 키. `query:<stem>: [<IRI>…]` 가 그 질의 단위 지식 하나에만 `refines` 를 더한다
 # (디렉토리 전체의 `refines` 다음에, 중복 없이). 질의 파일 하나가 링크의 자리이므로(p7-code-links-on-file-composite) 디렉토리
 # 공통 링크와 질의 하나의 링크를 가른다. 파이썬·Starlark 등록부에 적으면 거부한다 — 그쪽의 링크 자리는 파일 단위 지식 하나다.
@@ -105,7 +98,7 @@ STARLARK_PKG_SUFFIX = "-bzl"  # 생성 패키지 kb/dev/artifact/<이름>-bzl �
 def load_registry(path: Path) -> dict:
     """등록부 → {source, resource, package, layer, at, source_hash, refines[], serves[], ids{}}. 없으면 빈 등록부다."""
     reg = {"source": "", "resource": "", "package": "", kb_lib.LAYER_KEY: "", "at": "", "source_hash": "",
-           "refines": [], "serves": [], WIRING_KEY: [], QUERY_REFINES_KEY: {}, kb_lib.STAMP_KEY: {}, "ids": {}}
+           "refines": [], "serves": [], QUERY_REFINES_KEY: {}, kb_lib.STAMP_KEY: {}, "ids": {}}
     if not path.exists():
         return reg
     section = ""
@@ -115,7 +108,7 @@ def load_registry(path: Path) -> dict:
             continue
         if line.startswith("  "):
             body = line.strip()
-            if section in ("refines", "serves", WIRING_KEY):
+            if section in ("refines", "serves"):
                 reg[section].append(body.lstrip("- ").strip())
             elif section in ("ids", kb_lib.STAMP_KEY):  # 한정 이름에 `:` 가 있으므로 마지막 `: ` 에서 가른다 — IRI 에는 `: ` 가 없다
                 k, sep, v = body.rpartition(": ")
@@ -128,7 +121,7 @@ def load_registry(path: Path) -> dict:
             continue
         key, _, val = line.partition(":")
         key, val = key.strip(), val.strip()
-        section = key if key in ("refines", "serves", WIRING_KEY, QUERY_REFINES_KEY, "ids", kb_lib.STAMP_KEY) else ""
+        section = key if key in ("refines", "serves", QUERY_REFINES_KEY, "ids", kb_lib.STAMP_KEY) else ""
         if key in reg and not section:
             reg[key] = val
     return reg
@@ -141,9 +134,6 @@ def dump_registry(reg: dict) -> str:
     for k in ("refines", "serves"):
         out.append(f"{k}:" + ("" if reg[k] else " []"))
         out += [f"  - {v}" for v in reg[k]]
-    if reg.get(WIRING_KEY):  # 선택 키 — 비면 쓰지 않는다(배선이 없는 등록부의 바이트를 바꾸지 않는다)
-        out.append(f"{WIRING_KEY}:")
-        out += [f"  - {v}" for v in reg[WIRING_KEY]]
     if reg.get(QUERY_REFINES_KEY):  # 선택 키 — 비면 쓰지 않는다
         out.append(f"{QUERY_REFINES_KEY}:")
         out += [f"  {k}: [{', '.join(v)}]" for k, v in sorted(reg[QUERY_REFINES_KEY].items())]
@@ -156,17 +146,10 @@ def dump_registry(reg: dict) -> str:
 
 
 # ── 소스 읽기 — 모듈 머리 ────────────────────────────────────────────────────────────────────
-def parse_source(path: Path, wiring: tuple = ()) -> tuple[list[str], int]:
-    """소스 → (줄들, 모듈 머리의 끝 줄). 모듈 항목이 인용하는 자리는 모듈 머리뿐이다 (Q191-a).
-
-    배선 목록(등록부 `wiring`)의 이름이 소스의 최상위에 실재하는지는 여기서 본다 — 지운 정의가 목록에 남으면 거부한다.
-    """
+def parse_source(path: Path) -> tuple[list[str], int]:
+    """소스 → (줄들, 모듈 머리의 끝 줄). 모듈 항목이 인용하는 자리는 모듈 머리뿐이다 (Q191-a)."""
     lines = path.read_text(encoding="utf-8").splitlines()
     tree = ast.parse("\n".join(lines))
-    stray = sorted(set(wiring) - {top_name(n) for n in tree.body})
-    if stray:
-        raise ExtractError(f"{path}: 등록부 `{WIRING_KEY}` 의 이름이 소스의 최상위에 없다 — {' · '.join(stray)}. "
-                           f"배선 목록은 소스의 최상위 정의·대입 이름이다 — 지운 정의는 목록에서도 지운다")
     return lines, module_head_end(tree, path.suffix == STARLARK_SUFFIX)
 
 
@@ -195,15 +178,6 @@ def module_head_end(tree: ast.Module, starlark: bool = False) -> int:
             break
         end = node.end_lineno
     return end
-
-
-def top_name(node) -> str:
-    """최상위 문의 이름 — 정의면 그 이름, 이름 하나에 대입하면 그 이름, 그 밖은 빈 문자열이다 (배선 목록의 키)."""
-    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-        return node.name
-    if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-        return node.targets[0].id
-    return ""
 
 
 def qualified(kind: str, key: str) -> str:
@@ -437,23 +411,11 @@ def main() -> int:
     src = root / src_rel
     reg_path = src.with_suffix(kb_lib.EXTRACT_REGISTRY_SUFFIX)
     residency = a.residency or root / "defs" / "kb.bzl"
-    uses_ids: dict = {}
     try:  # 추출 대상 목록 — defs/kb.bzl 의 리터럴이 단일 정의 위치다 (M1)
-        uses_sources = frozenset(f"tools/{m}.py" for m in kb_lib.load_extracted_sources(residency))
         query_dirs = frozenset(f"tools/{d}" for d in kb_lib.load_extracted_sources(residency, kb_lib.EXTRACTED_QUERY_DIRS_NAME))
         starlark = frozenset(f"defs/{m}{STARLARK_SUFFIX}" for m in kb_lib.load_extracted_sources(residency, kb_lib.EXTRACTED_STARLARK_NAME))
-        # 치역 경계(USES_TARGETS)의 등록부 — 2026-11-28 부터 정의 사이의 `uses` 를 내지 않아(Q191-a) 아래 빈 등록부 검사만 읽는다
-        if src_rel in uses_sources:
-            uses_ids = {m: load_registry(root / f"tools/{m}{kb_lib.EXTRACT_REGISTRY_SUFFIX}")["ids"]
-                        for m in kb_lib.load_extracted_sources(residency, kb_lib.USES_TARGETS_NAME)}
     except (OSError, ValueError) as e:
         print(f"FAIL [{TAG}] {residency}: 경계 목록을 읽을 수 없다 — {e}", file=sys.stderr)
-        return EXIT_CONFIG
-    empty = sorted(m for m, ids_ in uses_ids.items() if not ids_)
-    if empty:  # 조용히 비는 사고를 막는다 — 치역 경계 안의 등록부가 없으면 모듈 간 `uses` 가 말없이 0 이 된다
-        print(f"FAIL [{TAG}] tools/{empty[0]}{kb_lib.EXTRACT_REGISTRY_SUFFIX}: 치역 경계"
-              f"({kb_lib.USES_TARGETS_NAME}, {residency})의 등록부가 비었거나 없다 — {' · '.join(empty)}. "
-              f"모듈 간 `{kb_lib.USES_KEY}` 가 조용히 비는 것과 같으므로 통과시키지 않는다", file=sys.stderr)
         return EXIT_CONFIG
     is_query = src_rel in query_dirs
     if src.is_dir() and not is_query:
@@ -469,7 +431,7 @@ def main() -> int:
         if is_query:
             names, hashes, texts = collect_queries(src)
         else:
-            lines, head_end = parse_source(src, tuple(reg[WIRING_KEY]))
+            lines, head_end = parse_source(src)
     except ExtractError as e:
         print(f"FAIL [{TAG}] {e}", file=sys.stderr)
         return EXIT_FAIL

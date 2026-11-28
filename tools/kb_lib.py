@@ -1398,26 +1398,11 @@ def rung_violations(g: Graph, plane: dict, level: dict, live: set) -> list[tuple
 EXPOSES_KEY = "exposes"
 EXPOSES_PREDICATE = "agt:exposesFactor"
 
-# ── 정의 단위 지식의 호출 관계 (`uses`) — references 족의 잎 agt:usesDefinition (유저 답 2026-09-30, 채널 uses-definition) ────
-# 코드 단위 지식이 어느 최상위 정의를 이름으로 쓰는지를 frontmatter `uses: [<단위 지식 IRI>…]` 로 적고 — 같은 모듈의 정의와
-# 치역 경계(`USES_TARGETS`) 안의 모듈의 정의가 그 대상이다 —
-# chunk2kg 가 agt:usesDefinition 을 방출한다. 값의 원본은 손이 아니라 추출기다 — tools/extract.py 가 정의의 AST 에서 낸다.
-# **링크 키가 아니다**(references 족, 확장 규칙 2026-09-26): Bazel deps(gen_build.LINKS)도 링크 개체(agt:Link)도 되지 않아
-# 함수 churn 이 빌드 그래프를 움직이지 않는다 — 링크는 파일 복합체의 것이다 (p7-code-links-on-file-composite).
-# 대상 실재는 validate check_dangling 이 보고, 본문이 바뀐 대상을 가리키는 출발점은 revalidate 가 `호출부` 열로 낸다.
-USES_KEY = "uses"
-USES_PREDICATE = "agt:usesDefinition"
-# 경계는 둘이고 둘 다 `defs/kb.bzl` 에 산다. **방출 경계** `EXTRACTED_SOURCES` 는 어느 소스에서 `uses` 를
-# 내는가이고 — 표본 하나(`tools/kb_lib.py`, 트리플 54)에서 먼저 내고 링크 밀도·게이트 시간을 잰 뒤(유저 답 1,
-# 2026-09-30) 37 파일 전부로 넓혔다 — **치역 경계** `USES_TARGETS` 는 모듈 밖의 어느 모듈을 가리킬 수 있는가다
-# (유저 답 1, 2026-10-01 — 표본 쌍 `kb_lib` 하나부터). **단일 정의 위치는 그 두 리터럴**이다(M1,
-# RESIDENCY·load_residency 와 같은 해법) — 여기 손으로 목록을 적지 않는다. `load_extracted_sources` 가 이름으로
-# 지정된 리터럴을 읽어 돌려주고, 호출자(`tools/extract.py`)가 `tools/<이름>.py`(방출 경계)·대상 모듈의
-# 등록부(치역 경계)로 옮긴다. `BUILD.bazel`(`//tools:tools` 패키지의 `check_extracted_sources`)이 등록부 사이드카의
-# 존재와 방출 경계가 같은 집합인지, 치역 경계가 그 부분집합인지 로드 시점에 강제하므로, 갈리면 `uses` 가 조용히
-# 비기 전에 bazel 명령이 먼저 죽는다.
-USES_SOURCES_NAME = "EXTRACTED_SOURCES"  # 방출 경계 리터럴의 이름
-USES_TARGETS_NAME = "USES_TARGETS"       # 치역 경계 리터럴의 이름
+# ── 추출 대상 목록 리터럴의 이름 — 단일 정의 위치는 `defs/kb.bzl` 의 그 리터럴이다 (M1, RESIDENCY·load_residency 와 같은 해법) ────
+# 여기 손으로 목록을 적지 않는다. `load_extracted_sources` 가 이름으로 지정된 리터럴을 읽어 돌려주고 호출자가 필요한 모양으로
+# 옮긴다. `BUILD.bazel`(`//tools:tools` 패키지의 `check_extracted_sources`)이 등록부 사이드카의 존재와 목록이 같은 집합인지
+# 로드 시점에 강제한다.
+EXTRACTED_SOURCES_NAME = "EXTRACTED_SOURCES"  # 추출 대상 소스 모듈 리터럴의 이름
 # 질의 디렉토리 리터럴의 이름 — `tools/<이름>/*.rq` 의 질의 파일 하나가 산출물 단위 지식 하나다(2단계 편입, 2026-10-03).
 # 단일 정의 위치는 `defs/kb.bzl` 의 그 리터럴이고 `tools/extract.py` 가 `load_extracted_sources` 로 읽어 디렉토리 소스를 허용한다
 EXTRACTED_QUERY_DIRS_NAME = "EXTRACTED_QUERY_DIRS"
@@ -1441,8 +1426,8 @@ LAYER_PREDICATE = "agt:inLayer"
 FORMER_TITLE_KEY = "former_title_ko"
 
 
-def load_extracted_sources(path: str | Path, name: str = USES_SOURCES_NAME) -> tuple[str, ...]:
-    """`defs/kb.bzl` 의 이름 목록 리터럴(`EXTRACTED_SOURCES` 방출 경계 · `USES_TARGETS` 치역 경계)을 읽는다
+def load_extracted_sources(path: str | Path, name: str = EXTRACTED_SOURCES_NAME) -> tuple[str, ...]:
+    """`defs/kb.bzl` 의 이름 목록 리터럴(`EXTRACTED_SOURCES` · `EXTRACTED_QUERY_DIRS` · `EXTRACTED_STARLARK`)을 읽는다
     (M1 단일 정의 위치, load_residency 와 같은 해법, 2026-10-01). 값은 모듈 이름이고 접미사를 붙이지 않는 이유는
     `BUILD.bazel` 의 값과 같은 모양을 유지해서다 — 호출자가 필요한 모양(`tools/<이름>.py`·`tools/<이름>.chunks.yml`)
     으로 옮긴다. 표를 못 읽으면 ValueError — 판정 불가지 통과가 아니다(판정 불가지 통과는 조용히 비는 것과 같다).
@@ -1456,7 +1441,7 @@ def load_extracted_sources(path: str | Path, name: str = USES_SOURCES_NAME) -> t
 # chunk2kg 가 emit_chunk 에서 직접 읽는 선택 키. 필수 키는 chunk2kg.REQUIRED, 링크 키는 chunk2kg.LINK_KEYS 가 단일 정의 위치이고
 # 이 셋의 합집합이 "소비되는 키"다. chunk2kg 가 새 키를 읽으면 여기에 등재한다 — 등재 없이 쓰인 키는 이 게이트가 잡는다.
 CHUNK_OPTIONAL_KEYS = ("verified", "sources", "assumes", "pattern", "coUpdatesWith", "part_of", "composite",
-                       "restored", "specializationOf", "targets", EXPOSES_KEY, USES_KEY, LAYER_KEY, FORMER_TITLE_KEY,
+                       "restored", "specializationOf", "targets", EXPOSES_KEY, LAYER_KEY, FORMER_TITLE_KEY,
                        *NORM_SECTION_KEYS, *NORM_HEAD_KEYS)  # 절 키 — heading·depth·continues 는 방출, items 는 projectsConvention, numbered·form·columns·link_column·머리 키는 생성기 gen_norms 가 읽는다
 
 # ── 설계 공간 (`-space`) — 열린 설계 변수와 그 후보 (결정 p9-candidate-storage · p9-design-space-file) ───────────
@@ -1801,7 +1786,7 @@ ASCRIPTION_EXCLUDED_PLANES = LINKAGE_EXCLUDED_PLANES + ("norm",)
 # 보는 집합이고 `metrics.LINKS` 가 이 이름을 쓴다.
 TRACE_LINKS = tuple(AGT[p] for p in ("refines", "serves", "satisfies", "verifies", "cites", "targets", "assumes", "supersedes",
                                      "derivesFrom", "constrains", "usesConcept", "allocates", "generates", "coUpdatesWith",
-                                     "conflictsWith", "overlapsWith", "usesDefinition"))
+                                     "conflictsWith", "overlapsWith"))
 # 연결 성분이 보는 술어 — 추적 링크 잎 + 구성 관계 + `prov:specializationOf` 다. 분할 조각은 원 단위 지식의 정체성을
 # 나눠 가진 것이지 새 지식이 아니므로(p10-split-keeps-work-identity) `specializationOf` 하나만 가진 조각은 고립이
 # 아니다. 그 술어는 PROV-O 이고 링크의 세 족과 구성 관계 밖이라(p10-link-families, `supersedes` 와 같은 자리) 링크
@@ -2797,14 +2782,6 @@ EXTRACT_REGISTRY_SUFFIX = ".chunks.yml"  # 등록부 사이드카 — tools/kb_l
 # 산문·첨가·목록 게이트는 코드 펜스 안을 이미 판정하지 않으므로(prose_segments·md_lines) 이 표지는 그 사실의 선언이다.
 SOURCE_QUOTE_OPEN = "<!-- 인용 시작: 소스 파일에서 그대로 옮긴 코드 — 생성기는 원문을 고쳐 쓰지 않는다 -->"
 SOURCE_QUOTE_CLOSE = "<!-- 인용 끝 -->"
-# 코드 부분 단위 지식 — 추출 트리 안에서 복합체의 부분인 단위 지식이다. 링크의 자리는 파일 항목이므로(p7-code-links-on-file-composite)
-# 부분은 링크 끝점이 아니다. 2026-11-28 부터 추출기가 부분을 내지 않아(Q191-a) 저장소에서 참인 단위 지식이 없고 게이트
-# `code-part-link` 는 없어졌다. 복원 후보 생성기(link `R_CODE_PART`)만 이 판정을 쓴다
-
-
-def code_part(location: str, is_part: bool) -> bool:
-    """추출 트리(`EXTRACT_ROOT`) 안에서 복합체의 부분인 단위 지식인가. 파일 단위 지식은 복합체를 선언할 뿐 부분이 아니므로 거짓이다."""
-    return is_part and location.startswith(EXTRACT_ROOT + "/")
 
 # ── 본문 토큰 수의 상한 — 지식 종류별 프로파일 파라미터 (STYLEGUIDE §4, 결정 p1-chunk-unit-is-tokens) ───────────
 # 크기의 단위는 줄이 아니라 **토큰**이다 (유저 결정 2026-10-01). 줄 상한(42·200)은 폐지됐고 숫자는 측정이 정한다 —
