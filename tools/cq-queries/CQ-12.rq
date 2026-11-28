@@ -1,0 +1,17 @@
+# 이 시나리오는 ODD 범위 안인가.
+# 행 = 시나리오 하나 (복합체 · 한글 라벨 · ODD 관계). 시나리오는 kb/vv/scenario/*-stimulus.md 의 단위 지식을 담은 복합체이고 deprecated 는 뺀다. ODD 관계는 frontmatter tags 의 agt:oddRelationCategory 값(ODD 안·ODD 경계·ODD 밖)의 한글 라벨이고, 태그가 없으면 "미태그"다. 태그 하나는 shape tag-shapes.ttl 이 강제한다
+PREFIX agt: <https://agentic-knowledge-base.dev/agt/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?scenario ?label ?relation WHERE {
+  ?scenario agt:hasDirectPart ?part .
+  ?part agt:assertionLocation ?loc .
+  FILTER(STRSTARTS(STR(?loc), "kb/vv/scenario/") && STRENDS(STR(?loc), "-stimulus.md"))
+  FILTER NOT EXISTS { ?part agt:status "deprecated" }
+  OPTIONAL { ?scenario rdfs:label ?label . FILTER(LANG(?label) = "ko") }
+  OPTIONAL {
+    ?part agt:taggedWith ?value .
+    ?value agt:inTagCategory agt:oddRelationCategory ; rdfs:label ?relationLabel .
+    FILTER(LANG(?relationLabel) = "ko")
+  }
+  BIND(COALESCE(?relationLabel, "미태그") AS ?relation)
+} ORDER BY ?relation ?label

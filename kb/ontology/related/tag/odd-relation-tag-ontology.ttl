@@ -1,0 +1,20 @@
+# 태그 — ODD 관계 범주의 값 셋: 안·경계·밖 (결정 p0-classification-by-tags, p3-out-of-odd-case-tagging)
+@prefix agt: <https://agentic-knowledge-base.dev/agt/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+agt:oddInside a owl:NamedIndividual ;
+    rdfs:label "inside"@en , "ODD 안"@ko ;
+    skos:definition "항목이 다루는 조건 조합이 ODD의 값 범위 안에 있다는 ODD 관계 값. 커버리지의 분모가 ODD이므로 이 값의 항목이 분모에 든다 (3.3절). 시나리오에 달고 테스트 케이스가 물려받는다 (CQ-12)."@ko ;
+    agt:inTagCategory agt:oddRelationCategory .
+
+agt:oddBoundary a owl:NamedIndividual ;
+    rdfs:label "boundary"@en , "ODD 경계"@ko ;
+    skos:definition "항목이 다루는 조건 값이 ODD 범위의 끝이나 그 바로 안팎에 있다는 ODD 관계 값. 등가분할만으로 커버가 높아 보여도 실패는 경계에 몰리므로 안과 따로 집계한다 (8.7절)."@ko ;
+    agt:inTagCategory agt:oddRelationCategory .
+
+agt:oddOutside a owl:NamedIndividual ;
+    rdfs:label "outside"@en , "ODD 밖"@ko ;
+    skos:definition "항목이 다루는 조건 조합이 ODD 밖에 있다는 ODD 관계 값. 밖 항목은 버리지 않고 보관하되 커버리지 분모에서 빼고 따로 집계해, 이탈 반복의 증거를 ODD 확장 판단에 남긴다 (3.3절, 3.6절)."@ko ;
+    agt:inTagCategory agt:oddRelationCategory .

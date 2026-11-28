@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-24T01:42:54+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/7db997bc-4f86-4b0c-aa3f-e941657a94a7]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/82e341ba-c47f-4677-8013-491082b24b6c]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/4e4de139-7e0c-512a-ba73-0263a7cf9a15]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 앵커를 준 뷰·앵커 없는 통제·예산을 좁힌 음성 자극(예산 10) 셋을 종료 코드로 판정한다.
 

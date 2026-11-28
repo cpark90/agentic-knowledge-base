@@ -10,6 +10,7 @@ assumes: [https://agentic-knowledge-base.dev/id/asm-links-only-interaction, http
 generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}
 verified: [{by: vnv/claude-sonnet-5, at: 2026-10-01T18:00:07+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/9e1150bc-5668-4f5d-aa95-684f45b7bf4a]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/65c71b3f-efa7-47bb-b4fa-f7b491e99078
 composite: {id: https://agentic-knowledge-base.dev/id/composite/65c71b3f-efa7-47bb-b4fa-f7b491e99078, title_ko: 결정 본문과 산출물이 어긋난 편집, title: An edit that makes the decision body and the artefact disagree, ordered: [https://agentic-knowledge-base.dev/id/chunk/fb826dc5-88fa-4bbb-bf98-7536fc095df7, https://agentic-knowledge-base.dev/id/chunk/6aca2592-1d64-42f7-b6df-f4437224c90a, https://agentic-knowledge-base.dev/id/chunk/5e0b0569-58c0-4450-83b6-62841414f57e]}
 ---

@@ -11,6 +11,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:34:45+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/1467d7fe-f090-46b6-974d-e8d33bbcfd78, https://agentic-knowledge-base.dev/id/chunk/9e1150bc-5668-4f5d-aa95-684f45b7bf4a, https://agentic-knowledge-base.dev/id/chunk/d5257525-c3ef-4680-a611-ed964eff79c0]
 supersedes: [https://agentic-knowledge-base.dev/id/chunk/d9954f7c-ecea-4fab-bd8a-b3ca49bd90b5]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/fdc58e29-bcd5-42e2-b88b-c96cfb2409c9
 composite: {id: https://agentic-knowledge-base.dev/id/composite/fdc58e29-bcd5-42e2-b88b-c96cfb2409c9, title_ko: 현상 하나에 위험 등급 셋을 매기는 판정, title: Grading one phenomenon on the three risk scales, ordered: [https://agentic-knowledge-base.dev/id/chunk/eddb84e0-c59d-4087-b193-7fe111627999, https://agentic-knowledge-base.dev/id/chunk/8686d625-d839-4178-97b8-326bcf2e97d8, https://agentic-knowledge-base.dev/id/chunk/536b8d06-f572-4860-8743-e9335f3890cd]}
 ---

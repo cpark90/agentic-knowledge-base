@@ -12,6 +12,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/3d83dc02-81cc-4d4f-98bb-fc4ffa44840a]
 restored: [https://agentic-knowledge-base.dev/id/chunk/3d83dc02-81cc-4d4f-98bb-fc4ffa44840a]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/4ee07222-bd78-5edf-a40f-de853056fa4d
 composite: {id: https://agentic-knowledge-base.dev/id/composite/4ee07222-bd78-5edf-a40f-de853056fa4d, title_ko: 대응 적용 범위 없는 역할 하나를 가진 하네스의 검증, title: Validating a harness holding one role without its matching scope, former_title_ko: ["대응 스코프 없는 역할 하나를 가진 하네스의 검증"], ordered: [https://agentic-knowledge-base.dev/id/chunk/fb74eba0-91b3-5fba-816c-011a4f37ca11, https://agentic-knowledge-base.dev/id/chunk/07a91c11-d4bb-50b8-bb7a-fed3f2b0ddfd, https://agentic-knowledge-base.dev/id/chunk/5213e007-142d-5440-b854-1444da04bd07]}
 ---

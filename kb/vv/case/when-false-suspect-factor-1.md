@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/762f6674-5a5a-4284-bd2d-6374ba22596c]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/2921c7a6-95a6-49b2-83d1-4b90bfd44c1a]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/94abc6b4-5443-51c2-9871-2ea56efb8a0a]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — `when`이 거짓인 확정 링크 하나를 자극으로 쓴다.
 

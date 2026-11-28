@@ -13,6 +13,7 @@ verified: [{by: process:case_gen, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/07d19d32-971d-4e08-89c4-f4d985d4471b]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/7afd759f-26b1-4ad8-8edb-abc971dc4393, https://agentic-knowledge-base.dev/id/chunk/4eef1ba8-9095-4b69-aa55-69ca65ff7a35]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/8f2ba433-6442-5a41-a86b-5f8d763486f2]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 경계 양쪽의 커밋된 고정물 둘로 `chunk_lint`의 거부를 직접 대조하고, 같은 경계와 어휘 변조 거부를 `//defs/tests:token_budget_test`로, 커밋된 단위 지식 전체를 세 lint 게이트로 본다.
 

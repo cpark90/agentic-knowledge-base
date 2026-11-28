@@ -7,8 +7,8 @@ source: tools/canonicalize.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-canonicalize
 package: kb/dev/artifact/canonicalize
 layer: process
-at: 2026-10-31T18:06:07Z
-source_hash: f1deab7f38786c7b
+at: 2026-11-27T02:39:25Z
+source_hash: 8a8a9ffc704ab06b
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/a9cc1a02-29b3-4f53-8711-8d60a4bea3cf
 serves: []

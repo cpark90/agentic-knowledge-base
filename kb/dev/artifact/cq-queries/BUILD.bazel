@@ -133,6 +133,18 @@ kb_chunk(
 )
 
 kb_chunk(
+    name = "CQ-12",
+    src = "CQ-12.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/22655509-9ab9-4386-b483-b499d659aee9",
+    plane = "artifact",
+    level = "executable",
+    status = "stable",
+    refines = [
+        "//kb/dev/decision:p2-competency-questions",
+    ],
+)
+
+kb_chunk(
     name = "CQ-13",
     src = "CQ-13.md",
     iri = "https://agentic-knowledge-base.dev/id/chunk/0f9685af-bae0-4224-8fbf-4f3df723e6ae",
@@ -402,6 +414,7 @@ kb_bundle(
         ":CQ-09",
         ":CQ-10",
         ":CQ-11",
+        ":CQ-12",
         ":CQ-13",
         ":CQ-14",
         ":CQ-16",

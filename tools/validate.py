@@ -1056,6 +1056,7 @@ def check_shacl(merged: Graph, shapes: Graph, reason: bool, shape_paths: list[st
         shacl_graph=shapes,
         ont_graph=None,
         inference="none" if reason else "rdfs",
+        advanced=True,  # SHACL-AF — SPARQL 대상(sh:SPARQLTarget)이 클래스 없는 대상을 고른다 (tag-shapes 의 시나리오 ODD 관계)
         abort_on_first=False,
         allow_infos=True,
         allow_warnings=False,

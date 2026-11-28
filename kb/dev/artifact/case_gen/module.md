@@ -7,11 +7,11 @@ title: file tools/case_gen.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-case-gen}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-10-05T16:40:36Z}
+generated: {by: process:extract, at: 2026-10-31T18:06:07Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a]
 ---
-**파일** — `tools/case_gen.py` 다. 614줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/case_gen.py` 다. 621줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -38,6 +38,8 @@ refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d
          `former_title_ko` 는 선택이다 — 테스트 케이스의 frontmatter `former_title_ko` 로 옮긴다(이름을 바꾼 테스트 케이스가 옛 이름을 잃지 않는다).
          `derivesFrom` 은 선택이다 — 테스트 케이스의 `derivesFrom` 에 시나리오 IRI 다음으로 옮긴다(수기 테스트 케이스가 가졌던 출처 링크를 잇는다).
          생성 테스트 케이스는 `restored` 를 쓰지 않는다 — 생성기가 템플릿에서 놓는 링크는 복원이 아니라 구축이다
+시나리오 frontmatter 의 `tags` 중 ODD 관계 값(kb_lib.ODD_RELATION_TAGS)은 테스트 케이스의 `tags` 로 물려준다 (p3-out-of-odd-case-tagging) —
+테스트 케이스가 커버리지 분모에 드는지가 시나리오의 ODD 관계를 따른다. 시나리오에 없으면 테스트 케이스에도 키가 없다.
 값을 손으로 적은 항목(`cases` 키 · 관측 재현 밖의 `values`)과 `rule` 없는 항목은 표본 근거가 없으므로 FAIL 이다.
 나머지 변수는 기준값(범위 변수는 lo, 열거 변수는 values 의 첫째)에 둔다. 값이 하나라도 keep 밖이면 테스트 케이스는 `reject` 부류다.
 

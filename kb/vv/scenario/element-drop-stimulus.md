@@ -11,6 +11,7 @@ assumes: [https://agentic-knowledge-base.dev/id/asm-missing-vocabulary-is-signal
 generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/4add0b57-4550-4459-9513-179a53525343]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/097dfb73-cb9c-5c47-8675-4561b9952f3f
 composite: {id: https://agentic-knowledge-base.dev/id/composite/097dfb73-cb9c-5c47-8675-4561b9952f3f, title_ko: 어휘에 슬롯이 없는 frontmatter 키 하나를 가진 단위 지식의 방출, title: Emitting a chunk that carries one frontmatter key without a vocabulary slot, former_title_ko: ["어휘에 슬롯이 없는 frontmatter 키 하나를 가진 청크의 방출", "어휘에 슬롯이 없는 frontmatter 키 하나를 가진 지식 항목의 방출"], ordered: [https://agentic-knowledge-base.dev/id/chunk/08b0f187-6366-5805-8fc7-d651a3f00d80, https://agentic-knowledge-base.dev/id/chunk/e560644d-1b59-5c5a-a9e5-2601cca7d6be, https://agentic-knowledge-base.dev/id/chunk/c4ec66e3-fc08-5696-a7f9-3801fbfff410]}
 ---

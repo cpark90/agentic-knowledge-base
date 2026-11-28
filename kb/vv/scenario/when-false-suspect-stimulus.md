@@ -11,6 +11,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/91dbec7f-3480-49ec-a83b-0273b572afde]
 restored: [https://agentic-knowledge-base.dev/id/chunk/91dbec7f-3480-49ec-a83b-0273b572afde]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/4751cd7f-fc42-512c-83a6-077b508c4877
 composite: {id: https://agentic-knowledge-base.dev/id/composite/4751cd7f-fc42-512c-83a6-077b508c4877, title_ko: when이 거짓인 확정 링크 하나의 가정 판정, title: Assumption checking of one confirmed link whose when is false, ordered: [https://agentic-knowledge-base.dev/id/chunk/94abc6b4-5443-51c2-9871-2ea56efb8a0a, https://agentic-knowledge-base.dev/id/chunk/852389f8-db54-5797-926c-03c1adbe7c3b, https://agentic-knowledge-base.dev/id/chunk/71a436ab-dc56-563d-82f0-9fcaa598c915]}
 ---

@@ -11,6 +11,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}
 verified: [{by: vnv/claude-sonnet-5-5, at: 2026-10-24T06:09:02+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/14414342-1e2f-4f00-a100-8c18642d0ebd]
 restored: [https://agentic-knowledge-base.dev/id/chunk/14414342-1e2f-4f00-a100-8c18642d0ebd]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/4aa24cd3-1c85-5727-b2bc-cbc71c5206f9
 composite: {id: https://agentic-knowledge-base.dev/id/composite/4aa24cd3-1c85-5727-b2bc-cbc71c5206f9, title_ko: 저작 산문 상한 경계에 놓인 커밋된 고정물 둘의 검사, title: Checking two committed fixtures placed on the authored-prose limit boundary, ordered: [https://agentic-knowledge-base.dev/id/chunk/8f2ba433-6442-5a41-a86b-5f8d763486f2, https://agentic-knowledge-base.dev/id/chunk/ea7b8ff7-428a-5f65-bb8b-5852b43eba61, https://agentic-knowledge-base.dev/id/chunk/c000ae77-7877-5fe8-be4a-dd190f72e6fa]}
 ---

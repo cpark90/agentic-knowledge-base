@@ -1,5 +1,5 @@
 load("//defs:kb.bzl", "kb_ontology_module")
-load("//defs:knowledge.bzl", "kb_chunk_lint_test", "kb_gate_test", "kb_owl_catalog")
+load("//defs:knowledge.bzl", "kb_chunk_lint_test", "kb_gate_test", "kb_module_terms", "kb_owl_catalog")
 load(":modules.bzl", "PROJECT_IMPORTS")
 
 package(default_visibility = ["//visibility:public"])
@@ -42,6 +42,15 @@ kb_owl_catalog(
     name = "owl_catalog",
     modules = PROJECT_IMPORTS,
     root = ":project",
+)
+
+# 용어별 모듈 정보 — 유저 결정 Q231-a. 모듈 파일에서 타입이 선언된 agt: 용어마다 `<용어> rdfs:isDefinedBy <모듈 IRI>`.
+# bazel-bin/kb/ontology/module-terms-kg.ttl 이 union 그래프(kb_lib.UNION_GRAPH_PATHS)의 한 원소이고, 게이트 그래프(//kg:gate_test)에
+# 들어가 verify 질의 term-without-module 이 빠진 용어를 잡는다. 생성물은 bazel-out 에만 있다(pe-generated-outputs-stay-in-bazel-out)
+kb_module_terms(
+    name = "module_terms",
+    out = "module-terms-kg.ttl",
+    modules = PROJECT_IMPORTS,
 )
 
 filegroup(

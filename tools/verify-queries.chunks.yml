@@ -7,8 +7,8 @@ source: tools/verify-queries
 resource: https://agentic-knowledge-base.dev/id/src-tools-verify-queries
 package: kb/dev/artifact/verify-queries
 layer: process
-at: 2026-10-07T09:06:36Z
-source_hash: a081d403c10d1da4
+at: 2026-10-31T18:06:07Z
+source_hash: 3be6eda06d002dd3
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79e62b8071cc
   - https://agentic-knowledge-base.dev/id/chunk/54aefb11-98b0-4629-9f11-c112ed9948f5
@@ -31,4 +31,5 @@ ids:
   query:round-stop-rule-violated: https://agentic-knowledge-base.dev/id/chunk/d7b21ca0-5e2c-4f71-9a2c-86a9052af424
   query:sources-empty: https://agentic-knowledge-base.dev/id/chunk/ea6fd215-ad82-40c5-b9f9-68e6f11f59e3
   query:supersedes-cycle: https://agentic-knowledge-base.dev/id/chunk/4b5dd9a4-f6cd-4e97-9e2c-db216d3ee0d1
+  query:term-without-module: https://agentic-knowledge-base.dev/id/chunk/bc409770-1c74-4552-a3d7-4e2fb9b225ee
   query:verifies-without-criteria: https://agentic-knowledge-base.dev/id/chunk/8cdc4517-979e-4aa1-809f-b7b5adb1d219

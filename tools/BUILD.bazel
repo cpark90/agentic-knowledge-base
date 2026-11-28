@@ -204,6 +204,7 @@ py_binary(
     srcs = ["query.py"],
     data = [
         ":cq_queries",
+        "//kb/ontology:module_terms",  # 용어별 모듈 정보 — kb_lib.UNION_GRAPH_PATHS 의 코어 생성물 (Q231-a)
         "//kb/ontology:modules",  # 이 모듈의 온톨로지 코어 — 의존 저장소의 `bazel run` 에서도 runfiles 로 찾는다 (task 0327 손질 5)
         "//kg:gates_kg",  # 층별 집계(CQ-38)의 게이트 행 — kb_lib.UNION_GRAPH_PATHS 와 같은 union
     ],
@@ -337,7 +338,10 @@ py_binary(
         "chunk2kg.py",
         "link.py",
     ],
-    data = ["//kb/ontology:modules"],  # union 의 온톨로지 코어 (task 0327 손질 5)
+    data = [
+        "//kb/ontology:module_terms",  # 용어별 모듈 정보 — kb_lib.UNION_GRAPH_PATHS 의 코어 생성물 (Q231-a)
+        "//kb/ontology:modules",  # union 의 온톨로지 코어 (task 0327 손질 5)
+    ],
     main = "link.py",
     deps = [
         ":kb_lib",
@@ -378,6 +382,7 @@ py_binary(
     ],
     data = [
         "//kb/odd:odd",
+        "//kb/ontology:module_terms",  # 용어별 모듈 정보 — kb_lib.UNION_GRAPH_PATHS 의 코어 생성물 (Q231-a)
         "//kb/ontology:modules",  # 이 모듈의 온톨로지 코어 (task 0327 손질 5)
         "//kg",
         "//kg:chunks_kg",
@@ -546,7 +551,10 @@ py_binary(
         "chunk2kg.py",
         "weave.py",
     ],
-    data = ["//kb/ontology:modules"],  # union 의 온톨로지 코어 (task 0327 손질 5)
+    data = [
+        "//kb/ontology:module_terms",  # 용어별 모듈 정보 — kb_lib.UNION_GRAPH_PATHS 의 코어 생성물 (Q231-a)
+        "//kb/ontology:modules",  # union 의 온톨로지 코어 (task 0327 손질 5)
+    ],
     main = "weave.py",
     deps = [
         ":kb_lib",

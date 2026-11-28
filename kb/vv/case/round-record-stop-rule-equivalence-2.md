@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-24T02:06:15+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/a5dbd9da-c201-45bc-8019-9dbca4b89333]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/a7816e3d-024c-488d-9054-075440f4cb8b]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/482e5340-b183-5f66-adea-4ccf1931b159]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 라운드 기록 셋과 판정 주석 둘의 그래프가 자극이다.
 

@@ -1,0 +1,10 @@
+# 안티패턴: 모듈 정보가 없는 agt: 용어 — 타입이 선언된 agt: 용어에 rdfs:isDefinedBy 가 없다 (유저 결정 Q231-a)
+# 결과 행 하나 = 위반 하나. rdfs:isDefinedBy 는 생성 그래프 //kb/ontology:module_terms 가 모듈 파일에서 낸다. 그 그래프가 게이트 입력에서
+# 빠지면 용어마다 행이 나와 실패한다 — CQ-30 의 homonym 이 같은 모듈 판별을 잃고 조용히 0행을 내는 것을 여기서 막는다.
+# 첫 실행(2026-11-28, agt: 용어 284): 0.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?term WHERE {
+  ?term a ?type .
+  FILTER(isIRI(?term) && STRSTARTS(STR(?term), "https://agentic-knowledge-base.dev/agt/"))
+  FILTER NOT EXISTS { ?term rdfs:isDefinedBy ?module }
+} ORDER BY ?term

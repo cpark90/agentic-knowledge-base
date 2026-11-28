@@ -11,6 +11,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T00:47:16+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:47:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/50af6125-94e4-4d69-8181-df29db77451d]
 restored: [https://agentic-knowledge-base.dev/id/chunk/50af6125-94e4-4d69-8181-df29db77451d]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/f9c229ee-0c23-5dae-9cf3-62910f2054c9
 composite: {id: https://agentic-knowledge-base.dev/id/composite/f9c229ee-0c23-5dae-9cf3-62910f2054c9, title_ko: 미정의 agt 술어 하나를 담은 그래프의 검증, title: Validating a graph that carries one undefined agt predicate, ordered: [https://agentic-knowledge-base.dev/id/chunk/f693dd9b-a550-5b20-b56c-a59628b0552d, https://agentic-knowledge-base.dev/id/chunk/64545f36-8857-570c-8a83-8e9286bedd20, https://agentic-knowledge-base.dev/id/chunk/deb69f00-2898-584c-9c6a-bfd7f32fa282]}
 ---

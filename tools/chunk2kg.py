@@ -149,6 +149,8 @@ COMMENT_SLOTS = getattr(kb_lib, "COMMENT_SLOTS", ("대상", "본문", "제안", 
 TARGETS_KEY = "targets"  # 주석 → 대상 (agt:targets). 링크 키가 아니다 — 판단 근거는 emit_chunk 의 주석에 있다
 EXPOSES_KEY = getattr(kb_lib, "EXPOSES_KEY", "exposes")            # 위험에서 파생된 항목 → 현상 (agt:exposesFactor). 링크 키가 아니다 (단일 정의 위치 kb_lib)
 EXPOSES_PREDICATE = getattr(kb_lib, "EXPOSES_PREDICATE", "agt:exposesFactor")
+TAGS_KEY = getattr(kb_lib, "TAGS_KEY", "tags")                     # 항목 → 분류 태그 값 (agt:taggedWith). 링크 키가 아니다 (단일 정의 위치 kb_lib)
+TAGS_PREDICATE = getattr(kb_lib, "TAGS_PREDICATE", "agt:taggedWith")
 LAYER_KEY = getattr(kb_lib, "LAYER_KEY", "layer")                  # 항목 → 서비스 층 (agt:inLayer). 링크 키가 아니다 (단일 정의 위치 kb_lib)
 LAYER_PREDICATE = getattr(kb_lib, "LAYER_PREDICATE", "agt:inLayer")
 # 본문 슬롯 표지 (결정 p4-slot-answers-one-question) — 슬롯은 줄 머리 고정 표지 하나와 그것이 답하는 질문 하나다.
@@ -771,6 +773,7 @@ def token_count(text: str, enc=None) -> int:
 #   exposes:      이 항목이 노출하려는 결함 요인(현상) 개체의 agt: IRI 목록 (선택, 위험 분석 G5 — 노트 8.21절).
 #                 agt:exposesFactor 로 나간다. 링크 키가 아니다 — 대상이 지식이 아니라 온톨로지 개체이므로 링크 개체의
 #                 치역 밖이고 Bazel deps 도 되지 않는다. 대상의 종류는 shape exposes-factor-shapes.ttl 이 판정한다
+#   tags:         분류 태그 값의 agt: IRI 목록 (선택, p0-classification-by-tags) → agt:taggedWith. 링크 키가 아니다. 범주 등록과 시나리오의 ODD 관계 하나는 shape tag-shapes.ttl 이 판정한다
 #   pattern:      ubiquitous | event-driven | state-driven | unwanted-behaviour | optional | complex (선택, type: requirement 에서만) —
 #                 요구 문장의 EARS 패턴 (Mavin RE'09, 결정 p7-dev-plane-substance) → agt:pattern agt:<camelCase 개체>. 다른 지식 종류에 있으면 거부
 #   targets:      주석이 관찰하는 대상 IRI 목록 (선택, type: annotation 에서만) → agt:targets 직접 트리플.
@@ -1040,6 +1043,10 @@ def emit_chunk(path: str, meta: dict, tokens: int, conventions: dict | None = No
     # 대상이 agt:DefectFactor 하위 개체인지는 shape 가 본다 (exposes-factor-shapes.ttl)
     for f in meta.get(EXPOSES_KEY, []) or []:
         stmts.append(f"{EXPOSES_PREDICATE} <{f}>")
+    # 항목 → 분류 태그 값 (agt:taggedWith, p0-classification-by-tags). exposes 와 같은 까닭으로 링크 키도 deps 도 아니다.
+    # 값이 범주에 등록된 개념인지는 shape 가 본다 (tag-shapes.ttl — 시나리오는 ODD 관계 값 정확히 하나)
+    for v in meta.get(TAGS_KEY, []) or []:
+        stmts.append(f"{TAGS_PREDICATE} <{v}>")
     c = meta.get("_comment") or {}  # 주석의 본문 파생 사실 (p7-commentary-form) — 닫힌 어휘와 상한은 shape 가 판정한다
     for key, pred in (("label", "agt:commentLabel"), ("decoration", "agt:commentDecoration"), ("resolution", "agt:resolutionState")):
         if key in c:

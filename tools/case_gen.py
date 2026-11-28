@@ -19,6 +19,8 @@
          `former_title_ko` 는 선택이다 — 테스트 케이스의 frontmatter `former_title_ko` 로 옮긴다(이름을 바꾼 테스트 케이스가 옛 이름을 잃지 않는다).
          `derivesFrom` 은 선택이다 — 테스트 케이스의 `derivesFrom` 에 시나리오 IRI 다음으로 옮긴다(수기 테스트 케이스가 가졌던 출처 링크를 잇는다).
          생성 테스트 케이스는 `restored` 를 쓰지 않는다 — 생성기가 템플릿에서 놓는 링크는 복원이 아니라 구축이다
+시나리오 frontmatter 의 `tags` 중 ODD 관계 값(kb_lib.ODD_RELATION_TAGS)은 테스트 케이스의 `tags` 로 물려준다 (p3-out-of-odd-case-tagging) —
+테스트 케이스가 커버리지 분모에 드는지가 시나리오의 ODD 관계를 따른다. 시나리오에 없으면 테스트 케이스에도 키가 없다.
 값을 손으로 적은 항목(`cases` 키 · 관측 재현 밖의 `values`)과 `rule` 없는 항목은 표본 근거가 없으므로 FAIL 이다.
 나머지 변수는 기준값(범위 변수는 lo, 열거 변수는 values 의 첫째)에 둔다. 값이 하나라도 keep 밖이면 테스트 케이스는 `reject` 부류다.
 
@@ -107,7 +109,7 @@ def raw_frontmatter(text: str) -> dict[str, str]:
 
 
 def load_scenario(path: Path) -> dict:
-    """자극 단위 지식 → {path, slug, iri, at, sources, assumes, spec, status, verified_at}. logical `decision` 이 아니거나 입력 펜스가 없으면 거부한다."""
+    """자극 단위 지식 → {path, slug, iri, at, sources, assumes, spec, status, verified_at, odd_tags}. logical `decision` 이 아니거나 입력 펜스가 없으면 거부한다."""
     meta, body = parse_chunk(str(path))
     if meta["type"] != "decision" or meta["level"] != "logical":
         raise CaseGenError(f"{path}: 테스트 케이스의 입력은 logical 시나리오(`decision`·`logical`)다 — 실제 {meta['type']}·{meta['level']} "
@@ -129,9 +131,11 @@ def load_scenario(path: Path) -> dict:
     # 그 밖은 draft 이고 표시가 없다
     ats = re.findall(r"\bat:\s*([^,}\s]+)", raw.get("verified", ""))
     stable = meta.get("status") == "stable" and bool(ats)
+    # ODD 관계 태그는 테스트 케이스가 물려받는다 (p3-out-of-odd-case-tagging) — 시나리오에 하나인지는 shape tag-shapes.ttl 이 본다
+    odd_tags = [t for t in dict.fromkeys(meta.get(kb_lib.TAGS_KEY) or []) if t in kb_lib.ODD_RELATION_TAGS]
     return {"path": path, "slug": slug, "iri": meta["id"], "at": at.group(1), "sources": raw.get("sources", ""),
             "assumes": raw.get("assumes", ""), "spec": spec, "status": "stable" if stable else "draft",
-            "verified_at": max(ats, key=datetime.fromisoformat) if stable else None}
+            "verified_at": max(ats, key=datetime.fromisoformat) if stable else None, "odd_tags": odd_tags}
 
 
 def discover(root: Path) -> list[Path]:
@@ -448,7 +452,10 @@ def render(sc: dict, a: dict, case: dict, name: str) -> str:
     if case.get("verifies"):
         fm.append(f"verifies: [{', '.join(case['verifies'])}]")
     derives = [sc["iri"]] + [x for x in dict.fromkeys(case.get("derivesFrom") or []) if x != sc["iri"]]  # 시나리오가 첫째다 — drift 가 첫 출처로 시나리오를 찾는다
-    fm += [f"derivesFrom: [{', '.join(derives)}]", "---"]
+    fm.append(f"derivesFrom: [{', '.join(derives)}]")
+    if sc["odd_tags"]:  # 시나리오의 ODD 관계 태그를 물려받는다 (load_scenario) — 링크 키가 아니라 분류 태그다
+        fm.append(f"{kb_lib.TAGS_KEY}: [{', '.join(sc['odd_tags'])}]")
+    fm.append("---")
     body = [f"**테스트 케이스** — {fill(case['summary'], vals).strip()}", "", f"**자극** — {fill(case['stimulus'], vals).strip()}", ""]
     files = fill_any(case.get("files") or {}, vals)
     if files:

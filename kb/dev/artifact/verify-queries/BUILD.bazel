@@ -170,6 +170,20 @@ kb_chunk(
 )
 
 kb_chunk(
+    name = "term-without-module",
+    src = "term-without-module.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/bc409770-1c74-4552-a3d7-4e2fb9b225ee",
+    plane = "artifact",
+    level = "executable",
+    status = "stable",
+    refines = [
+        "//kb/dev/decision:p2-ontology-pitfall-catalogue",
+        "//kb/dev/decision:p6-gate-catalogue",
+        "//kb/dev/decision:p8-pass-criteria",
+    ],
+)
+
+kb_chunk(
     name = "verifies-without-criteria",
     src = "verifies-without-criteria.md",
     iri = "https://agentic-knowledge-base.dev/id/chunk/8cdc4517-979e-4aa1-809f-b7b5adb1d219",
@@ -198,6 +212,7 @@ kb_bundle(
         ":round-stop-rule-violated",
         ":sources-empty",
         ":supersedes-cycle",
+        ":term-without-module",
         ":verifies-without-criteria",
     ],
 )

@@ -72,6 +72,7 @@ GATE_GRAPHS = [
     ":kg",
     ":projections_kg",
     ":references_kg",
+    "//kb/ontology:module_terms",  # 용어별 모듈 정보 — 빠지면 verify 질의 term-without-module 이 용어마다 실패를 낸다 (Q231-a)
     "//space:design_space",
 ]
 
@@ -126,6 +127,7 @@ kb_cq_report(
         ":projections_kg",  # 뷰·skill 의 투영 — 층이 없으므로 CQ-38 의 집계는 바뀌지 않는다
         ":references_kg",
         "//kb/odd:odd",
+        "//kb/ontology:module_terms",  # 용어별 모듈 정보 — CQ-30 homonym 의 같은 모듈 판별 (Q231-a)
         "//kb/ontology:modules",
     ],
     queries = "//tools:cq_queries",
@@ -159,6 +161,7 @@ kb_weave(
         ":kg",
         ":references_kg",
         "//kb/odd:odd",
+        "//kb/ontology:module_terms",  # kb_lib.UNION_GRAPH_PATHS 와 같은 union (Q231-a)
         "//kb/ontology:modules",
     ],
     kind = "audit",

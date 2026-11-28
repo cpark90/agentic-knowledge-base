@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-24T01:42:54+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/b173e680-0135-4d83-9e0f-d8fb77d77407]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/9cabcc42-9eb0-4b09-a429-caff7dfca72f]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/61df20c2-e2b4-5edb-bf5f-912d06cd247c]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 기준 `document-table-matches-generated`의 이름별 값 일치 대조를 `doccheck --report`의 위치 인자로 잰다.
 

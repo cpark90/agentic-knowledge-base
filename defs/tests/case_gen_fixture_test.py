@@ -9,12 +9,14 @@
               `restored` 가 없으며, 그 출력을 --cases 로 준 --check 가 PASS [case-drift] 다
   former      `case` 템플릿에 선택 키 `former_title_ko` 를 더해 생성한다 — 생성 테스트 케이스 전부의 frontmatter `former_title_ko` 가
               `${변수}` 를 채운 템플릿의 옛 이름이고, 그 출력을 --cases 로 준 --check 가 PASS [case-drift] 다
+  tags        시나리오 frontmatter 에 `tags: [ODD 관계 값, 다른 범주의 값]` 을 더해 생성한다 — 생성 테스트 케이스 전부의 `tags` 가
+              ODD 관계 값 하나뿐이고(p3-out-of-odd-case-tagging), 그 출력을 --cases 로 준 --check 가 PASS [case-drift] 다
   unsampled   `cover` 에 근거 규칙(`rule`) 없는 항목을 더한다 — FAIL [case-gen] 표본 근거 없는 테스트 케이스
   handvalues  입력 펜스에 값을 손으로 적은 `cases` 목록을 더한다 — FAIL [case-gen] 표본 근거 없는 테스트 케이스
   drift       커밋된 생성 테스트 케이스 하나의 기대 문장을 바꾼다 — FAIL [case-drift]
   handwritten 생성기 밖의 테스트 케이스(generated.by 가 역할) 하나를 더하고 --all-generated 로 본다 — FAIL [case-drift] 수기 테스트 케이스
 음성 시험은 고정물을 TEST_TMPDIR 에 복사해 한 곳만 바꾼다 — 고정물 자체는 언제나 양성이다.
-사용: case_gen_fixture_test.py --case ok|derives|former|unsampled|handvalues|drift|handwritten
+사용: case_gen_fixture_test.py --case ok|derives|former|tags|unsampled|handvalues|drift|handwritten
 """
 from __future__ import annotations
 
@@ -40,11 +42,15 @@ SCENARIO_IRI = "https://agentic-knowledge-base.dev/id/chunk/00000000-0000-4000-8
 DERIVES = "https://agentic-knowledge-base.dev/id/chunk/00000000-0000-4000-8000-00000000c004"
 FORMER_LINE = '  former_title_ko: ["크기 ${tokens}의 옛 고정물 청크 검사"]\n'
 TITLE_LINE = '  title_ko: "크기 ${tokens}·종류 ${kind}·표시 ${flag}의 고정물 청크 검사"\n'
+STATUS_LINE = "status: draft\n"
+ODD_TAG = "https://agentic-knowledge-base.dev/agt/oddOutside"
+OTHER_TAG = "https://agentic-knowledge-base.dev/agt/fxPurposeValue"  # ODD 관계 범주가 아닌 값 — 물려주지 않는다
 VERIFIES_LINE = "  verifies: [https://agentic-knowledge-base.dev/id/chunk/00000000-0000-4000-8000-00000000c003]\n"
 EXPECT = {
     "ok": (0, ["PASS [case-drift]", "생성 테스트 케이스 13개", "생성기 밖의 테스트 케이스 0"]),
     "derives": (0, ["PASS [case-drift]", "생성 테스트 케이스 13개"]),
     "former": (0, ["PASS [case-drift]", "생성 테스트 케이스 13개"]),
+    "tags": (0, ["PASS [case-drift]", "생성 테스트 케이스 13개"]),
     "unsampled": (1, ["FAIL [case-gen]", "근거 규칙이 없다", UNSAMPLED]),
     "handvalues": (1, ["FAIL [case-gen]", "`cases`", UNSAMPLED]),
     "drift": (1, ["FAIL [case-drift]", "fx-cap-boundary-5.md", "생성 결과와 어긋난다"]),
@@ -64,6 +70,11 @@ def mutate(root: Path, case: str) -> None:
         text = p.read_text(encoding="utf-8")
         assert TITLE_LINE in text, "고정물 시나리오의 title_ko 줄이 바뀌었다"
         p.write_text(text.replace(TITLE_LINE, TITLE_LINE + FORMER_LINE), encoding="utf-8")
+    elif case == "tags":
+        p = root / SCENARIO
+        text = p.read_text(encoding="utf-8")
+        assert STATUS_LINE in text, "고정물 시나리오의 status 줄이 바뀌었다"
+        p.write_text(text.replace(STATUS_LINE, STATUS_LINE + f"tags: [{ODD_TAG}, {OTHER_TAG}]\n", 1), encoding="utf-8")
     elif case == "unsampled":
         p = root / SCENARIO
         p.write_text(p.read_text(encoding="utf-8").replace("seed: 11\n", "  - {vars: [kind]}\nseed: 11\n"), encoding="utf-8")
@@ -102,7 +113,7 @@ def main() -> int:
     mutate(root, a.case)
     check = ["--check", "--root", str(root), "--residency", RESIDENCY, "--scenario", SCENARIO]
     errs = []
-    if a.case in ("derives", "former"):
+    if a.case in ("derives", "former", "tags"):
         d = tmp / a.case
         c, o = run(["--root", str(root), "--residency", RESIDENCY, "--scenario", SCENARIO, "--out", str(d)])
         if c != 0:
@@ -113,6 +124,10 @@ def main() -> int:
             errs.append("생성 테스트 케이스가 없다")
         for f in made:
             meta, _ = parse_chunk(str(f))
+            if a.case == "tags":
+                if meta.get(case_gen.kb_lib.TAGS_KEY) != [ODD_TAG]:
+                    errs.append(f"{f.name}: tags 가 {meta.get(case_gen.kb_lib.TAGS_KEY)} 다 — 시나리오의 ODD 관계 값 [{ODD_TAG}] 만이 아니다")
+                continue
             if a.case == "former":
                 tokens = meta["title_ko"].split("크기 ", 1)[1].split("·", 1)[0]
                 want = [f"크기 {tokens}의 옛 고정물 청크 검사"]

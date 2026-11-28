@@ -11,6 +11,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f0fdfa51-3dd6-4e7f-adee-88b3ad41b93a]
 restored: [https://agentic-knowledge-base.dev/id/chunk/f0fdfa51-3dd6-4e7f-adee-88b3ad41b93a]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/ef62777d-3412-55e0-8cdb-e6b05f3b630b
 composite: {id: https://agentic-knowledge-base.dev/id/composite/ef62777d-3412-55e0-8cdb-e6b05f3b630b, title_ko: 색인 구멍과 중복을 가진 순서 있는 복합체의 검증, title: Validating ordered composites carrying an index gap and a duplicate index, ordered: [https://agentic-knowledge-base.dev/id/chunk/ca72384d-b350-55b7-a940-56236c261fdd, https://agentic-knowledge-base.dev/id/chunk/b4f9eed2-8ae3-5e5d-a4c1-c281292c2246, https://agentic-knowledge-base.dev/id/chunk/0c458191-3f66-59fb-9e40-7ee8d6f79041]}
 ---

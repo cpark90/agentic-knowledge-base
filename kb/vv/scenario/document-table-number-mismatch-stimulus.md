@@ -12,6 +12,7 @@ verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}]
 overlapsWith: [https://agentic-knowledge-base.dev/id/chunk/15d8c8e5-5bd9-44ba-ae32-7580a70fc20c, https://agentic-knowledge-base.dev/id/chunk/c4972f95-7e4e-43f6-b1fa-45426d0ca688]
 restored: [https://agentic-knowledge-base.dev/id/chunk/15d8c8e5-5bd9-44ba-ae32-7580a70fc20c, https://agentic-knowledge-base.dev/id/chunk/c4972f95-7e4e-43f6-b1fa-45426d0ca688]
 refines: [https://agentic-knowledge-base.dev/id/chunk/31b9d3b9-577d-486a-8792-1146783508ae]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/b828c5d9-fb96-5bda-ae36-9ffa25d272c2
 composite: {id: https://agentic-knowledge-base.dev/id/composite/b828c5d9-fb96-5bda-ae36-9ffa25d272c2, title_ko: 생성물과 다른 수치 하나를 적은 문서의 대조, title: Comparing a document that carries one number differing from the generated view, ordered: [https://agentic-knowledge-base.dev/id/chunk/61df20c2-e2b4-5edb-bf5f-912d06cd247c, https://agentic-knowledge-base.dev/id/chunk/1db975d8-8401-5176-88de-210d99fe67b9, https://agentic-knowledge-base.dev/id/chunk/44e8f650-ce19-505a-86b0-505b34dfaa01]}
 ---

@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-25T13:46:23+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/2f69c738-6a24-4c0b-9a14-29a44b25d6ee]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/fd6617a6-5387-4059-9014-faf6ad5effcf]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/d9289be5-8c2a-5ec6-99ca-9701586f131f]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 결론과 산출물 두 파일의 스냅숏 쌍을 자극으로 쓴다. head 스냅숏은 `defs/tests/revalidate/base/` 다.
 

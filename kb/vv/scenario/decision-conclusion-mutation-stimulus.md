@@ -12,6 +12,7 @@ generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}
 verified: [{by: vnv/claude-opus-5-5, at: 2026-10-24T01:42:54+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/9e1150bc-5668-4f5d-aa95-684f45b7bf4a]
 restored: [https://agentic-knowledge-base.dev/id/chunk/9e1150bc-5668-4f5d-aa95-684f45b7bf4a]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 part_of: https://agentic-knowledge-base.dev/id/composite/92837b35-799b-52bf-993e-07d95d83e4ae
 composite: {id: https://agentic-knowledge-base.dev/id/composite/92837b35-799b-52bf-993e-07d95d83e4ae, title_ko: 결론 본문 한 문장만 바꾼 결정 스냅숏 쌍의 재검증, title: Revalidating a decision snapshot pair that differs in one sentence of the conclusion body, former_title_ko: ["결론 본문 한 문장만 바꾼 결정 스냅숏 쌍의 재판정"], ordered: [https://agentic-knowledge-base.dev/id/chunk/d9289be5-8c2a-5ec6-99ca-9701586f131f, https://agentic-knowledge-base.dev/id/chunk/32aefdda-b16d-5e90-b241-e94886de56d2, https://agentic-knowledge-base.dev/id/chunk/9b7251c8-6991-5c90-916f-b6faec9cdb72]}
 ---

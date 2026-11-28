@@ -13,6 +13,7 @@ verified: [{by: process:case_gen, at: 2026-10-25T00:43:01+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/081e9e28-c736-49bc-84ea-6d41f0a1c44a]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/18537e8d-b957-4704-add4-639d90f323e5, https://agentic-knowledge-base.dev/id/chunk/acd3f19b-bb9e-448f-acf3-ac227733c8ab]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/fb74eba0-91b3-5fba-816c-011a4f37ca11]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 카탈로그 완전성 하나만을 어기는 하네스(빠진 요소 `scope`)와 커밋된 카탈로그 전체를 자극으로 쓴다.
 

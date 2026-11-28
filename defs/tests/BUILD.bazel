@@ -594,6 +594,124 @@ build_test(
     ],
 )
 
+# 용어별 모듈 정보(//kb/ontology:module_terms, 유저 결정 Q231-a)의 시험 셋.
+# (1) CQ-30 homonym 은 같은 모듈 안의 겹침만 낸다. 고정물은 이 genrule 이 낸다(새 소스 파일 없음) — 같은 영어 라벨의 agt: 용어 셋 중
+#     둘은 모듈 <urn:fx:module-one>, 하나는 <urn:fx:module-two> 에 속한다. 같은 모듈의 쌍 한 행만 나오고 모듈을 가로지르는 쌍은 나오지 않는다
+genrule(
+    name = "cq30_module_fx",
+    outs = ["fx_cq30_module/fx-kg.ttl"],
+    cmd = "printf '%s\\n' '@prefix agt: <https://agentic-knowledge-base.dev/agt/> .' " +
+          "'@prefix owl: <http://www.w3.org/2002/07/owl#> .' '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .' " +
+          "'@prefix skos: <http://www.w3.org/2004/02/skos/core#> .' " +
+          "'agt:FxSameA a owl:Class ; rdfs:label \"fixture duplicate\"@en ; skos:definition \"고정물이다.\"@ko ; rdfs:isDefinedBy <urn:fx:module-one> .' " +
+          "'agt:FxSameB a owl:Class ; rdfs:label \"fixture duplicate\"@en ; skos:definition \"고정물이다.\"@ko ; rdfs:isDefinedBy <urn:fx:module-one> .' " +
+          "'agt:FxCross a owl:Class ; rdfs:label \"fixture duplicate\"@en ; skos:definition \"고정물이다.\"@ko ; rdfs:isDefinedBy <urn:fx:module-two> .' " +
+          "> $@",
+    tags = ["manual"],
+)
+
+genrule(
+    name = "cq30_homonym_same_module_only",
+    srcs = [
+        ":cq30_module_fx",
+        "//tools:cq_queries",
+    ],
+    outs = ["cq30_homonym_same_module_only.out"],
+    cmd = "$(execpath //tools:query) CQ-30 --limit 0 --queries $(execpaths //tools:cq_queries) --ttl $(execpath :cq30_module_fx) > $@ && " +
+          "grep -qF '| homonym | agt:FxSameA | agt:FxSameB | fixture duplicate |' $@ && ! grep -qF 'agt:FxCross' $@ && grep -qxF '행 1' $@",
+    tags = ["manual"],
+    tools = ["//tools:query"],
+)
+
+# (2) 음성 — 모듈 정보 그래프가 게이트 입력에서 빠지면 verify 질의 term-without-module 이 타입이 선언된 agt: 용어마다 실패를 낸다.
+#     CQ-30 이 같은 모듈 판별을 잃고 조용히 0행을 내는 꼴을 게이트가 막는지 본다
+genrule(
+    name = "term_without_module_rejected",
+    srcs = [
+        "//kb/ontology:modules",
+        "//tools:verify_queries",
+    ],
+    outs = ["term_without_module_rejected.out"],
+    cmd = "! $(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
+          "--verify-queries $(execpaths //tools:verify_queries) > $@ && " +
+          "grep -qF 'term-without-module.rq: https://agentic-knowledge-base.dev/agt/AlgorithmFactor ' $@ && " +
+          "grep -qF 'term-without-module.rq: … 외 ' $@",
+    tags = ["manual"],
+    tools = ["//tools:validate"],
+)
+
+# (3) 양성 — 생성 그래프를 데이터로 주면 같은 질의가 통과하고, 그 술어 rdfs:isDefinedBy 가 통제 어휘 게이트(vocab, 표준 어휘 원문 대조 포함)를 통과한다
+genrule(
+    name = "term_without_module_accepted",
+    srcs = [
+        "//kb/ontology:module_terms",
+        "//kb/ontology:modules",
+        "//tools:verify_queries",
+        "@prov_o//file",
+        "@skos//file",
+    ],
+    outs = ["term_without_module_accepted.out"],
+    cmd = "$(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
+          "--data $(execpath //kb/ontology:module_terms) --standard-vocab $(execpaths @prov_o//file) $(execpaths @skos//file) " +
+          "--verify-queries $(execpaths //tools:verify_queries) > $@ && " +
+          "grep -qF 'PASS [validate]' $@ && ! grep -qF 'FAIL [' $@",
+    tags = ["manual"],
+    tools = ["//tools:validate"],
+)
+
+build_test(
+    name = "module_terms_test",
+    targets = [
+        ":cq30_homonym_same_module_only",
+        ":term_without_module_accepted",
+        ":term_without_module_rejected",
+    ],
+)
+
+# 시나리오의 ODD 관계 태그(shape tag-shapes.ttl 의 ScenarioOddRelationShape, 결정 p3-out-of-odd-case-tagging) — 게이트 `shacl`.
+# 고정물은 이 genrule 이 낸다(새 소스 파일 없음). 시나리오 자리(kb/vv/scenario/*-stimulus.md)의 단위 지식 넷과 대상 밖 둘이다 —
+# 태그 하나(fx-ok) · 태그 없음(fx-none) · ODD 관계 태그 둘(fx-two) · 범주에 등록되지 않은 값(fx-unregistered), 그리고 태그 없는
+# deprecated 시나리오(fx-deprecated)와 시나리오 자리 밖의 태그 없는 결정(fx-elsewhere)이다. 음성 셋만 위반으로 잡히고(미등록 값은
+# TagValueShape 의 중첩 결과까지 셋에 걸려 집계가 5건이다), 양성과 대상 밖 둘은 focus node 로 나타나지 않는지 본다
+genrule(
+    name = "scenario_odd_relation_fx",
+    outs = ["fx_scenario_odd_relation/fx-kg.ttl"],
+    cmd = "printf '%s\\n' '@prefix agt: <https://agentic-knowledge-base.dev/agt/> .' " +
+          "'<urn:fx:ok> agt:assertionLocation \"kb/vv/scenario/fx-ok-stimulus.md\" ; agt:status \"stable\" ; agt:taggedWith agt:oddInside .' " +
+          "'<urn:fx:none> agt:assertionLocation \"kb/vv/scenario/fx-none-stimulus.md\" ; agt:status \"stable\" .' " +
+          "'<urn:fx:two> agt:assertionLocation \"kb/vv/scenario/fx-two-stimulus.md\" ; agt:status \"draft\" ; agt:taggedWith agt:oddInside , agt:oddOutside .' " +
+          "'<urn:fx:unregistered> agt:assertionLocation \"kb/vv/scenario/fx-unregistered-stimulus.md\" ; agt:status \"stable\" ; agt:taggedWith agt:fxNowhere .' " +
+          "'<urn:fx:deprecated> agt:assertionLocation \"kb/vv/scenario/fx-deprecated-stimulus.md\" ; agt:status \"deprecated\" .' " +
+          "'<urn:fx:elsewhere> agt:assertionLocation \"kb/dev/decision/fx-elsewhere/conclusion.md\" ; agt:status \"stable\" .' " +
+          "> $@",
+    tags = ["manual"],
+)
+
+genrule(
+    name = "scenario_odd_relation_rejected",
+    srcs = [
+        ":scenario_odd_relation_fx",
+        "//kb/ontology:modules",
+        "//kb/ontology/shapes:tag-shapes.ttl",
+    ],
+    outs = ["scenario_odd_relation_rejected.out"],
+    cmd = "! $(execpath //tools:validate) --ontology $(execpaths //kb/ontology:modules) " +
+          "--data $(execpath :scenario_odd_relation_fx) --shapes $(execpath //kb/ontology/shapes:tag-shapes.ttl) > $@ && " +
+          "grep -qF 'shape 부적합 5건' $@ && " +
+          "grep -qF 'Focus Node: <urn:fx:none>' $@ && grep -qF 'Focus Node: <urn:fx:two>' $@ && grep -qF 'Focus Node: <urn:fx:unregistered>' $@ && " +
+          "grep -qF 'Message: 시나리오(kb/vv/scenario/*-stimulus.md)에 ODD 관계 태그가 없다' $@ && " +
+          "grep -qF 'Message: 시나리오(kb/vv/scenario/*-stimulus.md)에 ODD 관계 태그가 둘 이상이다' $@ && " +
+          "grep -qF 'Message: 태그 값은 agt:inTagCategory 로 범주' $@ && " +
+          "! grep -qF 'Focus Node: <urn:fx:ok>' $@ && ! grep -qF 'Focus Node: <urn:fx:deprecated>' $@ && ! grep -qF 'Focus Node: <urn:fx:elsewhere>' $@",
+    tags = ["manual"],
+    tools = ["//tools:validate"],
+)
+
+build_test(
+    name = "scenario_odd_relation_test",
+    targets = [":scenario_odd_relation_rejected"],
+)
+
 # 게이트 `rung-before-descent`(validate check_rung_before_descent) — 같은 정제 수준의 V&V 대응물 없이 다음 정제 수준으로 내려간 정제를
 # 거부한다 (요구 r-023-rung-before-descent, 유저 결정 Q51-a 의 R1 정제 계층 사슬). 음성은 정제 수준마다 대응물 하나가 빠진 정제 셋 —
 # 목표 없는 요구 · 기준 없는 목표 · 검증기 없는 기계 판정 기준이다. 양성은 사슬이 다 선 꼴과 사람 확인 기준만 가진 요구의
@@ -870,7 +988,7 @@ build_test(
 
 # 테스트 케이스 생성기의 고정물 (p8-case-generation, 유저 답 Q27-a) — 가짜 V&V 트리 하나(case_gen/): logical 시나리오 자극 단위 지식 하나(변수 셋 ·
 # 다섯 규칙 · seed) · 관측 재현의 근거 실행 기록 · ODD 문서 · 커밋된 생성 테스트 케이스. 양성은 트리의 테스트 케이스가 재생성과 바이트로 같고
-# 생성이 결정론적인지와 템플릿의 선택 키 `derivesFrom`·`former_title_ko` 가 생성 테스트 케이스로 옮겨지는지, 음성은 복사본 한 곳을 바꿔 표본 근거 없는 테스트 케이스(규칙 없는 cover 항목 · 손으로 적은 값)와 드리프트·수기 테스트 케이스가
+# 생성이 결정론적인지와 템플릿의 선택 키 `derivesFrom`·`former_title_ko` 가 생성 테스트 케이스로 옮겨지는지, 시나리오의 `tags` 중 ODD 관계 값만 물려지는지(p3-out-of-odd-case-tagging), 음성은 복사본 한 곳을 바꿔 표본 근거 없는 테스트 케이스(규칙 없는 cover 항목 · 손으로 적은 값)와 드리프트·수기 테스트 케이스가
 # 거부되는지 본다
 filegroup(
     name = "case_gen_fixture",
@@ -886,6 +1004,7 @@ filegroup(
     "ok",
     "derives",
     "former",
+    "tags",
     "unsampled",
     "handvalues",
     "drift",

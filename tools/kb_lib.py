@@ -806,8 +806,10 @@ def check_lists(text: str) -> list[tuple[int, str]]:
 # `BUILD_WORKSPACE_DIRECTORY` 다. **이 모듈의 코어**(온톨로지 모듈 · 판정 프로파일 · shape)는 `core_root()` 기준이다 — runfiles
 # 에서는 이 모듈의 저장소 디렉토리이고 소스에서 직접 돌리면 이 저장소다. 이 저장소가 루트면 두 뿌리가 같은 파일을 가리키므로
 # 실경로로 중복을 뺀다.
+# `kb/ontology/module-terms-kg.ttl` 은 용어별 모듈 정보(rdfs:isDefinedBy, //kb/ontology:module_terms)다 — 코어 생성물이라 의존 저장소에서는
+# `resolve_path` 의 마지막 자리(코어 뿌리)에서 찾는다 (Q231-a)
 UNION_GRAPH_PATHS = ("kg/chunks-kg.ttl", "kg/references-kg.ttl", "kg/base-kg.ttl", "kg/catalog-kg.ttl", "kg/composite-kg.ttl",
-                     "kg/gates-kg.ttl", "kb/odd/project-odd.ttl")
+                     "kg/gates-kg.ttl", "kb/odd/project-odd.ttl", "kb/ontology/module-terms-kg.ttl")
 UNION_GRAPH_GLOBS = ("kb/ontology/**/*-ontology.ttl",)
 # IRI 축약 — 표 출력용. rdflib 의 qname 은 로컬부에 `/` 가 있는 단위 지식 IRI(id:chunk/<uuid>)를 만들지 못한다
 COMPACT_PREFIXES = ((str(AGT), "agt:"), (str(ID), "id:"), ("http://www.w3.org/ns/prov#", "prov:"),
@@ -918,7 +920,7 @@ def load_union(ttls: list[str], root: Path) -> Graph:
         for p in UNION_GRAPH_PATHS:
             f = resolve_path(p, root)
             if f is None:
-                raise ValueError(f"{p}: 그래프 파일이 없다 — bazel build //kg:chunks_kg //kg:references_kg //kg:gates_kg //kb/odd:odd")
+                raise ValueError(f"{p}: 그래프 파일이 없다 — bazel build //kg:chunks_kg //kg:references_kg //kg:gates_kg //kb/odd:odd //kb/ontology:module_terms")
             files.append(f)
         for pat in UNION_GRAPH_GLOBS:
             found = resolve_core_glob(pat, root)
@@ -1397,6 +1399,14 @@ def rung_violations(g: Graph, plane: dict, level: dict, live: set) -> list[tuple
 # 대상이 agt:DefectFactor 의 하위 개체인지는 shape exposes-factor-shapes.ttl 이 판정한다(없는 개체도 거기서 FAIL).
 EXPOSES_KEY = "exposes"
 EXPOSES_PREDICATE = "agt:exposesFactor"
+# 분류 태그 (`tags`) — 결정 p0-classification-by-tags · p3-out-of-odd-case-tagging. 항목에 붙는 태그 값을 frontmatter
+# `tags: [<agt: 태그 값 IRI>…]` 로 적고 chunk2kg 가 agt:taggedWith 를 방출한다. **링크 키가 아니다** — 대상이 온톨로지 개체라
+# exposes 와 같은 자리다. 값이 범주에 등록된 개념인지와 시나리오마다 ODD 관계 값이 하나인지는 shape tag-shapes.ttl 이 판정한다.
+TAGS_KEY = "tags"
+TAGS_PREDICATE = "agt:taggedWith"
+# ODD 관계 범주의 값 셋 — 원본은 odd-relation-tag-ontology.ttl 의 개체 셋이고 여기는 그래프 없이 frontmatter 만 읽는 case_gen 이 쓰는
+# 사본이다. 테스트 케이스는 시나리오의 태그 중 이 값만 물려받는다 (p3-out-of-odd-case-tagging). 값을 늘리면 온톨로지와 함께 바꾼다
+ODD_RELATION_TAGS = tuple(str(AGT[n]) for n in ("oddInside", "oddBoundary", "oddOutside"))
 
 # ── 추출 대상 목록 리터럴의 이름 — 단일 정의 위치는 `defs/kb.bzl` 의 그 리터럴이다 (M1, RESIDENCY·load_residency 와 같은 해법) ────
 # 여기 손으로 목록을 적지 않는다. `load_extracted_sources` 가 이름으로 지정된 리터럴을 읽어 돌려주고 호출자가 필요한 모양으로
@@ -1441,7 +1451,7 @@ def load_extracted_sources(path: str | Path, name: str = EXTRACTED_SOURCES_NAME)
 # chunk2kg 가 emit_chunk 에서 직접 읽는 선택 키. 필수 키는 chunk2kg.REQUIRED, 링크 키는 chunk2kg.LINK_KEYS 가 단일 정의 위치이고
 # 이 셋의 합집합이 "소비되는 키"다. chunk2kg 가 새 키를 읽으면 여기에 등재한다 — 등재 없이 쓰인 키는 이 게이트가 잡는다.
 CHUNK_OPTIONAL_KEYS = ("verified", "sources", "assumes", "pattern", "coUpdatesWith", "part_of", "composite",
-                       "restored", "specializationOf", "targets", EXPOSES_KEY, LAYER_KEY, FORMER_TITLE_KEY,
+                       "restored", "specializationOf", "targets", EXPOSES_KEY, TAGS_KEY, LAYER_KEY, FORMER_TITLE_KEY,
                        *NORM_SECTION_KEYS, *NORM_HEAD_KEYS)  # 절 키 — heading·depth·continues 는 방출, items 는 projectsConvention, numbered·form·columns·link_column·머리 키는 생성기 gen_norms 가 읽는다
 
 # ── 설계 공간 (`-space`) — 열린 설계 변수와 그 후보 (결정 p9-candidate-storage · p9-design-space-file) ───────────

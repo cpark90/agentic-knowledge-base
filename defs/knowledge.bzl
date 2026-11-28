@@ -285,6 +285,43 @@ kb_owl_catalog = rule(
     },
 )
 
+def _kb_module_terms_impl(ctx):
+    out = ctx.actions.declare_file(ctx.attr.out)
+    inputs = []
+    args = ctx.actions.args()
+    args.add("--terms", out)
+    for m in ctx.attr.modules:
+        info = m[OntologyModuleInfo]
+        files = sorted(info.srcs.to_list(), key = lambda f: f.path)
+        inputs += files
+        args.add("--terms-module")
+        args.add(info.iri)
+        args.add_all(files)
+    ctx.actions.run(
+        executable = ctx.executable._canonicalize,
+        arguments = [args],
+        inputs = inputs,
+        outputs = [out],
+        mnemonic = "KbModuleTerms",
+        progress_message = "용어별 모듈 정보 %s" % ctx.label,
+    )
+    return [DefaultInfo(files = depset([out]), runfiles = ctx.runfiles(files = [out]))]
+
+kb_module_terms = rule(
+    implementation = _kb_module_terms_impl,
+    doc = """용어별 모듈 정보 그래프 — 모듈 파일에서 타입이 선언된 agt: 용어마다 `<용어> rdfs:isDefinedBy <모듈 IRI>` (Q231-a).
+
+    모듈 = 디렉토리라는 구조는 BUILD 의 `iri` 에만 있고 그래프에는 없어서, "같은 모듈" 을 묻는 질의(CQ-30 homonym)가 판별할
+    자리를 갖지 못했다. IRI 와 원본 파일은 OntologyModuleInfo 에서 읽으므로 두 번 적지 않는다. 생성은 `tools/canonicalize.py --terms`
+    이고 출력은 정규형이다. 한 용어가 두 모듈에서 타입을 선언받으면 빌드가 실패한다. 저장 파일은 없다(pe-generated-outputs-stay-in-bazel-out).
+    모듈 정보가 빠진 agt: 용어는 verify 질의 `term-without-module` 이 게이트에서 잡는다.""",
+    attrs = {
+        "modules": attr.label_list(providers = [OntologyModuleInfo], mandatory = True, doc = "용어를 모을 모듈 — 최상위 모듈의 imports 와 같은 집합"),
+        "out": attr.string(mandatory = True, doc = "출력 파일 이름 — union 그래프 경로(kb_lib.UNION_GRAPH_PATHS)와 같아야 한다"),
+        "_canonicalize": attr.label(default = Label("//tools:canonicalize"), executable = True, cfg = "exec"),
+    },
+)
+
 def kb_taxonomy(name, ontology, out = "taxonomy.yml"):
     """related/condition 온톨로지에서 OpenODD 택소노미(속성 범주)를 생성한다 (부록 E.4)."""
     native.genrule(

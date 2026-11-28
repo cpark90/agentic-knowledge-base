@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-24T01:42:54+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/b2b7a878-a500-4352-976a-e7cdd6ca1d8b]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/0ea16a47-6e97-451e-bc6a-93c9154824d6]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/b17f109e-e309-5a1d-9b80-e909e85b1294]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — `refines` 비반사 공리를 자기 참조 트리플 하나로 어기는 임시 그래프를 자극으로 쓴다.
 

@@ -12,6 +12,7 @@ verified: [{by: process:case_gen, at: 2026-10-25T00:47:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f2618270-3e11-40c7-b5d0-36c828923ff0]
 verifies: [https://agentic-knowledge-base.dev/id/chunk/c7e1eccd-8eb4-4af6-8844-6b95cfcff5fb]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/f693dd9b-a550-5b20-b56c-a59628b0552d]
+tags: [https://agentic-knowledge-base.dev/agt/oddInside]
 ---
 **테스트 케이스** — 온톨로지 밖 술어 하나만을 어기는 데이터 그래프와 커밋된 그래프 전체를 자극으로 쓴다.
 

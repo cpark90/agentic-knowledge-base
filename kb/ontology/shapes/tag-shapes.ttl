@@ -28,3 +28,39 @@ agt:TagCategoryShape a sh:NodeShape ;
         sh:maxCount 0 ;
         sh:message "범주 자체는 태그 값이 아니다 — 범주는 agt:TagCategory 개체이고 값만 agt:inTagCategory 를 갖는다 (0.5절)" ;
     ] .
+
+# 시나리오마다 ODD 관계 태그가 정확히 하나다 (결정 p3-out-of-odd-case-tagging — 커버리지 분모에서 뺄 항목을 가르려면 모든 시나리오가 관계를 밝힌다).
+# 시나리오 클래스가 없으므로 대상은 SPARQL 대상(SHACL-AF, validate 가 advanced 로 돈다)이 고른 시나리오 복합체의 선언 파일
+# `kb/vv/scenario/*-stimulus.md` 의 단위 지식이고 deprecated 는 뺀다. 미등록 값은 위의 TagValueShape 가 거부하고 다른 범주의 값은 세지 않는다.
+agt:ScenarioOddRelationShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+              ?this <https://agentic-knowledge-base.dev/agt/assertionLocation> ?loc .
+              FILTER(STRSTARTS(STR(?loc), "kb/vv/scenario/") && STRENDS(STR(?loc), "-stimulus.md"))
+              FILTER NOT EXISTS { ?this <https://agentic-knowledge-base.dev/agt/status> "deprecated" }
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path agt:taggedWith ;
+        sh:nodeKind sh:IRI ;
+        sh:qualifiedValueShape agt:OddRelationValueShape ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "시나리오(kb/vv/scenario/*-stimulus.md)에 ODD 관계 태그가 없다 — frontmatter tags: 에 agt:oddInside·agt:oddBoundary·agt:oddOutside 중 하나를 단다. 관계가 없으면 커버리지 분모를 가를 수 없다 (p3-out-of-odd-case-tagging)" ;
+    ] ;
+    sh:property [
+        sh:path agt:taggedWith ;
+        sh:nodeKind sh:IRI ;
+        sh:qualifiedValueShape agt:OddRelationValueShape ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "시나리오(kb/vv/scenario/*-stimulus.md)에 ODD 관계 태그가 둘 이상이다 — 안·경계·밖 중 정확히 하나만 단다 (p3-out-of-odd-case-tagging)" ;
+    ] .
+
+agt:OddRelationValueShape a sh:NodeShape ;
+    sh:property [
+        sh:path agt:inTagCategory ;
+        sh:hasValue agt:oddRelationCategory ;
+        sh:message "ODD 관계 값은 범주 agt:oddRelationCategory 에 등록된 개념이다 (odd-relation-tag-ontology)" ;
+    ] .
