@@ -7,11 +7,11 @@ title: file tools/validate.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-validate}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-11-28T08:28:04Z}
+generated: {by: process:extract, at: 2026-11-28T13:21:06Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79e62b8071cc, https://agentic-knowledge-base.dev/id/chunk/f7ac5761-e5da-4a34-8beb-f661f8164328, https://agentic-knowledge-base.dev/id/chunk/54aefb11-98b0-4629-9f11-c112ed9948f5, https://agentic-knowledge-base.dev/id/chunk/cdf76c66-5003-405d-8fc1-4fbcafb8c586, https://agentic-knowledge-base.dev/id/chunk/14782c7c-bf50-47a8-ab11-62715aeeb63e]
 ---
-**파일** — `tools/validate.py` 다. 1653줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/validate.py` 다. 1641줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -61,8 +61,8 @@ refines: [https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79
               있으면 데이터가 그 클래스를 못 받고, 생성기에만 있으면 정의 없는 클래스가 그래프에 나타난다
   belief-consistency (--chunk-files) 믿음 정도가 상태 전이와 선호의 동률 깨기에 새지 않았다 (요구 r-032, 설계 공간
               degree-of-belief-space 닫기 기준 3). 코드 단위 지식(kb/dev/artifact/ 의 인용 코드)을 읽는다 — (i) 상태 전이 결정을
-              refines 로 구현한다고 선언하고 상태의 어휘를 쓰는 단위와 그 uses 폐포는 믿음 정도의 어휘를 쓰지 않는다(Q90-a),
-              (ii) 설계 공간에 닫힌 계산 규칙이 없는 동안 선호의 동률 깨기 단위와 그 uses 폐포는 믿음 정도의 어휘를 쓰지 않는다(Q137-a)
+              refines 로 구현한다고 선언하고 상태의 어휘를 쓰는 단위는 믿음 정도의 어휘를 쓰지 않는다(Q90-a),
+              (ii) 설계 공간에 닫힌 계산 규칙이 없는 동안 선호의 동률 깨기 단위는 믿음 정도의 어휘를 쓰지 않는다(Q137-a)
   residency   (--shapes --residency defs/kb.bzl) 수준 허용표가 한 곳에만 적혀 있다 — shape `residency-shapes.ttl` 의
               plane × level 구간이 `defs/kb.bzl` 의 `RESIDENCY` 와 같다. 원본은 Starlark 리터럴이다(분석 시점
               판정이 파일을 읽지 못하므로). 갈리면 shape 를 맞춘다 (M1 단일 정의 위치, 2026-09-26)

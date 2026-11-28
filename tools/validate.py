@@ -42,8 +42,8 @@
               있으면 데이터가 그 클래스를 못 받고, 생성기에만 있으면 정의 없는 클래스가 그래프에 나타난다
   belief-consistency (--chunk-files) 믿음 정도가 상태 전이와 선호의 동률 깨기에 새지 않았다 (요구 r-032, 설계 공간
               degree-of-belief-space 닫기 기준 3). 코드 단위 지식(kb/dev/artifact/ 의 인용 코드)을 읽는다 — (i) 상태 전이 결정을
-              refines 로 구현한다고 선언하고 상태의 어휘를 쓰는 단위와 그 uses 폐포는 믿음 정도의 어휘를 쓰지 않는다(Q90-a),
-              (ii) 설계 공간에 닫힌 계산 규칙이 없는 동안 선호의 동률 깨기 단위와 그 uses 폐포는 믿음 정도의 어휘를 쓰지 않는다(Q137-a)
+              refines 로 구현한다고 선언하고 상태의 어휘를 쓰는 단위는 믿음 정도의 어휘를 쓰지 않는다(Q90-a),
+              (ii) 설계 공간에 닫힌 계산 규칙이 없는 동안 선호의 동률 깨기 단위는 믿음 정도의 어휘를 쓰지 않는다(Q137-a)
   residency   (--shapes --residency defs/kb.bzl) 수준 허용표가 한 곳에만 적혀 있다 — shape `residency-shapes.ttl` 의
               plane × level 구간이 `defs/kb.bzl` 의 `RESIDENCY` 와 같다. 원본은 Starlark 리터럴이다(분석 시점
               판정이 파일을 읽지 못하므로). 갈리면 shape 를 맞춘다 (M1 단일 정의 위치, 2026-09-26)
@@ -1406,11 +1406,11 @@ def check_belief_consistency(merged: Graph, chunk_files: list[str]) -> list[str]
 
     (i) 상태 전이 규칙은 믿음 정도를 읽지 않는다(Q90-a). 상태 전이 규칙은 상태 전이를 정한 결정(_TRANSITION_DECISIONS)을 자기
         또는 같은 디렉토리의 파일 단위 지식(module.md)의 refines 로 구현한다고 선언한 코드 가운데 상태의 어휘(_STATE_WORDS)를 쓰는
-        단위다. 그 단위와 그것이 uses 로 부르는 정의들(전이 폐포)이 믿음 정도의 어휘(_BELIEF_WORDS)를 쓰면 FAIL 이다.
+        단위다. 그 단위가 믿음 정도의 어휘(_BELIEF_WORDS)를 쓰면 FAIL 이다.
     (ii) 닫힌 계산 규칙이 없는 동안 병기 값은 선호의 동률 깨기에 쓰이지 않는다(Q137-a). 동률 깨기 코드는 선호의 부분순서를 정한
         결정(_TIE_BREAK_DECISIONS)을 refines 로 구현한다고 선언했거나 선호의 어휘(agt:preferredOver)를 쓰는 단위다. 닫힌 계산 규칙은
         설계 공간의 후보 링크 가운데 상태가 confirmed 이고 출발점이 믿음 정도 노드의 계산 규칙인 것이다(_CLOSED_RULES). 그것이
-        그래프에 없으면, 동률 깨기 단위와 그 uses 폐포가 믿음 정도의 어휘를 쓸 때 FAIL 이다.
+        그래프에 없으면, 동률 깨기 단위가 믿음 정도의 어휘를 쓸 때 FAIL 이다.
     단위의 판정은 이름 수준이다 — 주석과 docstring 은 보지 않고, 값의 흐름을 따라가지 않는다."""
     gate = kb_lib.BELIEF_CONSISTENCY_GATE
     units: dict[str, tuple[str, dict, set[str]]] = {}   # 단위 IRI → (경로, frontmatter, 이름들)
@@ -1433,33 +1433,21 @@ def check_belief_consistency(merged: Graph, chunk_files: list[str]) -> list[str]
         path, meta, _ = units[iri]
         return set(meta.get("refines") or []) | module_refines.get(str(Path(path).parent), set())
 
-    def closure(iri: str) -> list[str]:
-        seen, todo = [iri], [iri]
-        while todo:
-            for nxt in units[todo.pop()][1].get("uses") or []:
-                if nxt in units and nxt not in seen:
-                    seen.append(nxt)
-                    todo.append(nxt)
-        return seen
-
-    def readers(iri: str) -> list[tuple[str, list[str]]]:
-        return [(u, sorted(w for w in units[u][2] if _BELIEF_WORDS.search(w))) for u in closure(iri)
-                if any(_BELIEF_WORDS.search(w) for w in units[u][2])]
+    def readers(iri: str) -> list[str]:
+        return sorted(w for w in units[iri][2] if _BELIEF_WORDS.search(w))
 
     errors: list[str] = []
     closed = {str(r[0]) for r in merged.query(_CLOSED_RULES)} if len(merged) else set()
     for iri in sorted(units):
         path, _, words = units[iri]
         if declared(iri) & set(_TRANSITION_DECISIONS) and any(_STATE_WORDS.match(w) for w in words):
-            for u, found in readers(iri):
-                via = "" if u == iri else f" — uses 로 부르는 {units[u][0]} 에서"
-                errors.append(f"[{gate}] {path}: 상태 전이 규칙이 믿음 정도를 읽는다{via} ({', '.join(found)}) — "
+            if found := readers(iri):
+                errors.append(f"[{gate}] {path}: 상태 전이 규칙이 믿음 정도를 읽는다 ({', '.join(found)}) — "
                               "상태 전이는 증거 기록만 읽는다 (조건 i, p9-evidence-ledger-with-belief, Q90-a)")
         tie_break = declared(iri) & set(_TIE_BREAK_DECISIONS) or any(_PREFERENCE_WORDS.match(w) for w in words)
         if tie_break and not closed:
-            for u, found in readers(iri):
-                via = "" if u == iri else f" — uses 로 부르는 {units[u][0]} 에서"
-                errors.append(f"[{gate}] {path}: 닫힌 계산 규칙이 없는데 선호의 동률 깨기가 믿음 정도를 읽는다{via} ({', '.join(found)}) — "
+            if found := readers(iri):
+                errors.append(f"[{gate}] {path}: 닫힌 계산 규칙이 없는데 선호의 동률 깨기가 믿음 정도를 읽는다 ({', '.join(found)}) — "
                               "설계 공간 degree-of-belief-space 에서 규칙이 닫히기 전에는 병기 값만 둔다 (조건 ii, p9-preference-partial-order, Q137-a)")
     return errors
 

@@ -7,8 +7,8 @@ source: tools/gen_skills.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-gen-skills
 package: kb/dev/artifact/gen_skills
 layer: process
-at: 2026-10-05T16:40:36Z
-source_hash: 132b6aedd8583095
+at: 2026-10-31T18:06:07Z
+source_hash: 8fe51c08252392d6
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/9cabcc42-9eb0-4b09-a429-caff7dfca72f
 serves: []

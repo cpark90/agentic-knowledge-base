@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import ast
 import difflib
+import os
 import re
 import sys
 from pathlib import Path
@@ -178,7 +179,7 @@ def generate(root: Path) -> dict[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--root", default=".")
+    ap.add_argument("--root", default=os.environ.get("BUILD_WORKSPACE_DIRECTORY", "."))
     ap.add_argument("--check", action="store_true", help="생성하지 않고 트리와 비교. 어긋나면 1")
     a = ap.parse_args()
     root = Path(a.root)
