@@ -3,7 +3,7 @@ load("@rules_python//python:defs.bzl", "py_library")
 load("//defs:kb.bzl", "check_extracted_sources", "check_gates")
 
 # `py_binary` 는 이름공간 환경 변수(KB_ID_BASE ← //defs:id_base)를 더한 도구 바이너리다 (task 0327 손질 9)
-load("//defs:knowledge.bzl", "kb_gate_test", "kb_runner_env_test", py_binary = "kb_tool_binary")
+load("//defs:knowledge.bzl", "kb_endorse_test", "kb_gate_test", "kb_runner_env_test", py_binary = "kb_tool_binary")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -28,6 +28,7 @@ exports_files([
     "metrics.py",
     "vv_run.py",
     "vv_run_env_test.py",
+    "endorse.py",
     "requirements_lock.txt",
 ])
 
@@ -257,6 +258,12 @@ py_binary(
         ":kb_lib",  # 종료 코드 규약의 단일 정의 위치
         requirement("rdflib"),  # kb_lib 이 요구
     ],
+)
+
+# 인수 도구의 동작 시험: bazel test //tools:endorse_test (verified 누적 세 경우, 유저 답 Q206-a)
+kb_endorse_test(
+    name = "endorse_test",
+    src = "endorse_test.py",
 )
 
 # 읽기 집합 인수인계 (10.3절): workset 뷰의 펼친 단위 지식 → 새 단위 지식의 sources. 하네스 기록 전의 첫 형태

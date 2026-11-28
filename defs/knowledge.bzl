@@ -1079,6 +1079,26 @@ def kb_channel_lint_test(name, harness, waivers, decisions, ontology, graphs, se
         **_with_id(kwargs)
     )
 
+def kb_endorse_test(name, src, **kwargs):
+    """인수 도구의 동작 게이트 — 임시 작업공간에서 `verified` 누적의 세 경우와 `by` 정확 비교를 본다 (유저 답 Q206-a).
+
+    `kb_runner_env_test` 처럼 검사 대상이 도구 자신의 동작이다. 도구를 하위 프로세스로 부르므로 도구와 `kb_lib`·`chunk2kg` 가 data 다.
+
+    Args:
+      name: 테스트 이름.
+      src: 시험 소스 (호출 패키지의 `endorse_test.py`).
+      **kwargs: py_test 로 전달.
+    """
+    py_test(
+        name = name,
+        srcs = [src],
+        main = src,
+        data = _with_gates([Label("//tools:endorse.py"), Label("//tools:kb_lib.py"), Label("//tools:chunk2kg.py")]),
+        deps = [requirement("rdflib")],  # kb_lib 이 요구
+        size = kwargs.pop("size", "small"),
+        **_with_id(kwargs)
+    )
+
 def kb_harness_scripts_test(name, src, scripts, **kwargs):
     """하네스 채널 스크립트의 동작 게이트 — 임시 채널(TEST_TMPDIR)에서 send → inbox → read-msg → mark 흐름과 거부 규칙을 본다.
 
