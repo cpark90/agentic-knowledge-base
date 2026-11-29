@@ -9,7 +9,7 @@ sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-case-gen}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-11-28T15:33:54Z}
 layer: process
-refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a]
+refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a, https://agentic-knowledge-base.dev/id/chunk/e0c54da4-5d6f-43cf-b6c9-094548333c74]
 ---
 **파일** — `tools/case_gen.py` 다. 622줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 

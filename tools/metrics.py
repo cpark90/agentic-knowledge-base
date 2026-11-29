@@ -137,15 +137,20 @@ def composite_declarers(bodies) -> dict:
 
 
 # ── 후방 추적 귀속 (CQ20) ────────────────────
-def back_trace(g, live, plane, status, reqs, declarer, open_candidates=frozenset()):
-    """복합체 관계와 요구로 거슬러 오르는 비요구 단위 지식의 수를 돌려준다.
+def back_trace(g, live, plane, status, reqs, declarer, open_candidates=frozenset(), level=None):
+    """복합체 관계와 요구로 거슬러 오르는 비요구 단위 지식의 수, 거슬러 오르지 않는 항목과 멈춘 수준을 돌려준다.
 
     복합체는 경유 노드다 — 부분에서 복합체로, 복합체에서 그 부분들·선언 단위 지식·상위 복합체로 간다(연결 성분과 같은 규칙).
     선언 단위 지식과 복합체는 한 노드다(`declarer`, 유저 결정 Q49-a): 함수 단위 지식은 절 복합체 → 파일 복합체 → 파일 단위 지식의
     `refines` 로 요구에 닿는다.
 
     분모에서 빼는 것은 셋이다 (유저 답 Q116-a). 관측·주석과 규범 절은 지식 종류로 뺀다(`kb_lib.ASCRIPTION_EXCLUDED_PLANES`).
-    열린 공간의 후보 결정은 결정 완결률과 같은 함수 `decision_units` 로 가려 그 복합체의 부분 전부를 뺀다.
+    열린 공간의 open 후보는 지식 종류를 가리지 않고 뺀다 (유저 결정 Q241-a). 후보 결정은 결정 완결률과 같은 함수
+    `decision_units` 로 가려 그 복합체의 부분 전부를 빼고, 다른 지식 종류의 후보(계약 후보 등)는 후보 그 자신을 뺀다
+    (후보가 복합체이면 그 부분들이다).
+
+    거슬러 오르지 않는 항목의 멈춘 수준은 귀속 경로가 닿은 가장 높은 수준이다 (유저 결정 Q243-a). `level` 이 없으면 빈 값이다.
+    반환의 `unascribed` 는 (항목, 멈춘 수준) 목록이고 경로 순이다.
     """
     # CQ20: 요구가 아닌 살아 있는 단위 지식 중 refines 연쇄로 요구에 닿는 비율 (복합체 부분은 복합체를 거쳐 선언 단위 지식을 따라간다)
     up = defaultdict(set)
@@ -164,13 +169,13 @@ def back_trace(g, live, plane, status, reqs, declarer, open_candidates=frozenset
             x = stack.pop()
             if x in seen: continue
             seen.add(x)
-            if x in reqs: return True
+            if x in reqs: return True, seen
             stack.extend(up.get(x, ()))
             if x in comp_of: stack.append(comp_of[x])  # 부분 → 복합체 (상위 복합체도 같은 길로 오른다)
             if x in siblings: stack.extend(siblings[x])  # 복합체 → 부분들
             if x in declarer: stack.append(declarer[x])  # 복합체 → 선언 단위 지식
             if x in declared: stack.append(declared[x])  # 선언 단위 지식 → 복합체
-        return False
+        return False, seen
     # 저작된 지식만 센다 — 관측(`memory` 지식 종류)은 실행의 부산물, 판정 주석(`annotation` 지식 종류)은 산출물에 대한 리뷰라
     # 둘 다 고립·귀속 지표의 대상이 아니다 (유저 승인 2026-09-23 · 2026-09-29, handoff/connected-components-
     # observations-2026-09-19 · handoff/verdict-in-metrics-2026-09-27). 제외 집합의 단일 정의 위치는 kb_lib 상수 하나다.
@@ -178,12 +183,26 @@ def back_trace(g, live, plane, status, reqs, declarer, open_candidates=frozenset
     authored = [c for c in live if plane[c] not in kb_lib.LINKAGE_EXCLUDED_PLANES]
     _, _, candidate_units = decision_units(g, live, plane, status, comp_of, open_candidates)
     candidate_chunks = {p_ for u in candidate_units for p_ in (siblings.get(u) or (u,))}
+    candidate_chunks |= {p_ for c in open_candidates for p_ in (siblings.get(c) or (c,))}  # 결정 밖 지식 종류의 후보 (Q241-a)
     nonreq = [c for c in authored if plane[c] != "requirement" and plane[c] not in kb_lib.ASCRIPTION_EXCLUDED_PLANES
               and c not in candidate_chunks]
-    ascribed = sum(1 for c in nonreq if reaches_req(c))
-    excluded = {"candidate": len(candidate_chunks & set(authored)),
+    levels = level or {}
+    def stop_level(seen):
+        idx = [LEVELS.index(levels[x]) for x in seen if levels.get(x) in LEVELS]
+        return LEVELS[min(idx)] if idx else kb_lib.NONE_MARK
+    unascribed = []
+    for c in nonreq:
+        ok, seen = reaches_req(c)
+        if not ok:
+            unascribed.append((c, stop_level(seen)))
+    loc = lambda c: str(next(g.objects(c, AGT.assertionLocation), ""))
+    unascribed.sort(key=lambda t: (loc(t[0]), str(t[0])))
+    ascribed = len(nonreq) - len(unascribed)
+    cand_authored = candidate_chunks & set(authored)
+    excluded = {"candidate": len(cand_authored),
+                "candidate_planes": Counter(plane[c] for c in cand_authored),
                 "norm": sum(1 for c in authored if plane[c] in kb_lib.ASCRIPTION_EXCLUDED_PLANES)}
-    return comp_of, siblings, authored, nonreq, ascribed, excluded
+    return comp_of, siblings, authored, nonreq, ascribed, excluded, unascribed
 
 
 # ── 신뢰 등급과 크기 분포 ────────────────────
@@ -571,11 +590,11 @@ def render_head(g, chunks, live, siblings, inputs, union_inputs=None):
         "정제 완주(CQ19) · 후방 추적 귀속(CQ20) · 가정과 신뢰 등급. 연결 성분과 후방 추적 귀속은 **관측·주석 제외**다 — "
         "관측(`memory` 지식 종류)은 실행의 부산물, 판정 주석(`annotation` 지식 종류)은 산출물에 대한 리뷰라 둘 다 저작된 지식의 "
         "고립을 재는 지표의 대상이 아니다 (유저 승인 2026-09-23 · 2026-09-29, kb_lib.LINKAGE_EXCLUDED_PLANES). "
-        "후방 추적 귀속은 규범 절과 열린 공간의 후보 결정도 분모에서 뺀다 (유저 답 Q116-a, kb_lib.ASCRIPTION_EXCLUDED_PLANES · "
-        "결정 완결률과 같은 함수 decision_units). "
+        "후방 추적 귀속은 규범 절과 열린 공간의 open 후보(지식 종류를 가리지 않는다)도 분모에서 뺀다 (유저 답 Q116-a · 유저 결정 Q241-a, "
+        "kb_lib.ASCRIPTION_EXCLUDED_PLANES · 결정 완결률과 같은 함수 decision_units). "
         "분할 조각의 `prov:specializationOf` 는 연결과 귀속에서 **연결로 센다** — 조각은 원 단위 지식의 정체성을 나눠 "
         "가진 것이지 새 지식이 아니다 (p10-split-keeps-work-identity, kb_lib.LINKAGE_PREDICATES). "
-        "설계 공간 그래프(`design-space.ttl`)는 union 밖이고 연결 성분의 후보 링크와 결정 완결률·후방 추적의 후보 결정에만 쓴다 "
+        "설계 공간 그래프(`design-space.ttl`)는 union 밖이고 연결 성분의 후보 링크와 결정 완결률의 후보 결정·후방 추적의 후보에만 쓴다 "
         "(유저 결정 Q60-a, kb_lib.SPACE_LINKAGE_PREDICATES). "
         "수치를 문서에 적지 않고 여기서 인용한다 (4.6절 뷰 원칙)",
         "bazel build //kg:metrics", inputs,
@@ -710,8 +729,16 @@ def render_stage_sections(g, pct, observations, obs_recorded, assumptions, assum
 
 
 # ── 절 — 링크 밀도·크기·추적·가정 ────────────────────
-def render_tail_sections(g, pct, live, link_count, hist, reqs, reach, ascribed, nonreq, assumes, default_only, gen, human, bt_excluded=None):
+def render_tail_sections(g, pct, live, link_count, hist, reqs, reach, ascribed, nonreq, assumes, default_only, gen, human, bt_excluded=None,
+                         depth=None, unascribed=()):
     o = []
+    loc = lambda c: str(next(g.objects(c, AGT.assertionLocation), "")) or kb_lib.NONE_MARK
+    gap = lambda items: " · ".join(f"{kb_lib.label_of(g, c)} (`{loc(c)}`, {lv})" for c, lv in items) or "없음"
+    # 빈틈 목록 (유저 결정 Q243-a) — 멈춘 수준은 전방이 요구에서 내려가 닿은 가장 낮은 수준, 후방이 거슬러 올라 닿은 가장 높은 수준이다
+    fwd_gap = sorted(((r, LEVELS[d] if d >= 0 else "none") for r, d in (depth or {}).items()
+                      if d != LEVELS.index("executable")), key=lambda t: (loc(t[0]), str(t[0])))
+    bx = bt_excluded or {}
+    cand_split = " · ".join(f"`{k_}` {v_}" for k_, v_ in sorted(bx.get("candidate_planes", Counter()).items())) or "없음"
     o += ["", "## 링크 밀도", "", f"- 링크 {sum(link_count.values())} / 살아 있는 단위 지식 {len(live)} = **{kb_lib.num(sum(link_count.values())/max(len(live),1))}**/단위 지식",
           "- 타입별: " + " · ".join(f"`{k}` {v}" for k, v in link_count.most_common()),
           f"- 링크 개체(`agt:Link`): {sum(1 for _ in g.subjects(RDF.type, AGT.Link))} · 증거 항목: {sum(1 for _ in g.subjects(RDF.type, AGT.Evidence))}"]
@@ -724,10 +751,14 @@ def render_tail_sections(g, pct, live, link_count, hist, reqs, reach, ascribed, 
     o += ["", "## 정제 완주 (CQ19) · 후방 추적 귀속 (CQ20)", "",
           f"- 요구 {len(reqs)}건이 `refines`/`serves` 연쇄로 닿는 가장 낮은 수준: " + " · ".join(f"{k} {v}" for k, v in reach.most_common()),
           f"- executable까지 닿은 요구: **{pct(reach.get('executable', 0), len(reqs))}** (전방 추적 커버리지, 목표 100.0%)",
-          f"- 요구로 거슬러 오르는 비요구 단위 지식(관측·주석·규범 절·열린 후보 결정 제외): **{pct(ascribed, len(nonreq))}** (후방 추적 커버리지, 목표 100.0%)",
-          f"- 분모에서 뺀 것: 규범 절(`norm`) {(bt_excluded or {}).get('norm', 0)}개 · 열린 공간의 후보 결정 {(bt_excluded or {}).get('candidate', 0)}개. "
-          "후보 결정은 결정 완결률과 같은 함수(`metrics.decision_units`)로 가리고, 규범 절은 결정의 규약 줄을 싣는 투영이라 요구로 정제되지 않는다 "
-          "(유저 답 Q116-a, `kb_lib.ASCRIPTION_EXCLUDED_PLANES`)"]
+          "- executable까지 닿지 않은 요구: " + gap(fwd_gap),
+          f"- 요구로 거슬러 오르는 비요구 단위 지식(관측·주석·규범 절·열린 후보 제외): **{pct(ascribed, len(nonreq))}** (후방 추적 커버리지, 목표 100.0%)",
+          "- 요구로 거슬러 오르지 않는 비요구 단위 지식: " + gap(unascribed),
+          f"- 분모에서 뺀 것: 규범 절(`norm`) {bx.get('norm', 0)}개 · 열린 공간의 open 후보 {bx.get('candidate', 0)}개(지식 종류별 {cand_split}). "
+          "후보 결정은 결정 완결률과 같은 함수(`metrics.decision_units`)로 가려 그 복합체의 부분 전부를 빼고, 다른 지식 종류의 후보는 후보 그 자신을 뺀다 "
+          "(유저 결정 Q241-a). 규범 절은 결정의 규약 줄을 싣는 투영이라 요구로 정제되지 않는다 "
+          "(유저 답 Q116-a, `kb_lib.ASCRIPTION_EXCLUDED_PLANES`). 귀속 술어는 `kb_lib.ASCRIPTION_PREDICATES` 다 — `refines`·`serves`·`satisfies`·"
+          "`prov:specializationOf`. 멈춘 수준은 전방이 요구에서 내려가 닿은 가장 낮은 수준, 후방이 거슬러 올라 닿은 가장 높은 수준이다 (유저 결정 Q243-a)"]
     o += ["", "## 가정 · 신뢰 등급", "",
           f"- `assumes` 링크 {assumes} · 가정 개체 {sum(1 for _ in g.subjects(RDF.type, AGT.Assumption))}",
           f"- 기본 가정만 가진 단위 지식(`assumes` 대상이 `id:asm-chunk-conventions` 하나뿐인 살아 있는 단위 지식): **{pct(default_only, len(live))}** (좁힘 진행률의 역수 — 목표 0)",
@@ -756,7 +787,8 @@ def main() -> int:
     reqs, reach, depth = refinement_reach(g, live, plane, level)
     declarer = composite_declarers(a.bodies)  # 복합체 → 선언 단위 지식 (유저 결정 Q49-a)
     open_candidates = kb_lib.open_space_candidates(gs)  # 결정 완결률과 후방 추적이 같은 집합을 쓴다 (유저 답 Q116-a)
-    comp_of, siblings, authored, nonreq, ascribed, bt_excluded = back_trace(g, live, plane, status, reqs, declarer, open_candidates)
+    comp_of, siblings, authored, nonreq, ascribed, bt_excluded, unascribed = back_trace(g, live, plane, status, reqs, declarer,
+                                                                                    open_candidates, level)
     human, gen, hist, assumes = trust_and_size(g, chunks, live, plane, tokens)
     components, outside, skips, filled, residency_bad = axis_proxies(g, live, plane, level, authored, comp_of, siblings, declarer,
                                                                     kb_lib.space_linkage_edges(gs))
@@ -789,7 +821,7 @@ def main() -> int:
                                no_criteria, covered_reqs, dev_reqs, goals_with_criteria, goals)
     o += render_vv_extra(g, pct, vv_all, vv_producers, vv_outsiders, mutations)
     o += render_tail_sections(g, pct, live, link_count, hist, reqs, reach, ascribed, nonreq, assumes,
-                              default_only, gen, human, bt_excluded)
+                              default_only, gen, human, bt_excluded, depth, unascribed)
     Path(a.out).write_text(kb_lib.gendoc_assemble(head, o, inputs), encoding="utf-8")
     return 0
 

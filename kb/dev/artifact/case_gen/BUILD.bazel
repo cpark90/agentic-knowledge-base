@@ -20,6 +20,7 @@ kb_chunk(
     status = "stable",
     refines = [
         "//kb/dev/decision:p8-case-generation",
+        "//kb/dev/decision:p8-scenario-authoring",
     ],
 )
 

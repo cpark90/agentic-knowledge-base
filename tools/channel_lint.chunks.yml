@@ -12,6 +12,7 @@ source_hash: b979ff7d84819971
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/60faade0-d3e7-4ad4-8bf6-371be22956c3
   - https://agentic-knowledge-base.dev/id/chunk/f1d4cbae-2b57-4b96-826f-536b132cd624
+  - https://agentic-knowledge-base.dev/id/chunk/fd376243-16f1-4f4c-a463-099b87637565
 serves: []
 tested:
   rev: 3adc275b36a8593705e04b41f34461aadc8c0225

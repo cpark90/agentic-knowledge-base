@@ -7,8 +7,8 @@ source: tools/doccheck.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-doccheck
 package: kb/dev/artifact/doccheck
 layer: process
-at: 2026-10-05T16:40:36Z
-source_hash: f1dd860a9a2366b1
+at: 2026-10-31T18:06:07Z
+source_hash: de1ec4fc6cc21011
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/54aefb11-98b0-4629-9f11-c112ed9948f5
   - https://agentic-knowledge-base.dev/id/chunk/9cabcc42-9eb0-4b09-a429-caff7dfca72f

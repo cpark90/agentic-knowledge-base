@@ -19,6 +19,7 @@ kb_chunk(
     level = "executable",
     status = "stable",
     refines = [
+        "//kb/dev/decision:p11-interpreter-generalizes-hci",
         "//kb/dev/decision:p12-user-feedback-space-file",
         "//kb/dev/decision:p7-dev-roles-and-scopes",
     ],

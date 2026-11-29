@@ -9,7 +9,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/6c3a5ad2-79e7-4ff9-b8cd-8feb14ef7087]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/9e2e1287-6ee7-4e18-9c18-f2568a030de1]
 restored: [https://agentic-knowledge-base.dev/id/chunk/9e2e1287-6ee7-4e18-9c18-f2568a030de1]
@@ -30,4 +30,4 @@ negative:    {assumption: asm-zz, refersTo: id:cond-not-in-odd}     # 서술 표
 
 **판정 범위** — 가정이 둘뿐이라 표본이 전수다. 다른 프로젝트의 ODD 는 이 저장소에 없으므로 경계를 넘는 단위 지식은 그래프에 들어올 입력 경로 자체가 없다. 그 부재가 표본이다.
 
-**검증 대응물** — 이 검증기는 `tools/validate.py`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p12-cross-project-reuse`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `tools/validate.py`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p12-cross-project-reuse`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.

@@ -9,7 +9,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/fcfb14cc-a00f-4407-84ca-faec437ae32a]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/1c0459c2-171f-4194-9719-75449a207951, https://agentic-knowledge-base.dev/id/chunk/ea192023-b5a0-4dbe-bb2f-8b507575633c, https://agentic-knowledge-base.dev/id/chunk/0a421535-c9ff-40ab-a04f-cd96deb799a9]
 restored: [https://agentic-knowledge-base.dev/id/chunk/1c0459c2-171f-4194-9719-75449a207951, https://agentic-knowledge-base.dev/id/chunk/ea192023-b5a0-4dbe-bb2f-8b507575633c, https://agentic-knowledge-base.dev/id/chunk/0a421535-c9ff-40ab-a04f-cd96deb799a9]
@@ -30,4 +30,4 @@ gate:     //:gendoc_test
 
 **판정 범위** — 라벨 목록 뷰는 둘뿐이라 표본이 전수다. 앵커 없는 workset 은 "본문을 펼치지 않는다" 의 경계값이고, 앵커 있는 쪽은 테스트 케이스 `dispatch-workset-budget-factor-1` 이 맡는다.
 
-**검증 대응물** — 이 검증기는 `tools/labels.py`, `tools/workset.py`와 `tools/gendoc.py`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p4-label-is-the-interface`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `tools/labels.py`, `tools/workset.py`와 `tools/gendoc.py`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p4-label-is-the-interface`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.

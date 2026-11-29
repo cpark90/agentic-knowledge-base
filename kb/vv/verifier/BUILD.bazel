@@ -129,6 +129,21 @@ kb_chunk(
 )
 
 kb_chunk(
+    name = "external-parties-through-interpreter",
+    src = "external-parties-through-interpreter.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/d90b710c-d4c4-44ef-8e79-380b371596b5",
+    plane = "artifact",
+    level = "executable",
+    status = "draft",
+    refines = [
+        "//kb/vv/criteria:external-parties-through-interpreter",
+    ],
+    verifies = [
+        "//kb/dev/artifact/channel_lint:module",
+    ],
+)
+
+kb_chunk(
     name = "gate-judges-edits",
     src = "gate-judges-edits.md",
     iri = "https://agentic-knowledge-base.dev/id/chunk/917d1355-b82f-41c8-8c0f-fa634c9eeb37",
@@ -530,6 +545,7 @@ kb_bundle(
         ":decision-names-requirement",
         ":decision-three-chunks",
         ":documents-generated",
+        ":external-parties-through-interpreter",
         ":gate-judges-edits",
         ":gate-test-targets",
         ":generated-build-drift",

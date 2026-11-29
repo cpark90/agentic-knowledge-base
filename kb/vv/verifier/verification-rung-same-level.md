@@ -8,7 +8,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/100e3c7b-9fd4-4b43-bc2a-6068e15bbd27]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc, https://agentic-knowledge-base.dev/id/chunk/202358d3-fd6f-4b1c-867d-37e5a20adf9c]
 restored: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc, https://agentic-knowledge-base.dev/id/chunk/202358d3-fd6f-4b1c-867d-37e5a20adf9c]
@@ -29,4 +29,4 @@ negative: {case_level: concrete, target_level: logical}   # 서술 표본 — �
 
 **판정 범위** — 주어 고정물은 이미 있어 그대로 쓰고, 수준 불일치 고정물은 `defs/tests` 에 없어 서술로 둔다. 감사 수치는 전수라 표본 추출이 없다. 목표만 있는 요구 5 가 "대응물은 있되 사슬이 끊긴" 경계값이다.
 
-**검증 대응물** — 이 검증기는 `defs/kb.bzl`과 `tools/weave.py`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p8-scenario-ladder-rungs`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `defs/kb.bzl`과 `tools/weave.py`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p8-scenario-ladder-rungs`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.

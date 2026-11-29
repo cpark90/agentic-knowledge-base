@@ -1898,7 +1898,9 @@ def linkage_predicates(g: Graph) -> tuple:
         raise SystemExit("linkage_predicates: agt:dependsOn 의 하위 속성이 그래프에 없다 — 온톨로지 모듈을 입력으로 준다")
     return LINKAGE_PREDICATES + tuple(sorted(seen - set(LINKAGE_PREDICATES), key=str))
 # CQ20 후방 추적 귀속이 거슬러 오르는 술어 — 조각은 원 단위 지식을 거쳐 요구에 닿는다. 복합체 형제 경유는 따로다.
-ASCRIPTION_PREDICATES = (AGT.refines, AGT.serves, PROV.specializationOf)
+# `satisfies` 는 logical 칸을 채운 계약이 결정을 가리키는 술어라 그 결정을 거쳐 요구에 닿는다
+# (p6-contract-logical-is-content, 유저 결정 Q241-a). 이 상수의 쓰임은 CQ20 후방 추적(`metrics.back_trace`) 하나다
+ASCRIPTION_PREDICATES = (AGT.refines, AGT.serves, AGT.satisfies, PROV.specializationOf)
 # 군집 탐지(`community`)의 엣지 종류 — 세 족의 잎만 본다. 시간축 `supersedes` 는 빼고, 정체성 관계
 # `specializationOf` 도 빼므로 군집은 조각과 원본을 한 단위로 제안하지 않는다 (군집은 연결·귀속 지표가 아니다).
 COMMUNITY_EDGE_KINDS = tuple(AGT[p] for p in ("refines", "serves", "cites", "usesConcept", "coUpdatesWith",

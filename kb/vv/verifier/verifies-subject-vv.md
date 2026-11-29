@@ -8,7 +8,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/2a7d49b7-e29a-4609-acc5-81608e38324a]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc]
 restored: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc]
@@ -30,4 +30,4 @@ bad_verifies:  {src: fx_dec.md, plane: decision, level: concrete, verifies: [fx_
 
 **판정 범위** — 음성 표본은 대상·수준을 전부 맞추고 주어의 위치만 틀리게 하여 실패 원인을 패키지 접두어 하나로 좁힌다. 양성 표본을 이 파일로 두면 테스트 케이스가 자기 실행으로 판정되어 별도 고정물이 필요 없다.
 
-**검증 대응물** — 이 검증기는 `defs/kb.bzl`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p6-executable-splits-by-kb`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `defs/kb.bzl`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p6-executable-splits-by-kb`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.

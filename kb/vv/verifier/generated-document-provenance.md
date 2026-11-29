@@ -9,7 +9,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-generated-document-standards}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/adc6879f-8333-4dcd-8ada-fed795f81f1b]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/0a421535-c9ff-40ab-a04f-cd96deb799a9, https://agentic-knowledge-base.dev/id/chunk/f27e3bb2-85d8-43e1-9020-f659f1d58743]
 restored: [https://agentic-knowledge-base.dev/id/chunk/0a421535-c9ff-40ab-a04f-cd96deb799a9, https://agentic-knowledge-base.dev/id/chunk/f27e3bb2-85d8-43e1-9020-f659f1d58743]
@@ -29,4 +29,4 @@ nofinger.md: ["# x — y (생성 파일)", "", "- 생성기: `tools/x.py` · gen
 
 **판정 범위** — 양성은 게이트의 대상 전부라 전수다. 음성은 머리의 유무(G1)와 머리 안 필수 값의 유무(G4)로 두 경우를 하나씩 덮는다. 임시 파일 자극은 vv_run 이 실행하지 않으므로 서술로 둔다.
 
-**검증 대응물** — 이 검증기는 `tools/gendoc.py`와 `tools/kb_lib.py`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p12-generated-document-header`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `tools/gendoc.py`와 `tools/kb_lib.py`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p12-generated-document-header`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.

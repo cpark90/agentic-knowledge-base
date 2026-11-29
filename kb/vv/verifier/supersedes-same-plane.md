@@ -9,7 +9,7 @@ status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/2b1a11cb-160a-45fe-a5cb-4f86f8a42271]
-generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
+generated: {by: vnv/claude-sonnet-5-5, at: 2026-11-29T01:34:02+09:00}
 layer: process
 verifies: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc]
 restored: [https://agentic-knowledge-base.dev/id/chunk/5e66ed6e-bc41-4da5-b863-a928f146a7bc]
@@ -29,4 +29,4 @@ bad_supersedes:  {src: fx_dec.md, plane: decision, level: concrete, supersedes: 
 
 **판정 범위** — 대상으로 `requirement`를 고른 이유는 그것이 `refines`로는 허용되는 방향(상위 지식 종류·상위 수준)이라는 데 있다. 같은 대상이 `refines`에서는 통과하고 `supersedes`에서는 실패하므로 두 링크의 판정이 다름이 드러난다. 커밋된 표본은 `kb/dev/decision`의 살아 있는 결정 사이 `supersedes`다. 2026-10-24 측정으로 결정 11개가 링크 12개를 갖고 대상 12개가 전부 `kb/dev/decision`의 결정이다. 옛 평평한 결정 트리를 가리키던 `supersedes`는 `sources`의 git 영구 링크로 옮겼다.
 
-**검증 대응물** — 이 검증기는 `defs/kb.bzl`의 항목을 `verifies` 한다. 끝은 파일 복합체의 선언 항목(`module.md`)이고, 판정 함수 같은 부분 항목은 게이트 `code-part-link` 가 끝으로 받지 않는다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p7-decision-supersession`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
+**검증 대응물** — 이 검증기는 `defs/kb.bzl`의 항목을 `verifies` 한다. 끝은 그 파일의 모듈 항목(`module.md`)이다. 반면 옮기기 전 테스트 케이스가 `verifies` 하던 결정 `p7-decision-supersession`의 결론은 `concrete` 수준이라, 같은 수준끼리만 잇는 규칙에 따라 이 검증기의 끝이 되지 않는다.
