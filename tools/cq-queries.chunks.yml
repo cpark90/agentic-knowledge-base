@@ -18,6 +18,8 @@ query_refines:
   query:CQ-17: [https://agentic-knowledge-base.dev/id/chunk/9245ee8e-581f-44df-a08b-3a386eecbded]
   query:CQ-24: [https://agentic-knowledge-base.dev/id/chunk/a02a4db5-cf50-4b19-9a5e-1b101c4e0600]
   query:CQ-38: [https://agentic-knowledge-base.dev/id/chunk/e8156600-d7a9-4e0c-b51c-8986083805c7]
+query_assumes:
+  query:CQ-25: [https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit]
 tested: {}
 ids:
   query:CQ-01: https://agentic-knowledge-base.dev/id/chunk/83fd3a44-8690-41cd-9a18-9fbd5e8b5a8e

@@ -7,8 +7,8 @@ source: tools/extract.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-extract
 package: kb/dev/artifact/extract
 layer: process
-at: 2026-11-28T13:21:06Z
-source_hash: f111cef4968892b4
+at: 2026-11-29T04:23:28Z
+source_hash: 8c0c746fa2177982
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/a53c0f16-b020-471b-8106-6ec0043ac0dd
   - https://agentic-knowledge-base.dev/id/chunk/120eba0b-c9d8-433e-9f52-d35502589c23

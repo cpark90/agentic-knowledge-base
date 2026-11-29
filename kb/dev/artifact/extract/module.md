@@ -7,11 +7,11 @@ title: file tools/extract.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-extract}]
 assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
-generated: {by: process:extract, at: 2026-11-28T13:21:06Z}
+generated: {by: process:extract, at: 2026-11-29T04:23:28Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/a53c0f16-b020-471b-8106-6ec0043ac0dd, https://agentic-knowledge-base.dev/id/chunk/120eba0b-c9d8-433e-9f52-d35502589c23, https://agentic-knowledge-base.dev/id/chunk/ab6eb286-d87b-43a5-88f0-e32ffdd54acc]
 ---
-**파일** — `tools/extract.py` 다. 513줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
+**파일** — `tools/extract.py` 다. 556줄이고 이 단위 지식은 추출 생성물이다. 함수와 클래스, 절은 항목으로 올리지 않고 그 원문은 소스에만 있다. 링크와 가정의 자리가 이 파일 항목이다.
 
 **모듈 머리** — 모듈 docstring 과 import 다.
 
@@ -43,7 +43,8 @@ docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목*
 질의 항목 하나다 — 파일 전체가 인용 하나다. 링크(`refines`·`serves`)는 질의 항목마다 붙는다. 등록부는
 `tools/<이름>.chunks.yml` 이고 키는 `query:<파일 이름 stem>` 이다. 등록부의 `refines`·`serves` 는 디렉토리의 질의 전부에
 붙고, 질의 하나에만 붙는 `refines` 는 선택 키 `query_refines`(`query:<stem>: [<IRI>…]`)에 적는다 — 질의 파일 하나가 파일
-항목 하나의 자리이기 때문이다. 갱신 규칙 (a)~(d) 와 도장은 파이썬 소스와 같고 `source_hash` 는 디렉토리 안 질의 파일 전부의
+항목 하나의 자리이기 때문이다. 가정도 같은 꼴이다 — 등록부의 `assumes` 는 디렉토리의 질의 전부에, 선택 키 `query_assumes`
+(`query:<stem>: [<IRI>…]`)는 그 질의 하나에 붙는다. 갱신 규칙 (a)~(d) 와 도장은 파이썬 소스와 같고 `source_hash` 는 디렉토리 안 질의 파일 전부의
 (이름, 바이트) 해시다(`source_digest`).
 
 Starlark 소스(`EXTRACTED_STARLARK`, 유저 답 Q32-a, 2026-10-04)는 파이썬 소스와 같은 모양이다 — `.bzl` 은 파이썬 문법의

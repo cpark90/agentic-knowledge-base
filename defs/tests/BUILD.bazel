@@ -553,6 +553,43 @@ build_test(
     targets = [":uses_key_rejected"],
 )
 
+# 게이트 `extract` 의 등록부 키 (유저 결정 Q256-a′) — 추출기는 모르는 최상위 키를 말없이 버리지 않고 그 키 이름을 적어 거부한다.
+# 고정물은 genrule 이 임시 루트에 쓰는 파이썬 소스 하나와 등록부 넷이다(새 소스 파일 없음). (1) 철자가 틀린 `asumes:` 는 FAIL 이고
+# 메시지가 키 이름을 적는다. (2) 파이썬 등록부의 `query_assumes` 는 FAIL 이다 — 질의 디렉토리 등록부만의 키다. (3) 같은 줄의
+# 흐름 목록 `assumes: [<IRI>]` 는 FAIL 이다 — 해석하지 않는 값을 버리지 않는다. (4) 통제는 바른 `assumes:` 이고 추출이 통과하며
+# 모듈 항목의 `assumes` 가 고유 가정, `asm-bazel-toolchain`, `asm-chunk-conventions` 순이다 — 고유 가정에 적은 기본 가정은 한 번만 남는다
+genrule(
+    name = "extract_registry_keys_checked",
+    srcs = [
+        "//defs:kb.bzl",
+        "@tiktoken_o200k_base//file",  # 추출기의 artifact 상한 보고 — 계수기 어휘
+    ],
+    outs = ["extract_registry_keys_checked.out"],
+    cmd = "T=$$(mktemp -d) && mkdir -p $$T/tools && O=$(location extract_registry_keys_checked.out) && " +
+          "X='$(execpath //tools:extract) tools/fx_asm.py --root '$$T' --residency $(execpath //defs:kb.bzl) " +
+          "--vocab $(execpath @tiktoken_o200k_base//file)' && " +
+          "printf '%s\\n' '\"\"\"고정물이다.\"\"\"' > $$T/tools/fx_asm.py && " +
+          "H='resource: urn:fx:src-asm\\nlayer: process\\nrefines: []\\nserves: []\\n' && " +
+          "printf -- \"$${H}asumes:\\n  - urn:fx:asm-own\\n\" > $$T/tools/fx_asm.chunks.yml && " +
+          "! $$X > $$O 2>&1 && grep -qF 'FAIL [extract]' $$O && grep -qF '모르는 최상위 키 `asumes`' $$O && " +
+          "printf -- \"$${H}query_assumes:\\n  query:CQ-01: [urn:fx:asm-own]\\n\" > $$T/tools/fx_asm.chunks.yml && " +
+          "! $$X >> $$O 2>&1 && grep -qF '`query_assumes` 는 질의 디렉토리 등록부의 키다' $$O && " +
+          "printf -- \"$${H}assumes: [urn:fx:asm-own]\\n\" > $$T/tools/fx_asm.chunks.yml && " +
+          "! $$X >> $$O 2>&1 && grep -qF '`assumes` 의 값은 다음 줄부터의 들여쓴 항목이다' $$O && " +
+          "printf -- \"$${H}assumes:\\n  - urn:fx:asm-own\\n  - https://agentic-knowledge-base.dev/id/asm-bazel-toolchain\\n\" " +
+          "> $$T/tools/fx_asm.chunks.yml && $$X >> $$O 2>&1 && " +
+          "grep -qxF 'assumes: [urn:fx:asm-own, https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, " +
+          "https://agentic-knowledge-base.dev/id/asm-chunk-conventions]' $$T/kb/dev/artifact/fx_asm/module.md && " +
+          "grep -qF '  - urn:fx:asm-own' $$T/tools/fx_asm.chunks.yml && rm -rf $$T",
+    tags = ["manual"],
+    tools = ["//tools:extract"],
+)
+
+build_test(
+    name = "extract_registry_keys_test",
+    targets = [":extract_registry_keys_checked"],
+)
+
 # 게이트 `verify` 의 입력 — `--verify-queries` 를 줬는데 질의가 0개로 풀리면 PASS 가 아니라 CONFIG(종료 2)다 (task 0327 손질 2).
 # 의존 저장소에서 고정 경로 `tools/verify-queries` 가 빗나가 질의 0개로 PASS 하던 거짓 통과의 꼴을 재현한다 — 질의가 아닌 파일 하나를 준다
 genrule(

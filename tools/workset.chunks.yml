@@ -13,6 +13,8 @@ refines:
   - https://agentic-knowledge-base.dev/id/chunk/82e341ba-c47f-4677-8013-491082b24b6c
   - https://agentic-knowledge-base.dev/id/chunk/965f738a-db50-4729-a551-e58a90cd6320
 serves: []
+assumes:
+  - https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds
 tested:
   rev: 3adc275b36a8593705e04b41f34461aadc8c0225
   at: 2026-09-30T15:34:48Z

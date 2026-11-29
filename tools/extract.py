@@ -24,7 +24,8 @@ docstring 과 import 의 인용)를, 질의 파일 하나에서 **질의 항목*
 질의 항목 하나다 — 파일 전체가 인용 하나다. 링크(`refines`·`serves`)는 질의 항목마다 붙는다. 등록부는
 `tools/<이름>.chunks.yml` 이고 키는 `query:<파일 이름 stem>` 이다. 등록부의 `refines`·`serves` 는 디렉토리의 질의 전부에
 붙고, 질의 하나에만 붙는 `refines` 는 선택 키 `query_refines`(`query:<stem>: [<IRI>…]`)에 적는다 — 질의 파일 하나가 파일
-항목 하나의 자리이기 때문이다. 갱신 규칙 (a)~(d) 와 도장은 파이썬 소스와 같고 `source_hash` 는 디렉토리 안 질의 파일 전부의
+항목 하나의 자리이기 때문이다. 가정도 같은 꼴이다 — 등록부의 `assumes` 는 디렉토리의 질의 전부에, 선택 키 `query_assumes`
+(`query:<stem>: [<IRI>…]`)는 그 질의 하나에 붙는다. 갱신 규칙 (a)~(d) 와 도장은 파이썬 소스와 같고 `source_hash` 는 디렉토리 안 질의 파일 전부의
 (이름, 바이트) 해시다(`source_digest`).
 
 Starlark 소스(`EXTRACTED_STARLARK`, 유저 답 Q32-a, 2026-10-04)는 파이썬 소스와 같은 모양이다 — `.bzl` 은 파이썬 문법의
@@ -70,12 +71,12 @@ DEFAULT_ASSUMES = (f"{kb_lib.ID_BASE}asm-bazel-toolchain", f"{kb_lib.ID_BASE}asm
 MODULE_QNAME = "module"  # 코드 파일의 유일한 한정 이름 — 파일 항목 `module.md` (Q191-a)
 
 
-class ExtractError(Exception):
-    """생성 시점 거부 — 메시지가 `<경로>: <근거>` 다."""
+class ExtractError(ValueError):
+    """생성 시점 거부 — 메시지가 `<경로>: <근거>` 다. ValueError 의 하위형이라 등록부를 읽는 `tools/stamp.py` 도 FAIL 로 받는다."""
 
 
 # ── 등록부 (사이드카) ─────────────────────────────────────────────────────────────────────
-# 손으로 쓰는 것은 `layer`·`refines`·`serves` 와 uuid 이고, `at`·`source_hash` 와 신설 uuid 는 추출기가 더한다.
+# 손으로 쓰는 것은 `layer`·`refines`·`serves`·`assumes` 와 uuid 이고, `at`·`source_hash` 와 신설 uuid 는 추출기가 더한다.
 # `layer` 는 소스 하나의 서비스 층이고 생성 단위 지식 전부의 frontmatter 로 옮겨진다 — 도구는 프로세스 층의 실행
 # 표면이므로 값은 `process` 다 (결정 p0-service-is-a-three-layer-wiki).
 # `serves` 의 정의역은 `agt:DecisionChunk` 다(fulfilment-ontology) — 산출물 단위 지식이 요구를 직접 `serves` 하면
@@ -94,52 +95,83 @@ REGISTRY_HEAD = """\
 # (디렉토리 전체의 `refines` 다음에, 중복 없이). 질의 파일 하나가 링크의 자리이므로(p7-code-links-on-file-composite) 디렉토리
 # 공통 링크와 질의 하나의 링크를 가른다. 파이썬·Starlark 등록부에 적으면 거부한다 — 그쪽의 링크 자리는 파일 단위 지식 하나다.
 QUERY_REFINES_KEY = "query_refines"
+# 등록부의 고유 가정 (유저 결정 Q256-a′). `assumes: [<가정 IRI>…]` 는 소스 하나의 생성 항목 전부(모듈 항목, 또는 질의 디렉토리의
+# 질의 항목 전부)에, `query_assumes` 는 `query_refines` 와 같은 꼴로 질의 하나에만 붙는다. 합성은 고유 가정(등록부 → 질의별)을
+# 앞에, DEFAULT_ASSUMES 를 뒤에 두고 중복을 뺀다(docs/rules.md 가정 절 "기본 가정 후 좁힘"). 가정의 근거는 소스 모듈의
+# docstring 이고 등록부는 그 근거를 IRI 로 옮긴다. Starlark 등록부도 `assumes` 를 받는다 — 링크 자리가 모듈 항목 하나인 점이
+# 파이썬 소스와 같다. `query_assumes` 는 파이썬·Starlark 등록부에 적으면 거부한다.
+ASSUMES_KEY = "assumes"
+QUERY_ASSUMES_KEY = "query_assumes"
+REGISTRY_LIST_KEYS = ("refines", "serves", ASSUMES_KEY)  # 값이 블록 목록(`  - <IRI>`)인 키
+REGISTRY_MAP_KEYS = (QUERY_REFINES_KEY, QUERY_ASSUMES_KEY, kb_lib.STAMP_KEY, "ids")  # 값이 `<키>: <값>` 줄들인 키
+REGISTRY_SCALAR_KEYS = ("source", "resource", "package", kb_lib.LAYER_KEY, "at", "source_hash")
+QUERY_ONLY_KEYS = (QUERY_REFINES_KEY, QUERY_ASSUMES_KEY)  # 질의 디렉토리 등록부만 받는 키
 STARLARK_SUFFIX = ".bzl"
 STARLARK_PKG_SUFFIX = "-bzl"  # 생성 패키지 kb/dev/artifact/<이름>-bzl — 같은 stem 의 tools/<이름>.py 와 갈린다
 
 
 def load_registry(path: Path) -> dict:
-    """등록부 → {source, resource, package, layer, at, source_hash, refines[], serves[], ids{}}. 없으면 빈 등록부다."""
-    reg = {"source": "", "resource": "", "package": "", kb_lib.LAYER_KEY: "", "at": "", "source_hash": "",
-           "refines": [], "serves": [], QUERY_REFINES_KEY: {}, kb_lib.STAMP_KEY: {}, "ids": {}}
+    """등록부 → {source, resource, package, layer, at, source_hash, refines[], serves[], assumes[], query_refines{},
+    query_assumes{}, tested{}, ids{}}. 없으면 빈 등록부다.
+
+    모르는 최상위 키와 해석하지 못한 줄은 ExtractError 다 — 말없이 버리면 철자가 틀린 키(`asumes`)의 내용이 생성 항목에서
+    조용히 빠지고 추출은 통과한다. 목록 키는 블록 목록만, 사상 키는 들여쓴 `<키>: <값>` 줄만 받는다.
+    """
+    reg = {k: "" for k in REGISTRY_SCALAR_KEYS}
+    reg.update({k: [] for k in REGISTRY_LIST_KEYS})
+    reg.update({k: {} for k in REGISTRY_MAP_KEYS})
     if not path.exists():
         return reg
     section = ""
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.split("#", 1)[0].rstrip() if raw.lstrip().startswith("#") else raw.rstrip()
         if not line.strip():
             continue
         if line.startswith("  "):
             body = line.strip()
-            if section in ("refines", "serves"):
-                reg[section].append(body.lstrip("- ").strip())
-            elif section in ("ids", kb_lib.STAMP_KEY):  # 한정 이름에 `:` 가 있으므로 마지막 `: ` 에서 가른다 — IRI 에는 `: ` 가 없다
-                k, sep, v = body.rpartition(": ")
-                if sep:
-                    reg[section][k.strip()] = v.strip()
-            elif section == QUERY_REFINES_KEY:  # `query:<stem>: [<IRI>, …]` — 값은 흐름 목록 하나다
-                k, sep, v = body.rpartition(": ")
-                if sep:
-                    reg[section][k.strip()] = [x.strip() for x in v.strip().strip("[]").split(",") if x.strip()]
+            if section in REGISTRY_LIST_KEYS:
+                if not body.startswith("- "):
+                    raise ExtractError(f"{path}:{n}: `{section}` 의 항목은 `  - <IRI>` 꼴이다 — `{body}` 를 해석하지 못한다")
+                reg[section].append(body[2:].strip())
+                continue
+            # 한정 이름에 `:` 가 있으므로 마지막 `: ` 에서 가른다 — IRI 에는 `: ` 가 없다
+            k, sep, v = body.rpartition(": ")
+            if section not in REGISTRY_MAP_KEYS or not sep:
+                raise ExtractError(f"{path}:{n}: 들여쓴 줄 `{body}` 가 목록·사상 키 아래가 아니거나 `<키>: <값>` 꼴이 아니다")
+            if section in QUERY_ONLY_KEYS:  # `query:<stem>: [<IRI>, …]` — 값은 흐름 목록 하나다
+                reg[section][k.strip()] = [x.strip() for x in v.strip().strip("[]").split(",") if x.strip()]
+            else:
+                reg[section][k.strip()] = v.strip()
             continue
         key, _, val = line.partition(":")
         key, val = key.strip(), val.strip()
-        section = key if key in ("refines", "serves", QUERY_REFINES_KEY, "ids", kb_lib.STAMP_KEY) else ""
-        if key in reg and not section:
+        if key not in reg:
+            raise ExtractError(f"{path}:{n}: 모르는 최상위 키 `{key}` 다 — 등록부의 키는 "
+                               + " · ".join(f"`{k}`" for k in (*REGISTRY_SCALAR_KEYS, *REGISTRY_LIST_KEYS, *REGISTRY_MAP_KEYS))
+                               + " 이다. 철자를 고친다 (말없이 버리면 그 내용이 생성 항목에서 빠진다)")
+        section = key if key in REGISTRY_LIST_KEYS + REGISTRY_MAP_KEYS else ""
+        if section and val not in ("", "[]" if section in REGISTRY_LIST_KEYS else "{}"):
+            raise ExtractError(f"{path}:{n}: `{key}` 의 값은 다음 줄부터의 들여쓴 항목이다 — 같은 줄의 `{val}` 는 "
+                               f"해석하지 않는다 (비면 `" + ("[]" if section in REGISTRY_LIST_KEYS else "{}") + "`)")
+        if not section:
             reg[key] = val
     return reg
 
 
 def dump_registry(reg: dict) -> str:
     out = [REGISTRY_HEAD.format(package=reg["package"])]
-    for k in ("source", "resource", "package", kb_lib.LAYER_KEY, "at", "source_hash"):
+    for k in REGISTRY_SCALAR_KEYS:
         out.append(f"{k}: {reg[k]}")
     for k in ("refines", "serves"):
         out.append(f"{k}:" + ("" if reg[k] else " []"))
         out += [f"  - {v}" for v in reg[k]]
-    if reg.get(QUERY_REFINES_KEY):  # 선택 키 — 비면 쓰지 않는다
-        out.append(f"{QUERY_REFINES_KEY}:")
-        out += [f"  {k}: [{', '.join(v)}]" for k, v in sorted(reg[QUERY_REFINES_KEY].items())]
+    if reg.get(ASSUMES_KEY):  # 선택 키 — 비면 쓰지 않는다
+        out.append(f"{ASSUMES_KEY}:")
+        out += [f"  - {v}" for v in reg[ASSUMES_KEY]]
+    for qk in QUERY_ONLY_KEYS:  # 선택 키 — 비면 쓰지 않는다
+        if reg.get(qk):
+            out.append(f"{qk}:")
+            out += [f"  {k}: [{', '.join(v)}]" for k, v in sorted(reg[qk].items())]
     tested = reg.get(kb_lib.STAMP_KEY) or {}
     out.append(f"{kb_lib.STAMP_KEY}:" + ("" if tested else " {}"))
     out += [f"  {k}: {tested[k]}" for k in ("rev", "at", "source_hash") if tested.get(k)]
@@ -202,6 +234,12 @@ class Chunk:
         self.fname, self.qname, self.iri = fname, qname, iri
         self.title_ko, self.title, self.body = title_ko, title, body
         self.links: dict = {}
+        self.assumes: list[str] = list(DEFAULT_ASSUMES)
+
+
+def composed_assumes(*own: list[str]) -> list[str]:
+    """생성 항목의 가정 — 고유 가정(인자 순서)을 앞에, DEFAULT_ASSUMES 를 뒤에 두고 중복을 뺀다 (Q256-a′)."""
+    return list(dict.fromkeys([a for lst in own for a in lst] + list(DEFAULT_ASSUMES)))
 
 
 def source_lang(src_rel: str) -> str:
@@ -224,6 +262,7 @@ def build_module(src_rel: str, lines: list[str], head_end: int, ids, reg: dict) 
     c = Chunk("module.md", MODULE_QNAME, ids.get(MODULE_QNAME, CHUNK_IRI), f"파일 {src_rel}", f"file {src_rel}", body)
     # 링크는 파일 항목의 것이다 (p7-code-links-on-file-composite) — 함수를 고치거나 쪼개도 링크가 움직이지 않는다
     c.links = {"refines": reg["refines"], "serves": reg["serves"]}
+    c.assumes = composed_assumes(reg[ASSUMES_KEY])
     return c
 
 
@@ -260,7 +299,7 @@ def previous_bodies(pkg_dir: Path) -> dict:
 
 def render(c: Chunk, reg: dict, at: str = "") -> str:
     fm = [f"id: {c.iri}", "type: artifact", "level: executable", f"title_ko: {c.title_ko}", f"title: {c.title}",
-          "status: stable", f"sources: [{{resource: {reg['resource']}}}]", "assumes: [" + ", ".join(DEFAULT_ASSUMES) + "]",
+          "status: stable", f"sources: [{{resource: {reg['resource']}}}]", "assumes: [" + ", ".join(c.assumes) + "]",
           f"generated: {{by: {kb_lib.EXTRACT_ACTOR}, at: {at or reg['at']}}}"]
     if reg.get(kb_lib.LAYER_KEY):  # 서비스 층 — 등록부가 소스 하나의 층을 선언하고 그 선언이 생성 단위 지식 전부(모듈·질의 항목)로
         fm.append(f"{kb_lib.LAYER_KEY}: {reg[kb_lib.LAYER_KEY]}")  # 옮겨진다. 도구는 프로세스 층의 실행 표면이다 (p0-service-is-a-three-layer-wiki)
@@ -319,10 +358,12 @@ def previous_query_hashes(pkg_dir: Path) -> dict[str, str]:
 def build_queries(src_rel: str, texts: dict[str, list[str]], ids, reg: dict) -> list[Chunk]:
     """질의 단위 지식들 — 파일 전체가 인용 하나이고 링크는 단위 지식마다 붙는다. 질의 파일이 곧 링크의 자리다."""
     per_query = reg.get(QUERY_REFINES_KEY) or {}
-    unknown = sorted(set(per_query) - set(texts))
-    if unknown:
-        raise ExtractError(f"{src_rel}: 등록부 `{QUERY_REFINES_KEY}` 의 키 {', '.join(unknown)} 가 디렉토리의 질의가 아니다 — "
-                           f"키는 `query:<질의 파일 stem>` 이다")
+    per_query_assumes = reg.get(QUERY_ASSUMES_KEY) or {}
+    for qk, table in ((QUERY_REFINES_KEY, per_query), (QUERY_ASSUMES_KEY, per_query_assumes)):
+        unknown = sorted(set(table) - set(texts))
+        if unknown:
+            raise ExtractError(f"{src_rel}: 등록부 `{qk}` 의 키 {', '.join(unknown)} 가 디렉토리의 질의가 아니다 — "
+                               f"키는 `query:<질의 파일 stem>` 이다")
     out = []
     for q, lines in texts.items():
         stem = q.split(":", 1)[1]
@@ -330,6 +371,7 @@ def build_queries(src_rel: str, texts: dict[str, list[str]], ids, reg: dict) -> 
                 f"질의 파일 하나가 단위 지식 하나이므로 링크와 가정의 자리가 이 단위 지식이다.", ""] + quote(lines, QUERY_LANG)
         c = Chunk(f"{stem}.md", q, ids.get(q, CHUNK_IRI), f"질의 {stem} ({src_rel})", f"query {stem} in {src_rel}", body)
         c.links = {"refines": list(dict.fromkeys(reg["refines"] + per_query.get(q, []))), "serves": reg["serves"]}
+        c.assumes = composed_assumes(reg[ASSUMES_KEY], per_query_assumes.get(q, []))
         out.append(c)
     return out
 
@@ -460,9 +502,10 @@ def main() -> int:
             ids = resolve(reg, names, hashes, pkg_dir, a.check, previous_query_hashes(pkg_dir))
             chunks = build_queries(src_rel, texts, ids, reg)
         else:
-            if reg[QUERY_REFINES_KEY]:
-                raise ExtractError(f"{reg_path}: `{QUERY_REFINES_KEY}` 는 질의 디렉토리 등록부의 키다 — 이 소스의 링크 자리는 "
-                                   f"모듈 항목 하나이므로 `refines` 에 적는다 (p7-code-links-on-file-composite)")
+            for qk, file_key in ((QUERY_REFINES_KEY, "refines"), (QUERY_ASSUMES_KEY, ASSUMES_KEY)):
+                if reg[qk]:
+                    raise ExtractError(f"{reg_path}: `{qk}` 는 질의 디렉토리 등록부의 키다 — 이 소스의 링크·가정 자리는 "
+                                       f"모듈 항목 하나이므로 `{file_key}` 에 적는다 (p7-code-links-on-file-composite)")
             ids = resolve(reg, [MODULE_QNAME], {}, pkg_dir, a.check)
             chunks = [build_module(src_rel, lines, head_end, ids, reg)]
     except ExtractError as e:
