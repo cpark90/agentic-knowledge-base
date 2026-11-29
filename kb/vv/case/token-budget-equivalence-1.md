@@ -7,7 +7,7 @@ former_title_ko: ["본문이 상한 1092토큰을 넘는 고정물이 chunk_lint
 title: A fixture whose body exceeds the 1092-token limit is rejected by chunk_lint as FAIL [chunk] while token_budget_test and the three lint gates over committed chunks pass
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:case_gen, at: 2026-10-25T14:28:16+09:00}
 verified: [{by: process:case_gen, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/07d19d32-971d-4e08-89c4-f4d985d4471b]

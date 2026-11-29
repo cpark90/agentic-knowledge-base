@@ -6,7 +6,7 @@ title_ko: 서식이 생성기마다 갈리면 문서마다 읽는 법을 다시 
 title: When form diverges per generator, each document must be learned anew
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-generated-document-standards}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-dependency-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-06T10:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}]
 layer: methodology

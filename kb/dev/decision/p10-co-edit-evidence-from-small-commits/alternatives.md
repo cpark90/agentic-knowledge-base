@@ -6,7 +6,7 @@ title_ko: 상한 없는 추출과 밀폐 빌드 안의 git 읽기와 동시 편�
 title: Unbounded extraction, reading git inside the hermetic build, and not using co-edit are not taken
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-host-env-isolated, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:40:23+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:40:23+09:00}]
 layer: methodology

@@ -18,7 +18,8 @@
   증거  `run_evidence` 는 판정 로그의 쌍 행을 판정 증거로 읽는다 — (−,−) 쌍도 후보(invalid 아님)이고, 입력 해시값이 지금 파일과 다른 행(낡은
         판정)과 이미 확정된 쌍의 행은 증거를 내지 않는다
   판정  `judge --pairs` 는 미끼 행을 로그에 넣지 않고 검출률(음성에 no, 양성에 yes)만 세고, 판정지 뒤에 본문이 바뀐 쌍은 행을 내지 않으며,
-        기록은 질문마다 로그와 쌍마다 결과 주석 하나(파일 이름에 쌍 해시값 앞 8자, `targets:` 에 두 IRI)를 쓴다. 로그는 shape 를 지킨다
+        기록은 질문마다 로그와 쌍마다 결과 주석 하나(파일 이름에 쌍 해시값 앞 8자, `targets:` 에 두 IRI)를 쓴다. 로그는 shape 를 지킨다.
+        새 로그와 주석의 `assumes:` 는 토크나이저 고정 성립과 단위 지식 규약을 이 순서로 갖는다(Q250-a)
   수준  (task 0362, Q185) 기록 저장소(`--into`)에서 앵커가 묘비이면 결과 주석은 살아 있는 다른 끝점의 수준을, 앵커가 살아 있으면
         그 저장소의 앵커 수준을 물려받는다 — 판정지 트리의 수준이 아니다
 보정 (task 0369, Q186-b) — `belief_calibration` 의 Platt 보정과 하나씩 빼는 교차 검증(LOO)을 손으로 계산되는 표본으로 본다.
@@ -333,6 +334,8 @@ def judgement_pairs(tmp: Path, vocab: str) -> list[str]:
             fails.append(f"쌍 판정: {lg.name} 이 새 머리(`입력 해시값` 열)를 쓰지 않는다 — 전환 시각 뒤의 기록이다 (Q161-a)")
         if any(kb_lib.parse_pair_target(r["대상"]) is None for r in kb_lib.judge_log_rows(text)):
             fails.append(f"쌍 판정: {lg.name} 의 대상 열이 쌍 꼴이 아니다")
+        if f"assumes: [{ID}asm-tokenizer-lock-holds, {ID}asm-chunk-conventions]" not in text:
+            fails.append(f"쌍 판정: {lg.name} 의 assumes 가 토크나이저 고정 성립 + 단위 지식 규약이 아니다 (Q250-a)")
     want = {f"{kb_lib.JUDGE_LOG_PREFIX}{e['question'].lower()}-pair-{e['fingerprint'][:8]}.md" for e in entries[:2]}
     if {v.name for v in verdicts} != want:
         fails.append(f"쌍 판정: 결과 주석이 쌍마다 하나가 아니다 — {sorted(v.name for v in verdicts)}")
@@ -340,6 +343,8 @@ def judgement_pairs(tmp: Path, vocab: str) -> list[str]:
         text = v.read_text(encoding="utf-8")
         if f"targets: [{ID}fx-ja, {ID}fx-jb]" not in text and f"targets: [{ID}fx-jc, {ID}fx-jd]" not in text:
             fails.append(f"쌍 판정: {v.name} 의 targets 가 두 IRI 가 아니다")
+        if f"assumes: [{ID}asm-tokenizer-lock-holds, {ID}asm-chunk-conventions]" not in text:
+            fails.append(f"쌍 판정: {v.name} 의 assumes 가 토크나이저 고정 성립 + 단위 지식 규약이 아니다 (Q250-a)")
     return fails
 
 
@@ -415,6 +420,9 @@ def judgement_supersede(tmp: Path) -> list[str]:
     for k in ("pair-other-judge", "single-judge-b", "pair-deprecated", "new-pair"):
         if (vd / f"{k}.md").read_text(encoding="utf-8") != olds[k]:
             fails.append(f"재판정 닫기: {k} 가 바뀌었다 — (나)·(다)·(라)는 건드리지 않는다")
+    for path, text in planned:  # 새 결과 주석(쌍 · 단일)은 토크나이저 고정 성립을 기본 가정 앞에 갖는다 (Q250-a)
+        if f"assumes: [{ID}asm-tokenizer-lock-holds, {ID}asm-chunk-conventions]" not in text:
+            fails.append(f"재판정 닫기: 새 주석 {path.stem} 의 assumes 가 토크나이저 고정 성립 + 단위 지식 규약이 아니다 (Q250-a)")
     return fails
 
 

@@ -6,7 +6,7 @@ title_ko: 논리 시나리오 자극 — 저작 산문 상한 경계에 놓인 �
 title: Logical scenario stimulus — checking two committed fixtures placed on the authored-prose limit boundary
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}
 verified: [{by: vnv/claude-sonnet-5-5, at: 2026-10-24T06:09:02+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T00:43:01+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-25T14:28:16+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/14414342-1e2f-4f00-a100-8c18642d0ebd]

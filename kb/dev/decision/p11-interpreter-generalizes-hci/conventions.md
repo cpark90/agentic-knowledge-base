@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 인터프리터는 hci를 일반화해 외부
 title: Normative-document conventions — The interpreter generalizes hci to carry communication between external parties and the orchestrator, and hci is its user-facing sub-role
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit, https://agentic-knowledge-base.dev/id/asm-offline-after-fetch, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T17:17:21+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T17:17:21+09:00}]
 layer: methodology

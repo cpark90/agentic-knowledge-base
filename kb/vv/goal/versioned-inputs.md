@@ -7,7 +7,7 @@ title_ko: 체계 밖에서 오는 입력은 선언되고 버전이 고정되어�
 title: An input from outside the system must be declared and pinned to a version
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-dependency-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: vnv/claude-fable-5-1, at: 2026-09-19T15:40:00+09:00}
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/d48f87c5-7224-4e99-b3e1-efa4f8f114ef]
 ---

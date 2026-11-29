@@ -7,6 +7,7 @@
 루트이므로 케이스·검증기가 적은 상대 경로가 그 자리에서 풀린다.
   all       선택 없이 돈다 — 종료 0. 보고에 검증기 절이 있고 `fx-verifier` 가 pass, `fx-idle` 은 실행 대상 밖으로 센다.
             실행 기록(`--record`, 임시 트리 안)에 검증기 표가 케이스 표와 따로 있고 run_evidence 의 표 읽기는 케이스 행만 읽는다
+  (공통)    새 실행 기록의 `assumes:` 가 bazel 툴체인 · 밀폐 실행 · 단위 지식 규약을 이 순서로 갖는다 (Q254-a)
   case      `--case fx-case` 만 — 보고·기록에 검증기 절·표가 없다(케이스만의 꼴 그대로)
   verifier  `--verifier fx-verifier` 만 — 케이스 0 · 검증기 pass 로 종료 0
 사용: vv_run_fixture_test.py --case all|case|verifier
@@ -27,6 +28,8 @@ from tools import kb_lib, run_evidence, vv_run
 FIXTURE = Path("defs/tests/vv_run")
 RESIDENCY = Path("defs/kb.bzl")
 VERIFIER_HEAD = "## 검증기 —"
+# 새 실행 기록의 가정 줄 — 고유 가정(툴체인·밀폐 실행)을 기본 가정 앞에 둔다. 실행기 상수를 되읽지 않고 기대를 따로 적는다 (Q254-a)
+ASSUMES_LINE = f"assumes: [{kb_lib.ID}asm-bazel-toolchain, {kb_lib.ID}asm-host-env-isolated, {kb_lib.ID}asm-chunk-conventions]"
 
 
 def run(root: Path, argv: list[str]) -> tuple[int, str]:
@@ -54,6 +57,12 @@ def record_of(root: Path) -> str:
     return kb_lib.chunk_body(runs[-1].read_text(encoding="utf-8")) if runs else ""
 
 
+def head_of(root: Path) -> list[str]:
+    """임시 트리에 쓰인 실행 기록 하나의 frontmatter 줄 목록."""
+    runs = sorted((root / vv_run.RUN_DIR).glob("run-*.md"))
+    return runs[-1].read_text(encoding="utf-8").split("\n---", 1)[0].splitlines() if runs else []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", required=True, choices=("all", "case", "verifier"))
@@ -68,6 +77,8 @@ def main() -> int:
     errs = [f"종료 코드 {code} ≠ 기대 0"] if code != kb_lib.EXIT_OK else []
     if not body:
         errs.append("실행 기록이 임시 트리에 없다")
+    elif ASSUMES_LINE not in head_of(root):
+        errs.append(f"실행 기록의 assumes 가 bazel 툴체인 · 밀폐 실행 · 단위 지식 규약 순서가 아니다 (`{ASSUMES_LINE}`, Q254-a)")
     elif kb_lib.RUN_CASE_TABLE_HEADER not in body or kb_lib.RUN_CASE_TABLE_HEADER_OLD in body:
         errs.append(f"실행 기록의 테스트 케이스 표 머리가 새 머리(`{kb_lib.RUN_CASE_TABLE_HEADER}`)가 아니다 — 전환 시각 뒤의 기록이다 (Q161-a)")
     verifier_row = "| `fx-verifier` | 1 실행 · 0 건너뜀 | pass |"

@@ -73,7 +73,7 @@ GENERATOR = kb_lib.JUDGE_GENERATOR
 PROFILE_DIR = kb_lib.JUDGE_PROFILE_DIR
 SHAPES = kb_lib.JUDGE_QUESTION_SHAPES
 ODD_IRI = str(ID["odd-agentic-knowledge-base"])
-ASSUMPTIONS = [str(ID[a]) for a in kb_lib.JUDGE_ASSUMPTIONS]  # 단위 지식 규약 — 판정 서비스 가정은 도입이 되돌려져 없다 (2026-09-30)
+ASSUMPTIONS = [str(ID[a]) for a in kb_lib.JUDGE_ASSUMPTIONS]  # 토크나이저 고정 성립 + 단위 지식 규약 (Q250-a) — 판정 서비스 가정은 도입이 되돌려져 없다 (2026-09-30)
 # 로그 한 파일의 상한은 **토큰**이고 단일 정의 위치는 `kb_lib.BODY_TOKEN_LIMITS` 다 (결정 p1-chunk-unit-is-tokens).
 # 판정 행 수로 자르지 않는다 — 행의 길이가 질문·판정자·값에 따라 달라 행 수는 크기를 뜻하지 않는다. `split_rows`
 # 가 묶음을 실제로 렌더해 재고, 그래서 새로 쓰는 로그는 게이트(`chunk`)를 통과한다.

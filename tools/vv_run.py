@@ -85,7 +85,10 @@ KINDS = {"case": CASE_DIR, "verifier": VERIFIER_DIR}
 RUN_DIR = kb_lib.VV_RUN_DIR
 GENERATOR = kb_lib.RUN_GENERATOR
 ODD_IRI = str(ID["odd-agentic-knowledge-base"])  # 관측의 출처 — ODD 개체 (assume_check 와 같은 sources)
-ASSUMPTIONS = [str(ID["asm-bazel-toolchain"]), str(ID["asm-chunk-conventions"])]  # 실행은 bazel 툴체인과 단위 지식 규약을 전제한다
+# 실행은 bazel 툴체인과 밀폐 실행, 단위 지식 규약을 전제한다. 고유 가정을 기본 가정 앞에 둔다(기본 가정 후 좁힘). 밀폐 실행은 결정
+# p8-verifier-env-isolation 의 결론("밀폐 예외를 받지 않는다", 밀폐 예외는 호스트 환경의 상속 `env_inherit` 이다)에서 온다 —
+# 실행기가 호스트 환경을 걷어내고 실행한다는 전제 위에서 실행 기록과 라운드 기록이 나온다 (유저 답 Q254-a)
+ASSUMPTIONS = [str(ID["asm-bazel-toolchain"]), str(ID["asm-host-env-isolated"]), str(ID["asm-chunk-conventions"])]
 WAIVERS = "docs/waivers.md"  # 면제 선언의 원본 — 코드에 숨기지 않고 표 하나에 적는다 (kb_lib.load_waivers)
 # 실행 기록 한 파일의 행 수 상한 — 읽는 비용을 위한 생성기의 자기 제한이다. 단위 지식 크기의 상한이 아니다:
 # 그것은 토큰이고 단일 정의 위치는 kb_lib.BODY_TOKEN_LIMITS 다 (결정 p1-chunk-unit-is-tokens)

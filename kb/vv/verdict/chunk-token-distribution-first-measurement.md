@@ -7,7 +7,7 @@ former_title_ko: ["토큰 분포 첫 실측이 결정의 초과 수를 그대로
 title: The first token-distribution measurement reproduces the decision's overage counts
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 targets: [https://agentic-knowledge-base.dev/id/chunk/7afd759f-26b1-4ad8-8edb-abc971dc4393]
 generated: {by: vnv/claude-opus-5-5, at: 2026-10-25T13:46:23+09:00}
 ---

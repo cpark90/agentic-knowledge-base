@@ -39,6 +39,18 @@ id:asm-concurrent-agents-within-limit a agt:Assumption ;
     rdfs:label "concurrent agents within limit"@en , "동시 에이전트 한도 성립"@ko ;
     agt:proposition "동시 에이전트 수 조건이 성립한다 — 깨지면 역할별 최대 동시 실행 수 합의 검사와 세션 수를 그 한도로 정한 결정이 무효다" ;
     agt:refersTo id:cond-concurrent-agents .
+id:asm-dependency-lock-holds a agt:Assumption ;
+    rdfs:label "dependency lock holds"@en , "의존성 고정 성립"@ko ;
+    agt:proposition "의존성 고정 조건(파이썬 의존 전체 폐포 해시 고정)이 성립한다 — 깨지면 판정 도구의 재현성 근거와 의존을 늘리지 않는다는 전제로 고른 설계가 무효다" ;
+    agt:refersTo id:cond-dependency-lock .
+id:asm-offline-after-fetch a agt:Assumption ;
+    rdfs:label "offline after initial fetch"@en , "최초 fetch 뒤 오프라인 성립"@ko ;
+    agt:proposition "네트워크 조건(최초 fetch 때만 BCR·PyPI 접근)이 성립한다 — 깨지면 네트워크를 쓰지 않는다는 전제로 고른 설계가 무효다" ;
+    agt:refersTo id:cond-network .
+id:asm-host-env-isolated a agt:Assumption ;
+    rdfs:label "host environment isolated"@en , "밀폐 실행 성립"@ko ;
+    agt:proposition "호스트 환경 상속 조건(HOME을 물려받는 테스트 타깃 상한)이 성립한다 — 깨지면 검증기 격리와 재현 실행의 근거, 밀폐 빌드 밖 입력을 빌드 밖에서 읽게 한 설계가 무효다" ;
+    agt:refersTo id:cond-host-env-inherit .
 
 # V&V 프로파일의 규칙성 가정 셋 — 위험 분석 G1~G6 의 전제 (유저 승인 2026-09-29, 항목 vv-profile-hazards).
 # 프로파일에서 파생되는 kb/vv/ 청크가 assumes: 로 이것을 참조하는 것이 등록이다. A3 은 참조 저장소가 반증한 형태에서 뽑았다.

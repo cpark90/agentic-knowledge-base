@@ -7,8 +7,8 @@ source: tools/judge.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-judge
 package: kb/dev/artifact/judge
 layer: process
-at: 2026-11-27T18:25:23Z
-source_hash: 1c74be77afeeb881
+at: 2026-11-28T13:28:02Z
+source_hash: 5ef8a7aa0b3c6dc4
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/d3023605-893e-42fb-a22a-3cd1241e45b0
 serves: []

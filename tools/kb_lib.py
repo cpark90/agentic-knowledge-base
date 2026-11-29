@@ -1141,9 +1141,11 @@ JUDGE_AGREEMENT = ("일치", "불일치", "해당 없음")  # `일치` 열의 �
 # 미끼 검출 결과는 로그 본문의 한 줄이고 이 접두로 시작한다 (agt:decoyResult)
 JUDGE_LOG_SHAPES = "kb/ontology/shapes/confidence-threshold-shapes.ttl"
 JUDGE_LOG_DECOY = "미끼 검출 결과 — "
-# 판정 로그·결과 주석이 `assumes:` 로 참조하는 가정 (kg/base-kg.ttl). 단위 지식 규약 하나뿐이다 — 판정 서비스 가정
-# (`asm-judge-service`)은 서비스 도입 자체가 되돌려져 2026-09-30에 뺐다(handoff/judge-without-service-2026-09-30.md)
-JUDGE_ASSUMPTIONS = ("asm-chunk-conventions",)
+# 판정 로그·결과 주석이 `assumes:` 로 참조하는 가정 (kg/base-kg.ttl). 고유 가정을 기본 가정 앞에 둔다(docs/rules.md 가정 절
+# "기본 가정 후 좁힘"). 고유 가정은 토크나이저 고정 성립이다 — 로그를 가르는 상한이 토큰이므로 계수기가 기록의 입력이다
+# (ODD id:cond-tokenizer-lock, 유저 답 Q250-a). 이 값은 앞으로 쓰는 기록에만 들어가고 이미 있는 append-only 기록은 고치지 않는다.
+# 판정 서비스 가정(`asm-judge-service`)은 서비스 도입 자체가 되돌려져 2026-09-30에 뺐다(handoff/judge-without-service-2026-09-30.md)
+JUDGE_ASSUMPTIONS = ("asm-tokenizer-lock-holds", "asm-chunk-conventions")
 JUDGE_FINGERPRINT = re.compile(r"^[0-9a-f]{64}$")           # 입력 해시값 = 입력 바이트의 sha256
 JUDGE_CONFIDENCE = re.compile(r"^(?:0(?:\.\d+)?|1(?:\.0+)?)$")  # 확신도 = 0 이상 1 이하의 십진 표기
 

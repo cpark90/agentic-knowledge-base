@@ -8,7 +8,7 @@ former_title_ko: ["카탈로그의 역할은 저마다 스코프와 읽기 plane
 title: Each role in the catalog must have a scope and read planes, must not share a write plane, and must stay within the concurrency bound
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}
 verified: [{by: vnv/claude-sonnet-5, at: 2026-10-01T18:00:07+09:00}, {by: vnv/claude-opus-5-5, at: 2026-10-24T22:39:25+09:00}]
 derivesFrom: [https://agentic-knowledge-base.dev/id/chunk/5fa5f214-c074-42b7-b2a1-fadba6620193]
