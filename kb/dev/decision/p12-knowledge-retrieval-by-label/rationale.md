@@ -6,7 +6,7 @@ title_ko: 앵커 수 × k로 상한되어 지식 베이스 크기와 무관하�
 title: Bounded by anchors times k, the loop is independent of knowledge base size
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}
 part_of: https://agentic-knowledge-base.dev/id/composite/5133b9c7-e45d-462d-ad99-20e3b49ef15c
 ---

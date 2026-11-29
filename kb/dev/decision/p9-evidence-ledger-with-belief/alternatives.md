@@ -6,7 +6,7 @@ title_ko: 증거 기록을 그대로 두는 안과 확정을 믿음 정도의 �
 title: Keeping the ledger unchanged, or settling by a belief threshold
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:22:01+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:22:01+09:00}]
 layer: methodology

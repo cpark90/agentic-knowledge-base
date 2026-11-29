@@ -23,6 +23,12 @@ AGT = kb_lib.AGT  # 네임스페이스의 단일 정의 위치는 kb_lib (STYLEG
 ID = kb_lib.ID
 PROV = kb_lib.PROV
 DEFAULT_ASSUMPTION = ID["asm-chunk-conventions"]  # 기본 가정 (dependency-graph-design §6 "기본 가정 후 좁힘", docs/rules.md 가정 절)
+# append-only 기록 — 기본 가정 지표의 분모·분자에서 뺀다(유저 답 Q247-a: 목표는 "append-only 기록 제외 0"). 기록은 고치지 않으므로
+# 좁힐 수 없다(r-026 · p0-run-is-an-append-only-memory-chunk). 그래프에서의 판정: 지식 종류(첫 rdf:type)가 `agt:MemoryChunk` 인 것
+# 전부(실행 기록·판정 로그·관측)와, `agt:generatedBy` 가 판정자(kb_lib.JUDGE_GENERATOR)인 `agt:AnnotationChunk`(판정 결과 주석 — judge 는
+# 재판정 때 앞 주석을 deprecated 로 닫을 뿐 값·본문을 고치지 않는다, Q209-a)
+APPEND_ONLY_PLANES = ("memory",)
+APPEND_ONLY_ANNOTATION_GENERATORS = (kb_lib.JUDGE_GENERATOR,)
 LINKS = list(kb_lib.TRACE_LINKS)  # 추적 링크 잎의 단일 정의 위치는 kb_lib (STYLEGUIDE §7) — 링크 밀도·TIM 이 보는 집합이다.
 # 연결 성분은 여기에 구성 관계와
 # `prov:specializationOf` 를 더한 `kb_lib.LINKAGE_PREDICATES` 를, CQ20 후방 추적은 `kb_lib.ASCRIPTION_PREDICATES` 를 본다
@@ -389,7 +395,7 @@ def fixed_sentence_coverage(a, live, plane, parts, siblings):
 def assumption_facts(g, live, plane):
     """기본 가정만 가진 단위 지식 수와 가정 개체·판정 술어 등급 분포·관측 수를 돌려준다."""
     # 가정 — 기본 가정만 가진 단위 지식 (좁힘 진행률의 역수, docs/rules.md 가정 절)
-    default_only = sum(1 for c in live if set(g.objects(c, AGT.assumes)) == {DEFAULT_ASSUMPTION})
+    default_only = {c for c in live if set(g.objects(c, AGT.assumes)) == {DEFAULT_ASSUMPTION}}
     # 4단계 대리 (14.1 정정본: 무효화 이력 · 판정 술어 등급 · 인위 파괴 실험) — 판정 술어는 참조 조건 판정의 연언이라 등급은 참조 조건
     # 등급(ODD agt:verificationGrade)의 최저다 (tools/assume_check.py 와 같은 정의). 무효화 이력은 `memory` 지식 종류의 관측 수다
     assumptions = sorted(g.subjects(RDF.type, AGT.Assumption), key=str)
@@ -400,7 +406,19 @@ def assumption_facts(g, live, plane):
     grade_ab = sum(v for k, v in grade_dist.items() if k in "AB")
     observations = [c for c in live if plane[c] == "memory"]
     obs_recorded = sum(1 for c in observations if str(next(g.objects(c, AGT.generatedBy), "")) == kb_lib.ASSUME_CHECK_GENERATOR)
-    return default_only, assumptions, grade_dist, grade_ab, observations, obs_recorded
+    return append_only_split(g, live, plane, default_only), assumptions, grade_dist, grade_ab, observations, obs_recorded
+
+
+def append_only_split(g, live, plane, default_only):
+    """기본 가정 지표의 셈 — append-only 기록(APPEND_ONLY_PLANES · APPEND_ONLY_ANNOTATION_GENERATORS)을 뺀 분자·분모와 뺀 수 (Q247-a)."""
+    def append_only(c):
+        return plane[c] in APPEND_ONLY_PLANES or (
+            plane[c] == "annotation" and str(next(g.objects(c, AGT.generatedBy), "")) in APPEND_ONLY_ANNOTATION_GENERATORS)
+    records = {c for c in live if append_only(c)}
+    return {"num": len(default_only - records), "den": len(live - records), "records": len(records),
+            "records_default": len(default_only & records),
+            "memory": sum(1 for c in records if plane[c] in APPEND_ONLY_PLANES),
+            "judge": sum(1 for c in records if plane[c] not in APPEND_ONLY_PLANES)}
 
 
 # ── V&V KB ────────────────────
@@ -761,7 +779,10 @@ def render_tail_sections(g, pct, live, link_count, hist, reqs, reach, ascribed, 
           "`prov:specializationOf`. 멈춘 수준은 전방이 요구에서 내려가 닿은 가장 낮은 수준, 후방이 거슬러 올라 닿은 가장 높은 수준이다 (유저 결정 Q243-a)"]
     o += ["", "## 가정 · 신뢰 등급", "",
           f"- `assumes` 링크 {assumes} · 가정 개체 {sum(1 for _ in g.subjects(RDF.type, AGT.Assumption))}",
-          f"- 기본 가정만 가진 단위 지식(`assumes` 대상이 `id:asm-chunk-conventions` 하나뿐인 살아 있는 단위 지식): **{pct(default_only, len(live))}** (좁힘 진행률의 역수 — 목표 0)",
+          f"- 기본 가정만 가진 단위 지식(`assumes` 대상이 `id:asm-chunk-conventions` 하나뿐인 살아 있는 단위 지식, append-only 기록 제외): "
+          f"**{pct(default_only['num'], default_only['den'])}** (좁힘 진행률의 역수 — 목표 append-only 기록 제외 0, 유저 답 Q247-a). "
+          f"분모·분자에서 뺀 append-only 기록 {default_only['records']}개(그중 기본 가정만 가진 것 {default_only['records_default']}개) — "
+          f"`memory` {default_only['memory']}개 · 판정 결과 주석(`generated.by` `{kb_lib.JUDGE_GENERATOR}` 인 `annotation`) {default_only['judge']}개",
           f"- 생성자: " + " · ".join(f"`{k}` {v}" for k, v in gen.most_common()) + f" · **사람 검토(`human:`) {human}건**",
           ""]
     return o

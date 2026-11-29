@@ -7,7 +7,7 @@ former_title_ko: ["청크 IRI가 앵커다 — 드리프트가 청크 안에 갇
 title: The chunk IRI is the anchor; drift is confined inside the chunk
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0077-chunk-iri-is-the-anchor.md, id: https://agentic-knowledge-base.dev/id/chunk-d0077, title_ko: "청크 IRI가 앵커다 — 앵커 드리프트를 청크 안에 가둔다", title: "The chunk IRI is the anchor - drift is confined inside the chunk"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-06T01:13:52+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/33419d0a-16bb-46ee-b5c0-7a84026523fd, https://agentic-knowledge-base.dev/id/chunk/90fc2df7-0a74-43fe-9c8f-546c7afdf1d3]

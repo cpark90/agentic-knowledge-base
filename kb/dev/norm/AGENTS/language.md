@@ -6,7 +6,7 @@ title_ko: AGENTS.md 절 — 언어 정책
 title: AGENTS.md section — language policy
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:14:52+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/1267fef2-8d09-45ef-94f3-ee31ceaafac9

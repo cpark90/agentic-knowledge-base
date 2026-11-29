@@ -6,7 +6,7 @@ title_ko: docs/rules.md 절 개체 IRI 접두사의 이어짐 — IRI는 불투�
 title: docs/rules.md entity IRI prefix section continued — IRIs stay opaque
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:17:27+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/954d3726-b41f-4726-ad15-f08f92b66d6c

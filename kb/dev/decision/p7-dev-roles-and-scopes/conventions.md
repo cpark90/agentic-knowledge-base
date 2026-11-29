@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 개발 KB의 쓰기 권한은 네 역할에 �
 title: Normative-document conventions — Write access to the development KB is split across four roles; developers see only what is fixed
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T17:44:41+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]
 layer: methodology

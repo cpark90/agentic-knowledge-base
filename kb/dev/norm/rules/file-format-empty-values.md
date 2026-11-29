@@ -6,7 +6,7 @@ title_ko: docs/rules.md 절 파일 형식의 이어짐 — 세 빈 값, 슬롯 �
 title: docs/rules.md file-format section continued — three empty values, slot markers and the single definition of gate ids
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T17:24:31+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/a57b18df-3b8b-4579-a0f8-db4655159538

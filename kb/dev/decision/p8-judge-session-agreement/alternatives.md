@@ -6,7 +6,7 @@ title_ko: 판정을 전부 사람에게 두는 안·로컬 모델 확률·형식
 title: All-human judgement, local-model probabilities, and keeping only the form are rejected
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-jev-system-one}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-fable-5-1, at: 2026-09-30T14:00:00+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/abf9e76a-0b1d-42c4-b70c-f77c7902f8db

@@ -7,7 +7,7 @@ former_title_ko: ["청크는 모든 지식이 따르는 구조 규칙이고 라�
 title: The chunk is a structural discipline for all knowledge, and the label list is the first read, so a label that no longer represents its body is a wrong read
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-07T03:03:36+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]
 layer: methodology

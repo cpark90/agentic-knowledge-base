@@ -6,7 +6,7 @@ title_ko: 링크를 본문에 쓰는 안의 기각
 title: Rejecting links written in the body
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-03T17:45:00+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/2280fd28-d481-4b52-94d4-aab439be78b1

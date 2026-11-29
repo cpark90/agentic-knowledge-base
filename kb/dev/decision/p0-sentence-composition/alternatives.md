@@ -7,7 +7,7 @@ title: Bulk rewriting of existing items, gating the rules, and amending them ins
 former_title_ko: ["기존 지식 항목의 일괄 재서술과 규칙의 게이트화와 단정 서술형 결정 안의 개정은 지금 택하지 않는다"]
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-spec-writing-standard}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T00:40:22+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]
 layer: methodology

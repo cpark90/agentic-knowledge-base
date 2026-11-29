@@ -6,7 +6,7 @@ title_ko: 자기 보고 확신도는 캘리브레이션이 없으므로 판정�
 title: Self-reported confidence has no calibration, so the only ground for a verdict is agreement between independent judges
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-jev-system-one}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/abf9e76a-0b1d-42c4-b70c-f77c7902f8db

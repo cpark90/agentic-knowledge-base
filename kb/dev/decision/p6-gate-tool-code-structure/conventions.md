@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 게이트 도구는 규약 상수를 단일 �
 title: Normative-document conventions — Gate tools read convention constants from a single definition site and keep each check an independent function
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:21:56+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:24:40+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:21:56+09:00}]
 layer: methodology

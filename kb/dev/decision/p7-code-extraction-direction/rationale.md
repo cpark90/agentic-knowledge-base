@@ -6,7 +6,7 @@ title_ko: 양방향 편집은 드리프트이고 잦은 변경에는 코드 편�
 title: Bidirectional editing is drift, and under frequent change the robust choice leaves code editing untouched
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T16:57:43+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/cfdffdf2-c863-4f22-bdfc-2d58e26550be

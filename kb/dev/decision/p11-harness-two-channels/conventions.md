@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 소통은 유저 질문지와 수신함 메�
 title: Normative-document conventions — Communication runs on two channels, user questionnaires and inbox messages, and conclusions stay in the knowledge base
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-strawberry-harness}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T17:44:41+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}]
 layer: methodology

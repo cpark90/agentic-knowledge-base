@@ -112,6 +112,21 @@ kb_chunk(
 )
 
 kb_chunk(
+    name = "document-table-matches-generated",
+    src = "document-table-matches-generated.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/81ed75cb-35eb-454f-9532-a474f0a9ffe8",
+    plane = "artifact",
+    level = "executable",
+    status = "draft",
+    refines = [
+        "//kb/vv/criteria:document-table-matches-generated",
+    ],
+    verifies = [
+        "//kb/dev/artifact/doccheck:module",
+    ],
+)
+
+kb_chunk(
     name = "documents-generated",
     src = "documents-generated.md",
     iri = "https://agentic-knowledge-base.dev/id/chunk/138f5052-28ec-4070-8581-120d448d321f",
@@ -544,6 +559,7 @@ kb_bundle(
         ":criteria-before-verifies",
         ":decision-names-requirement",
         ":decision-three-chunks",
+        ":document-table-matches-generated",
         ":documents-generated",
         ":external-parties-through-interpreter",
         ":gate-judges-edits",

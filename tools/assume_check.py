@@ -57,7 +57,11 @@ DEFAULT_TTL = [*kb_lib.UNION_GRAPH_PATHS, "space/design-space.ttl"]  # 활용 �
 CHUNK_DIRS = ("kb",)  # 단위 지식 트리의 뿌리 — 옛 `chunks/` 는 지시 0192 로 지웠다
 MEMORY_DIR = "kb/dev/memory"
 ODD_IRI = str(ID["odd-agentic-knowledge-base"])  # 관측의 출처 — ODD 개체 (base-kg 에 doc- 개체가 없다)
-DEFAULT_ASSUMPTION = str(ID["asm-chunk-conventions"])
+# 관측이 `assumes:` 로 참조하는 가정 — 고유 가정을 기본 가정 앞에 더한다(docs/rules.md 가정 절 "기본 가정 후 좁힘", 유저 답 Q246-a).
+# asm-bazel-toolchain: 입력 그래프(DEFAULT_TTL)가 Bazel 생성물이고 `bazel run` 의 data 로만 놓인다(없으면 EXIT_CONFIG).
+# asm-links-only-interaction: 관측의 직접 영향·suspect 후보가 `agt:assumes` 와 링크 전파로 센 영향 집합이고, 그 가정이 거짓이면
+# "영향 집합 계산이 실제 의존을 놓친다"(kg/base-kg.ttl 의 명제). 기본 가정 asm-chunk-conventions 는 IRI↔파일 해석 때문에 남는다.
+RECORD_ASSUMPTIONS = (str(ID["asm-bazel-toolchain"]), str(ID["asm-links-only-interaction"]), str(ID["asm-chunk-conventions"]))
 GENERATOR = kb_lib.ASSUME_CHECK_GENERATOR  # 관측의 generated.by — 단일 정의 위치는 kb_lib (weave audit · metrics 가 같은 값으로 관측을 고른다)
 
 
@@ -184,7 +188,7 @@ def observation(now: datetime, cond_rows: list[dict], asms: list[dict], impact: 
     ko = f"가정 판정 {stamp}: 가정 {len(asms)} · 무효 {n_inv}"
     en = f"Assumption check {stamp}: {len(asms)} assumptions, {n_inv} invalidated"
     head = ["---", f"id: {ID}chunk/{uuid.uuid4()}", "type: memory", "level: concrete", f"title_ko: {ko}", f"title: {en}",
-            "status: stable", f"sources: [{{resource: {ODD_IRI}}}]", f"assumes: [{DEFAULT_ASSUMPTION}]",
+            "status: stable", f"sources: [{{resource: {ODD_IRI}}}]", "assumes: [" + ", ".join(RECORD_ASSUMPTIONS) + "]",
             f"generated: {{by: {GENERATOR}, at: {stamp}}}", "---"]
     act = (f"`--break {' '.join(broke_show)}` 로 조건 {len(broke)}건을 이탈로 가정한 인위 파괴 실험이다" if broke
            else "`--break` 없는 측정이다")

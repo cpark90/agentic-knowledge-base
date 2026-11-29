@@ -6,7 +6,7 @@ title_ko: 파일 tools/belief_calibration.py
 title: file tools/belief_calibration.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-belief-calibration}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-11-27T05:32:11Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/9deed62a-70ad-4a87-99a2-73c11e1a4453]

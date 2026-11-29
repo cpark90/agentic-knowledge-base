@@ -6,7 +6,7 @@ title_ko: 검증 라운드는 종료 사유를 단 명시 기록이고 정지 �
 title: A verification round is an explicit record with an end reason, and the stop rule is judged on the new defects between records
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-vv-profile-hazards}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/ee402e65-6abe-43ec-86ef-554f2ada9207]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-04T23:13:50+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:06:05+09:00}]

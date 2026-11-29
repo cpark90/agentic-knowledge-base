@@ -6,7 +6,7 @@ title_ko: 링크의 증거는 극성 있는 항목의 증거 기록이고 상태
 title: Link evidence is a ledger of signed entries read by the transition rules; a degree of belief sits alongside and only breaks ties
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T19:33:51+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T19:33:51+09:00}]
 layer: methodology

@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 링크의 증거는 증거 기록이고 상�
 title: Normative-document conventions — Link evidence is a ledger read by transition rules; belief sits alongside and only breaks ties
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:22:01+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:22:01+09:00}]
 layer: methodology

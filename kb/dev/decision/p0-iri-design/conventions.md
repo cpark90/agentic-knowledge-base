@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 지속성과 버전을 IRI 구조로 표현�
 title: Normative-document conventions — Persistence and version are expressed in the IRI structure
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:18:25+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/eb847899-2640-4bca-955a-7f511528bc1d

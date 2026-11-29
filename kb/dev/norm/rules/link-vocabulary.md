@@ -6,7 +6,7 @@ title_ko: docs/rules.md 절 traceability의 이어짐 — 링크 어휘의 확�
 title: docs/rules.md traceability section continued — link vocabulary extension and the two groups of link keys
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:17:27+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/608085a2-2251-4b82-8ccc-a5c7e6e71766

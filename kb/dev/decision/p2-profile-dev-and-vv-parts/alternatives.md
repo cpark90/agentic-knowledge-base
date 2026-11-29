@@ -6,7 +6,7 @@ title_ko: 개발 실체만 먼저 만드는 안의 기각
 title: Rejecting building the development part alone first
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-links-only-interaction, https://agentic-knowledge-base.dev/id/asm-finite-factor-types, https://agentic-knowledge-base.dev/id/asm-missing-vocabulary-is-signal, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-03T17:45:00+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/d834336a-9ec4-465b-b0e4-f44bc557677f

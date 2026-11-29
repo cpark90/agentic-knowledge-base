@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 작업은 셀프체크를 통과해야 끝나
 title: Normative-document conventions — Work ends only after the self-check, which is a passing full gate run and the regeneration of every output whose source changed
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:18:59+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:18:59+09:00}]
 layer: methodology

@@ -6,7 +6,7 @@ title_ko: 검색은 어휘 앵커로 진입해 구조로 확장하고 인덱스�
 title: Retrieval enters by vocabulary anchor and expands by structure, indexed on labels and concepts
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0152-knowledge-retrieval-by-label.md, id: https://agentic-knowledge-base.dev/id/chunk-d0152, title_ko: "검색의 인덱스는 라벨과 개념이다", title: "Retrieval is indexed by labels and concepts"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f389ae99-4988-4e0f-9ab7-81235bb9c5c8]

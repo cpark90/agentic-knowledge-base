@@ -6,7 +6,7 @@ title_ko: 개발 KB의 쓰기 권한은 네 역할에 나뉘고 developer는 확
 title: Write access to the development KB is split across four roles; developers see only what is fixed
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 layer: methodology
 verified: [{by: orchestrator/claude-opus-5, at: 2026-09-24T12:10:00+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:26:29+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]

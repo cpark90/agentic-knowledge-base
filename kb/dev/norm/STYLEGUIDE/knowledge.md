@@ -6,7 +6,7 @@ title_ko: STYLEGUIDE.md 절 — 지식 (`kb/{dev,vv}/**/*.md`)
 title: STYLEGUIDE.md section — Knowledge chunks
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T12:41:08+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/13aabe2b-eafb-483d-99b3-5f7df59be660

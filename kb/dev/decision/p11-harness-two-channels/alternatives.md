@@ -6,7 +6,7 @@ title_ko: 네 lane 유지·채팅 결정·KNOWLEDGE.md 병행·역할마다 수�
 title: Keeping four lanes, deciding in chat, a parallel KNOWLEDGE.md, an inbox per role, and tracking the channel in git are rejected
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-strawberry-harness}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-fable-5-1, at: 2026-10-03T01:30:00+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}]
 layer: methodology

@@ -7,7 +7,7 @@ former_title_ko: ["tangle·전부 한 번에·검증기 대상 규칙 완화·�
 title: Tangle, all-at-once, relaxing the verifier target rule, deferral, and extracting every function are rejected
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T16:57:43+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-06T22:18:17+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-11-28T16:59:05+09:00}]
 layer: methodology

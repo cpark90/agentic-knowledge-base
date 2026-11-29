@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 동의어는 없애지 않고 prefLabel·altL
 title: Normative-document conventions — Synonyms are registered as prefLabel, altLabel and hiddenLabel rather than eliminated
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-04T02:19:04+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/8a718aed-4f88-4847-9d00-800c0f14a0e7

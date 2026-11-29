@@ -6,7 +6,7 @@ title_ko: 규칙을 넓히는 안·둘 다 두는 안·사슬을 포기하는 �
 title: Widening the rule, keeping both, and abandoning the chain are rejected
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 part_of: https://agentic-knowledge-base.dev/id/composite/70615ceb-7f52-4c6f-ae72-3d83ab59dbe0
 ---

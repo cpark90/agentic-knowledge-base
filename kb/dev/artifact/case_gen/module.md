@@ -6,7 +6,7 @@ title_ko: 파일 tools/case_gen.py
 title: file tools/case_gen.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-case-gen}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-11-28T15:33:54Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/5ff79a30-1dc2-45e0-be42-2d793dbcf65a, https://agentic-knowledge-base.dev/id/chunk/e0c54da4-5d6f-43cf-b6c9-094548333c74]

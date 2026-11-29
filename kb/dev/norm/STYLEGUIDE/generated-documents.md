@@ -6,7 +6,7 @@ title_ko: STYLEGUIDE.md 절 — 생성 문서 (`bazel-bin/**/*.md` · 생성 트
 title: STYLEGUIDE.md section — Generated documents
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T00:46:21+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/390d6694-f163-4cd2-911e-bd351e11eaf4

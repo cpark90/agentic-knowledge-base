@@ -6,7 +6,7 @@ title_ko: 판정자는 세션이고 임계는 확신도가 아니라 일치율�
 title: The judge is a session, the threshold is agreement rather than confidence, and mechanical reduction comes first
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-jev-system-one}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/ee402e65-6abe-43ec-86ef-554f2ada9207]
 supersedes: [https://agentic-knowledge-base.dev/id/chunk/1f335a27-9cd0-47d1-9483-b9a787eaf07e]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}

@@ -511,7 +511,7 @@ python3 tools/gen_build.py --root .                                             
 |---|---|---|
 | `//kg:gate_test` 로그의 `warn [usesConcept-deprecated]` | 정상 | 결정이 폐기 용어(`agt:confidence`·`agt:counterfactualTest`)를 **서술**한다. 경고를 낸 파일은 그 로그가 적는다 |
 | `consistency` ⑥ 옛 표기 잔존 | 정상(면제) | 면제된 파일과 사유는 `waivers.md`의 게이트 id `term-drift` 행이고, 건수는 `bazel build //kb:consistency`의 요약 표가 낸다 |
-| `metrics` "기본 가정만 가진 단위 지식" | 정상(진행 지표) | 기본 가정 뒤에 좁힌다. 목표 0은 도입 4단계이고 값은 `bazel build //kg:metrics`의 가정 절이 낸다 |
+| `metrics` "기본 가정만 가진 단위 지식" | 정상(진행 지표) | 기본 가정 뒤에 좁힌다. 분모와 분자는 append-only 기록(관측과 판정 결과 주석)을 빼고, 목표는 그것을 뺀 0이다(유저 답 Q247-a). 값은 `bazel build //kg:metrics`의 가정 절이 낸다 |
 | `communities` 복합체 후보 | 정상(보고) | 후보 생성기의 출력이고 채택은 사람이 후보마다 판정한다. 수는 `bazel build //kg:communities`의 요약 표가 낸다 |
 | `consistency` ⑦ 단정성 — 추측 표현·구어 후보·대시 밀도 목록 | 정상(보고) | 판정은 사람이 한다. 단위 지식은 문체만을 이유로 재작성하지 않는다(검증 표시 보존, 유저 결정 2026-09-13) — 신규·수정 문장부터 규칙을 적용한다 |
 

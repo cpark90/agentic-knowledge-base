@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 동시 편집 증거의 상한과 자리
 title: Normative-document conventions — Bound and place of co-edit evidence
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:40:23+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:40:23+09:00}]
 layer: methodology

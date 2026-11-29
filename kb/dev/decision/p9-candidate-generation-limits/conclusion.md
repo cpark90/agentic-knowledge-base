@@ -6,7 +6,7 @@ title_ko: 후보 링크에는 출처와 상한이 있다
 title: Candidate links have a source and an upper bound
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0102-candidate-generation-limits.md, id: https://agentic-knowledge-base.dev/id/chunk-d0102, title_ko: "후보 링크의 출처와 상한", title: "Candidate link sources and their upper bounds"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-26T22:31:39+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-26T22:31:39+09:00}]
 layer: methodology

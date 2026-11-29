@@ -6,7 +6,7 @@ title_ko: 파일 tools/endorse.py
 title: file tools/endorse.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-endorse}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-10-31T18:06:07Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/4ec4de00-ea81-4ed0-abf7-40beedc25e38]

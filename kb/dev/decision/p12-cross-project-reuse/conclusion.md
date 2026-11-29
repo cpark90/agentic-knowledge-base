@@ -7,7 +7,7 @@ former_title_ko: ["프로젝트를 넘는 것은 어휘·제약·ODD 코어이�
 title: Vocabulary, constraints, the ODD skeleton, and the tools cross projects; chunks do not
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0149-cross-project-reuse.md, id: https://agentic-knowledge-base.dev/id/chunk-d0149, title_ko: "청크는 프로젝트를 넘지 않는다", title: "Chunks do not cross projects"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-01T05:42:48+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:48:52+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-11-01T05:42:48+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/d8e8aa97-d95c-4962-a88a-94e047702e4d, https://agentic-knowledge-base.dev/id/chunk/20148952-30c4-4f76-8cbf-4d9b32c68b25]

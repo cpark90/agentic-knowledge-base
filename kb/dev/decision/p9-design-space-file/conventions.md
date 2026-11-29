@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 설계 공간 파일은 후보 링크와 양�
 title: Normative-document conventions — The -space file holds candidate links and compatibility constraints
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-28T22:52:00+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/77fa385a-9aa6-406f-b72f-bb966f6c42f8

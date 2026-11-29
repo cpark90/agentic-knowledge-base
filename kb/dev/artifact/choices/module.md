@@ -6,7 +6,7 @@ title_ko: 파일 tools/choices.py
 title: file tools/choices.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-choices}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-09-30T08:07:48Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/7c9d74e6-1a77-4d52-a126-644a65bfab93]

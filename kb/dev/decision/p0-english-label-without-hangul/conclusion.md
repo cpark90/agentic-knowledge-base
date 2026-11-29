@@ -6,7 +6,7 @@ title_ko: 영문 라벨에는 한글을 섞지 않고 용어 치환은 한글 �
 title: English labels carry no Hangul, and term substitution touches only the Korean fields
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/90fc2df7-0a74-43fe-9c8f-546c7afdf1d3]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-03T15:00:00+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}]

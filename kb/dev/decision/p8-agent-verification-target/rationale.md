@@ -7,7 +7,7 @@ former_title_ko: ["청크가 아닌 개체는 verifies의 대상이 될 수 없�
 title: A non-chunk entity cannot be a verifies target, so the chain never forms
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 part_of: https://agentic-knowledge-base.dev/id/composite/70615ceb-7f52-4c6f-ae72-3d83ab59dbe0
 ---

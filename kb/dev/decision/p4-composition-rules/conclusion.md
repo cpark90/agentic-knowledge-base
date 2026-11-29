@@ -6,7 +6,7 @@ title_ko: 구성 규칙은 비순환·7±2·동질성·참조 재사용이며 sh
 title: Composition rules are acyclicity, 7±2, homogeneity and reference reuse, written as shapes
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0074-composition-rules-homogeneity.md, id: https://agentic-knowledge-base.dev/id/chunk-d0074, title_ko: "구성 규칙 — 비순환·7±2·동질성·참조 재사용", title: "Composition rules - acyclic, 7+-2, homogeneity, reference reuse"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T19:33:52+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/11e18898-7eae-41f7-8fb3-f1e2ccbfcbc4, https://agentic-knowledge-base.dev/id/chunk/166b54ec-3988-4fa3-87c4-8ab006ed9a08]

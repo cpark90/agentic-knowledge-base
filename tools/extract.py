@@ -63,7 +63,10 @@ TAG = kb_lib.EXTRACT_GATE
 DRIFT_TAG = kb_lib.EXTRACT_DRIFT_GATE
 EXIT_FAIL, EXIT_CONFIG = kb_lib.EXIT_FAIL, kb_lib.EXIT_CONFIG
 CHUNK_IRI = f"{kb_lib.ID_BASE}chunk/"  # 이름공간은 kb_lib.ID_BASE 하나다 (task 0327 손질 9)
-DEFAULT_ASSUMES = f"{kb_lib.ID_BASE}asm-chunk-conventions"
+# 생성 항목의 가정 — 고유 가정을 기본 가정 앞에 더한다(docs/rules.md 가정 절 "기본 가정 후 좁힘"). 추출 소스는 Bazel 하네스의
+# 도구·질의·규칙이고 실행이 Bazel 툴체인을 전제하므로 고유 전제는 `asm-bazel-toolchain` 이다 — kb/vv/verifier 전부가 같은
+# 가정을 갖는 선례를 따른다(유저 답 Q246-a). 항목이 단위 지식 규약에도 기대므로 기본 가정 `asm-chunk-conventions` 는 남는다.
+DEFAULT_ASSUMES = (f"{kb_lib.ID_BASE}asm-bazel-toolchain", f"{kb_lib.ID_BASE}asm-chunk-conventions")
 MODULE_QNAME = "module"  # 코드 파일의 유일한 한정 이름 — 파일 항목 `module.md` (Q191-a)
 
 
@@ -257,7 +260,7 @@ def previous_bodies(pkg_dir: Path) -> dict:
 
 def render(c: Chunk, reg: dict, at: str = "") -> str:
     fm = [f"id: {c.iri}", "type: artifact", "level: executable", f"title_ko: {c.title_ko}", f"title: {c.title}",
-          "status: stable", f"sources: [{{resource: {reg['resource']}}}]", f"assumes: [{DEFAULT_ASSUMES}]",
+          "status: stable", f"sources: [{{resource: {reg['resource']}}}]", "assumes: [" + ", ".join(DEFAULT_ASSUMES) + "]",
           f"generated: {{by: {kb_lib.EXTRACT_ACTOR}, at: {at or reg['at']}}}"]
     if reg.get(kb_lib.LAYER_KEY):  # 서비스 층 — 등록부가 소스 하나의 층을 선언하고 그 선언이 생성 단위 지식 전부(모듈·질의 항목)로
         fm.append(f"{kb_lib.LAYER_KEY}: {reg[kb_lib.LAYER_KEY]}")  # 옮겨진다. 도구는 프로세스 층의 실행 표면이다 (p0-service-is-a-three-layer-wiki)

@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 검증 라운드는 종료 사유를 단 명�
 title: Normative-document conventions — A verification round is an explicit record with an end reason, and the stop rule is judged on the new defects between records
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-vv-profile-hazards}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:18:59+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T02:06:05+09:00}]
 layer: methodology

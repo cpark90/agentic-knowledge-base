@@ -6,7 +6,7 @@ title_ko: docs/method.md 절 갱신의 이어짐 — 링크 상태는 평가 결
 title: docs/method.md update section continued — link state is an evaluation result and invalidation is not deletion
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/c4e92186-f234-481e-b847-7b3b32d283c0

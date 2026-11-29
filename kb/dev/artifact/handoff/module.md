@@ -6,7 +6,7 @@ title_ko: 파일 tools/handoff.py
 title: file tools/handoff.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-handoff}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-09-30T08:07:48Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/92762c1c-18df-4b8e-9b9d-9d43e4811e0f]

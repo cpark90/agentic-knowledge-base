@@ -7,8 +7,8 @@ source: tools/metrics.py
 resource: https://agentic-knowledge-base.dev/id/src-tools-metrics
 package: kb/dev/artifact/metrics
 layer: process
-at: 2026-11-28T13:21:06Z
-source_hash: 0deff68734f23f52
+at: 2026-11-29T02:54:20Z
+source_hash: 20d850edcb2ec8e6
 refines:
   - https://agentic-knowledge-base.dev/id/chunk/9cabcc42-9eb0-4b09-a429-caff7dfca72f
   - https://agentic-knowledge-base.dev/id/chunk/1f7d15d7-e85d-42dd-bef3-fb9c9a6d0365

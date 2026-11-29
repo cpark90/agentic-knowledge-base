@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 산문의 문장 구성
 title: Normative-document conventions — Prose sentence composition
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-spec-writing-standard}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:24:08+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:24:08+09:00}]
 layer: methodology

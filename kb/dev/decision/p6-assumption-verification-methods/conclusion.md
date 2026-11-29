@@ -6,7 +6,7 @@ title_ko: 가정에는 판정 유형과 판정 식을 함께 적는다
 title: Every assumption records its verification kind and expression
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0087-assumption-verification-methods.md, id: https://agentic-knowledge-base.dev/id/chunk-d0087, title_ko: "가정에는 판정 유형과 판정 식을 함께 적는다", title: "Each assumption records its verification type and expression"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/e5c0cbc6-cabf-4594-8733-fa2e045f1249]

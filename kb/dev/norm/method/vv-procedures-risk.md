@@ -6,7 +6,7 @@ title_ko: docs/method.md 절 V&V 절차의 이어짐 — 위험 분석 G1~G6의 
 title: docs/method.md V&V procedure section continued — the outputs of risk analysis G1 to G6 and the remaining procedures
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-links-only-interaction, https://agentic-knowledge-base.dev/id/asm-finite-factor-types, https://agentic-knowledge-base.dev/id/asm-missing-vocabulary-is-signal, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:17:27+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/4a1e3076-cfac-4bb5-b327-92c6093a38d1

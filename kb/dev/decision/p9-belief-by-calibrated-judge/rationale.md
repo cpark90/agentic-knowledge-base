@@ -7,7 +7,7 @@ former_title_ko: ["판정자 보정 후보의 근거는 확신도 어휘와 과�
 title: The calibrated-judge candidate rests on existing confidence vocabulary and measured overconfidence
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-27T15:20:05+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-11-27T15:20:05+09:00}]
 layer: methodology

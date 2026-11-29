@@ -6,7 +6,7 @@ title_ko: 파일 tools/impact.py
 title: file tools/impact.py
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-impact}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-10-05T16:40:36Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/05cabe0e-10b0-4e02-81b1-8f5154a94fcc]

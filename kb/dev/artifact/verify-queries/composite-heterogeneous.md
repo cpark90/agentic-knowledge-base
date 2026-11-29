@@ -6,7 +6,7 @@ title_ko: 질의 composite-heterogeneous (tools/verify-queries)
 title: query composite-heterogeneous in tools/verify-queries
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-verify-queries}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: process:extract, at: 2026-10-07T09:06:36Z}
 layer: process
 refines: [https://agentic-knowledge-base.dev/id/chunk/37e80683-8360-469c-9d06-79e62b8071cc, https://agentic-knowledge-base.dev/id/chunk/54aefb11-98b0-4629-9f11-c112ed9948f5, https://agentic-knowledge-base.dev/id/chunk/96966fae-587c-426f-9da7-5233844aa016]

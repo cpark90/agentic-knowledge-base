@@ -6,7 +6,7 @@ title_ko: shape 파일은 검사 대상 하나를 담고 모든 property shape�
 title: A shape file holds one inspection target, and every property shape carries an sh:message stating the rule it enforces
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f987e08c-fba7-43d8-9e0a-903edbd9375a]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-03T14:00:00+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-04T12:19:10+09:00}]

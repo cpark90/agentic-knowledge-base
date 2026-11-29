@@ -6,7 +6,7 @@ title_ko: 위험은 상황이 지속될 때 관련 행위자들의 결합된 위
 title: Risk is the combined risk of the involved actors while the situation persists, with actors and harms substituted per domain
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-links-only-interaction, https://agentic-knowledge-base.dev/id/asm-finite-factor-types, https://agentic-knowledge-base.dev/id/asm-missing-vocabulary-is-signal, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 refines: [https://agentic-knowledge-base.dev/id/chunk/27699a04-a588-4c4b-89c6-b7be0c173ced, https://agentic-knowledge-base.dev/id/chunk/d8e8aa97-d95c-4962-a88a-94e047702e4d]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-03T17:45:00+09:00}
 layer: methodology

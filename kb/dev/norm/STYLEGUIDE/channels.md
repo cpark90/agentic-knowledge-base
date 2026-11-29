@@ -6,7 +6,7 @@ title_ko: STYLEGUIDE.md 절 — 소통 채널 (`harness/channel/` · `harness/us
 title: STYLEGUIDE.md section — Communication channels
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:40:24+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/390d6694-f163-4cd2-911e-bd351e11eaf4

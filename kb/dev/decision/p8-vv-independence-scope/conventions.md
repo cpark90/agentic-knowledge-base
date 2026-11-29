@@ -6,7 +6,7 @@ title_ko: 규범 문서 규약 — 두 KB는 서로 읽기만 허용하고 기�
 title: Normative-document conventions — The two KBs allow only cross-reading, criteria change only via requirements, and storage is separated
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:18:59+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/a6634f6f-503c-4e74-8aa1-08d272e2a38e

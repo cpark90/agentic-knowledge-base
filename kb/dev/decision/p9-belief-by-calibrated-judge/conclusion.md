@@ -6,7 +6,7 @@ title_ko: 믿음 정도는 판정자의 확신도를 사람 정답 라벨로 보
 title: Degree of belief is the judge's confidence calibrated on human ground-truth labels
 status: draft
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-bazel-toolchain, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-11-27T15:20:05+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-11-27T15:20:05+09:00}]
 layer: methodology

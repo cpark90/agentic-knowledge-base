@@ -617,6 +617,15 @@ kb_chunk(
     status = "stable",
 )
 
+kb_chunk(
+    name = "run-20261129T031353Z",
+    src = "run-20261129T031353Z.md",
+    iri = "https://agentic-knowledge-base.dev/id/chunk/c59e4669-9b79-4272-a7ef-04fad3646b08",
+    plane = "memory",
+    level = "concrete",
+    status = "stable",
+)
+
 # 이 패키지의 head 그래프 조각 묶음 — //kg:chunks_kg 가 병합한다
 kb_bundle(
     name = "kg",
@@ -688,5 +697,6 @@ kb_bundle(
         ":run-20261004T051124Z",
         ":run-20261005T042840Z",
         ":run-20261128T163044Z",
+        ":run-20261129T031353Z",
     ],
 )

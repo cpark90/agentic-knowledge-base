@@ -7,7 +7,7 @@ title_ko: parse_chunk 함수는 단위 지식 파일 경로 하나를 받아 fro
 title: The parse_chunk function takes one chunk file path, yields its frontmatter and body, and reports convention violations to the caller
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/src-tools-chunk2kg}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-repo-layout-holds, https://agentic-knowledge-base.dev/id/asm-language-policy-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: developer/claude-opus-5-5, at: 2026-10-25T13:48:38+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T01:56:56+09:00}, {by: developer/claude-opus-5-5, at: 2026-10-24T23:10:44+09:00}, {by: developer/claude-opus-5-5, at: 2026-10-25T13:48:38+09:00}]
 ---
