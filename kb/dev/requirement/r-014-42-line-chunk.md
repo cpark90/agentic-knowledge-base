@@ -8,7 +8,7 @@ former_title_ko: ["최소 단위는 42의 배수 토큰 상한의 자립 청크�
 title: The minimal unit is a self-contained chunk bounded by a multiple of 42 tokens
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: https://agentic-knowledge-base.dev/id/doc-structure}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 part_of: https://agentic-knowledge-base.dev/id/comp-req-agent
 ---

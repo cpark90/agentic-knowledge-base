@@ -7,7 +7,7 @@ former_title_ko: ["카탈로그는 역할과 plane 권한까지만 규정하고 
 title: The catalog specifies roles and plane permissions only; scope derives from it with the ODD
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}, {resource: git:aeb0a58:chunks/decision/d-0124-agent-catalog-scope.md, id: https://agentic-knowledge-base.dev/id/chunk-d0124, title_ko: "에이전트 카탈로그가 규정하는 범위", title: "What the agent catalog specifies"}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T18:07:48+09:00}, {by: orchestrator/claude-opus-5-5, at: 2026-10-24T22:57:27+09:00}]
 refines: [https://agentic-knowledge-base.dev/id/chunk/f29f5a66-774b-48b3-bda1-fc2529e611af]

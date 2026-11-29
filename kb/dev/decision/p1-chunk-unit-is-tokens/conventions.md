@@ -7,7 +7,7 @@ title: Normative-document conventions — The chunk unit is tokens, and the limi
 former_title_ko: ["규범 문서 규약 — 지식 항목의 단위는 토큰이고 상한은 예산 5,418의 1/5인 1,092 토큰(42의 26배)이다"]
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-tokenizer-lock-holds, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-25T13:47:12+09:00}
 layer: methodology
 part_of: https://agentic-knowledge-base.dev/id/composite/128d439b-0863-41e3-8eb3-7c090e7f1742

@@ -6,7 +6,7 @@ title_ko: 유저가 서비스를 두 에이전트로 정했고 인터프리터�
 title: The user set the service as two agents, and the name interpreter means translating external requests into actions on the knowledge base
 status: stable
 sources: [{resource: https://agentic-knowledge-base.dev/id/doc-system-notes}]
-assumes: [https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
+assumes: [https://agentic-knowledge-base.dev/id/asm-concurrent-agents-within-limit, https://agentic-knowledge-base.dev/id/asm-chunk-conventions]
 generated: {by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:26:29+09:00}
 verified: [{by: orchestrator/claude-opus-5-5, at: 2026-10-24T03:26:29+09:00}]
 layer: methodology
